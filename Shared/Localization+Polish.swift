@@ -1779,4 +1779,5 @@ let polishStrings: [String: String] = [
     "Contact us": "Kontakt",
     "Source code": "Kod źródłowy",
     "little commons website": "strona little commons",
+    "learn to read sheet music": "naucz się czytać nuty",
 ]

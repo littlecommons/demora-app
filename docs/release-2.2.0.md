@@ -14,15 +14,25 @@ Asked for by the owner on 2026-12-28. Approved the same day; being built. No ana
 - Buttons: **Continue** and **See little commons** (opens littlecommons.org).
   Closing it any way counts as seen. Marked as seen when it appears.
 
-The bottom of You also gets **also by little commons**: dian, abcdash and dot
-remote with their logos, then "little commons website". Below it, contact, source
+The bottom of You also gets **also by little commons**: dian, abcdash, dot
+remote and so la with their logos, then "little commons website". Below it, contact, source
 code and privacy are icons; the version and Credits stay as text. The layout is the
 same in every little commons app. Plain links, built into the app: nothing is loaded
-and the links carry no codes.
+and the links carry no codes. All four pages were live on 2026-12-28.
 
 The always-on rules are now called **Block app deletion**, **Block adult
 websites** and **Website blocker** (they were App deletion, Adult websites and
 Websites).
+
+## 1a. The opening
+
+On a fresh start demora opens with the little commons bird, drawn in one line and
+opening into the name (about two seconds, a tap skips it). The file is the same in
+every little commons app: change it there, not here. It never plays when coming
+back to demora, nor when a widget, link or notification opened it. demora loads and
+applies rules underneath; the once-only sheets wait for it. The system launch
+screen has the same plain background; it follows the iPhone's light or dark
+setting, so a different choice in demora shows one frame of the other.
 
 ## 1b. The confirmation code goes out by itself
 

@@ -1778,4 +1778,5 @@ let portugueseStrings: [String: String] = [
     "Contact us": "Fale conosco",
     "Source code": "Código-fonte",
     "little commons website": "site do little commons",
+    "learn to read sheet music": "aprenda a ler partituras",
 ]

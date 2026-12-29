@@ -1779,4 +1779,5 @@ let urduStrings: [String: String] = [
     "Contact us": "رابطہ کریں",
     "Source code": "سورس کوڈ",
     "little commons website": "little commons کی ویب سائٹ",
+    "learn to read sheet music": "شیٹ میوزک پڑھنا سیکھیں",
 ]

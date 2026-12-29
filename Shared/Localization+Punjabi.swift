@@ -1779,4 +1779,5 @@ let punjabiStrings: [String: String] = [
     "Contact us": "ਸੰਪਰਕ ਕਰੋ",
     "Source code": "ਸੋਰਸ ਕੋਡ",
     "little commons website": "little commons ਦੀ ਵੈੱਬਸਾਈਟ",
+    "learn to read sheet music": "ਸ਼ੀਟ ਮਿਊਜ਼ਿਕ ਪੜ੍ਹਨਾ ਸਿੱਖੋ",
 ]

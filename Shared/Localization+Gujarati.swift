@@ -1779,4 +1779,5 @@ let gujaratiStrings: [String: String] = [
     "Contact us": "સંપર્ક કરો",
     "Source code": "સોર્સ કોડ",
     "little commons website": "little commons ની વેબસાઇટ",
+    "learn to read sheet music": "શીટ મ્યુઝિક વાંચતા શીખો",
 ]

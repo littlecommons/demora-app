@@ -1779,4 +1779,5 @@ let tamilStrings: [String: String] = [
     "Contact us": "தொடர்பு கொள்ள",
     "Source code": "மூலக் குறியீடு",
     "little commons website": "little commons இணையதளம்",
+    "learn to read sheet music": "இசைக் குறியீடுகளைப் படிக்கக் கற்றுக்கொள்ளுங்கள்",
 ]

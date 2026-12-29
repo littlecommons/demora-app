@@ -2098,5 +2098,6 @@ let spanishStrings: [String: String] = [
     "Contact us": "Contacto",
     "Source code": "Código fuente",
     "little commons website": "web de little commons",
+    "learn to read sheet music": "aprende a leer partituras",
 ]
 #endif

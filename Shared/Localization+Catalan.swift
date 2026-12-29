@@ -1778,4 +1778,5 @@ let catalanStrings: [String: String] = [
     "Contact us": "Contacta'ns",
     "Source code": "Codi font",
     "little commons website": "web de little commons",
+    "learn to read sheet music": "aprèn a llegir partitures",
 ]

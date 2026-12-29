@@ -2441,7 +2441,15 @@ with one addition: the contact code should go out by itself).
 | "Block app deletion", "Block adult websites", "Website blocker" on Rules | Owner: "App deletion: off" was confusing | Yes |
 | "also by little commons" at the bottom of You: dian, abcdash, dot remote with logos, then littlecommons.org | Owner wants it in every little commons app; built in, plain links | Yes |
 | "at %@" and "in %@" corrected in the translations | About 30 languages used the words for time ("in 5 minutes") for places and countries | Yes |
+| A two-second little commons opening on a fresh start only; not after a widget, link or notification | Owner wants it in every little commons app, never on return | Built; seen by the owner, who chose 2.2.0 (2026-12-28) |
 | A code that may already be on its way is never emailed again by itself | Review: a second email cancels the first code | Yes |
+| The ask-a-contact sheet opens fully when it has something to say | On a half-height sheet the location question and the reason were hidden under Send request | Yes |
+| A contact's conditions are always shown whole | Cut to two lines, long languages lost the "not" in "not in Mexico" | Yes |
+
+Looked at in the simulator: iPhone in English, Arabic and Tamil, light and dark;
+iPad Pro; iPhone Duo closed and open. The opening is skipped when a link opens the
+app. A country check that passes or fails can only be seen on a real iPhone, because
+simulated locations are refused. Not checked: Reduce Motion.
 
 Before release: the privacy policy needs the map sentence and "asking a contact"
 as a moment location is read.

@@ -1779,4 +1779,5 @@ let slovakStrings: [String: String] = [
     "Contact us": "Kontaktujte nás",
     "Source code": "Zdrojový kód",
     "little commons website": "web little commons",
+    "learn to read sheet music": "nauč sa čítať noty",
 ]

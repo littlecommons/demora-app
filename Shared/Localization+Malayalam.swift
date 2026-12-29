@@ -1779,4 +1779,5 @@ let malayalamStrings: [String: String] = [
     "Contact us": "ബന്ധപ്പെടുക",
     "Source code": "സോഴ്സ് കോഡ്",
     "little commons website": "little commons വെബ്സൈറ്റ്",
+    "learn to read sheet music": "ഷീറ്റ് മ്യൂസിക് വായിക്കാൻ പഠിക്കൂ",
 ]

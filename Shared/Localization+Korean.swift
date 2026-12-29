@@ -1779,4 +1779,5 @@ let koreanStrings: [String: String] = [
     "Contact us": "문의하기",
     "Source code": "소스 코드",
     "little commons website": "little commons 웹사이트",
+    "learn to read sheet music": "악보 읽는 법 배우기",
 ]

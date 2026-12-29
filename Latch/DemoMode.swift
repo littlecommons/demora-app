@@ -206,6 +206,11 @@ enum DemoMode {
                                   inviteId: "demo-alex",
                                   allowed: [.limitChanges, .scheduleChanges, .sessionChanges, .extraTime])
         alex.avatar = ContactAvatar(style: .symbol, symbol: "heart.fill", colorHex: "#E5484D")
+        // `-DemoraDemoContactLimited 1`: Alex can only be asked outside Mexico.
+        if UserDefaults.standard.bool(forKey: "DemoraDemoContactLimited") {
+            alex.approvalConditions = [ContactCondition(condition: .days(Set(1...7))),
+                                       ContactCondition(condition: .country("MX"), negated: true)]
+        }
         overrides.contacts = [alex]
         let hash = SHA256.hash(data: Data("demo-only".utf8)).map { String(format: "%02x", $0) }.joined()
         overrides.passwordPolicies = [PasswordPolicy(name: tr("Password"), hash: hash,

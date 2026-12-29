@@ -73,6 +73,11 @@
 		<key>CheckIn</key>
 		<string>Demora needs your precise location for this check, to tell whether you're inside a rule's place or country.</string>
 	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchPaper</string>
+	</dict>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

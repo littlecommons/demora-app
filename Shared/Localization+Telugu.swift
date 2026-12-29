@@ -1779,4 +1779,5 @@ let teluguStrings: [String: String] = [
     "Contact us": "సంప్రదించండి",
     "Source code": "సోర్స్ కోడ్",
     "little commons website": "little commons వెబ్‌సైట్",
+    "learn to read sheet music": "షీట్ మ్యూజిక్ చదవడం నేర్చుకోండి",
 ]

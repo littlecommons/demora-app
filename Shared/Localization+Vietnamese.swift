@@ -1779,4 +1779,5 @@ let vietnameseStrings: [String: String] = [
     "Contact us": "Liên hệ",
     "Source code": "Mã nguồn",
     "little commons website": "trang web little commons",
+    "learn to read sheet music": "học đọc bản nhạc",
 ]

@@ -68,9 +68,9 @@ check(info.get('LSApplicationQueriesSchemes') == ['level'],
       'LSApplicationQueriesSchemes must be exactly ["level"]')
 
 app = (ROOT / 'Latch/LatchApp.swift').read_text()
-check(app.count('LevelPerkFirstOpen()') == 1, 'first-open card mounted more than once')
+check(app.count('LevelPerkFirstOpen(ready: openingEnded)') == 1, 'first-open card mounted more than once')
 tabs = app.index('} else if model.state.isSetUp {\n                mainTabView')
-check(tabs < app.index('LevelPerkFirstOpen()') < app.index('} else {\n                OnboardingView()'),
+check(tabs < app.index('LevelPerkFirstOpen(ready: openingEnded)') < app.index('} else {\n                OnboardingView()'),
       'first-open card is not on the tabs branch')
 first_open = perk[perk.index('struct LevelPerkFirstOpen'):perk.index('// MARK: - The sheet')]
 check('if DemoMode.isOn { return }' in first_open, 'card shows in demo mode')

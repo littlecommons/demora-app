@@ -1779,4 +1779,5 @@ let hebrewStrings: [String: String] = [
     "Contact us": "יצירת קשר",
     "Source code": "קוד מקור",
     "little commons website": "האתר של little commons",
+    "learn to read sheet music": "לומדים לקרוא תווים",
 ]

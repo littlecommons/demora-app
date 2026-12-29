@@ -1779,4 +1779,5 @@ let odiaStrings: [String: String] = [
     "Contact us": "ଯୋଗାଯୋଗ କରନ୍ତୁ",
     "Source code": "ସୋର୍ସ କୋଡ୍",
     "little commons website": "little commons ୱେବସାଇଟ୍",
+    "learn to read sheet music": "ସିଟ୍ ମ୍ୟୁଜିକ୍ ପଢ଼ିବା ଶିଖନ୍ତୁ",
 ]

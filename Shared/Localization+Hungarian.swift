@@ -1779,4 +1779,5 @@ let hungarianStrings: [String: String] = [
     "Contact us": "Kapcsolat",
     "Source code": "Forráskód",
     "little commons website": "a little commons weboldala",
+    "learn to read sheet music": "tanulj meg kottát olvasni",
 ]

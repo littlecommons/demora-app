@@ -1774,4 +1774,5 @@ let germanStrings: [String: String] = [
     "Contact us": "Kontakt",
     "Source code": "Quellcode",
     "little commons website": "little commons Website",
+    "learn to read sheet music": "lerne Noten lesen",
 ]

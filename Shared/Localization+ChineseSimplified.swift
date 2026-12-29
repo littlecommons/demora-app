@@ -1779,4 +1779,5 @@ let chineseSimplifiedStrings: [String: String] = [
     "Contact us": "联系我们",
     "Source code": "源代码",
     "little commons website": "little commons 网站",
+    "learn to read sheet music": "学习识读乐谱",
 ]

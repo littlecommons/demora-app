@@ -423,6 +423,8 @@ struct YouRowLabel: View {
     var valueStyle: DemoraType = .meta
     var chevron = true
     var titleColor: Color = Ink.ink
+    /// nil: a value that must be read whole, such as who can approve when.
+    var valueLines: Int? = 2
 
     var body: some View {
         HStack(spacing: DemoraSpace.s) {
@@ -436,7 +438,9 @@ struct YouRowLabel: View {
                     .demoraType(valueStyle)
                     .foregroundStyle(Ink.inkSoft)
                     .multilineTextAlignment(.trailing)
-                    .lineLimit(2)
+                    .lineLimit(valueLines)
+                    .fixedSize(horizontal: false, vertical: valueLines == nil)
+                    .padding(.vertical, valueLines == nil ? DemoraSpace.s : 0)
             }
             if chevron {
                 Image(systemName: "chevron.forward")

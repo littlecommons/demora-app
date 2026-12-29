@@ -1779,4 +1779,5 @@ let croatianStrings: [String: String] = [
     "Contact us": "Kontaktiraj nas",
     "Source code": "Izvorni kôd",
     "little commons website": "web-stranica little commons",
+    "learn to read sheet music": "nauči čitati note",
 ]

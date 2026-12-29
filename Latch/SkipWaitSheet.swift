@@ -152,6 +152,7 @@ struct SkipWaitSheet: View {
     let target: SkipWaitTarget
     let plan: SkipWaitPlan
     @State private var path: [SkipWaitStep] = []
+    @State private var detent = PresentationDetent.medium
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -160,7 +161,7 @@ struct SkipWaitSheet: View {
                     stepView(step)
                 }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large], selection: $detent)
         .background(Ink.cardRaised.ignoresSafeArea())
     }
 
@@ -217,7 +218,8 @@ struct SkipWaitSheet: View {
             SkipWaitPage(header: header, title: tr("Ask a trusted contact"), close: close) {
                 ContactRequestStep(changes: changes, extraContext: extraContext,
                                    contacts: contacts, initiallySelected: selected,
-                                   close: close, onSuccess: succeedFromContact)
+                                   close: close, needsRoom: { detent = .large },
+                                   onSuccess: succeedFromContact)
             }
         case .password(let id):
             let policy = plan.ways.lazy.compactMap { way -> PasswordPolicy? in
@@ -664,6 +666,8 @@ private struct ContactRequestStep: View {
     let contacts: [(TrustedContact, Bool)]
     let initiallySelected: Set<UUID>
     let close: () -> Void
+    /// Opens the sheet fully, for messages under the fold.
+    let needsRoom: () -> Void
     let onSuccess: () async -> Void
 
     @AppAccent private var accent
@@ -756,6 +760,10 @@ private struct ContactRequestStep: View {
                 usage = try? await EmailCodeService.usage()
             }
         }
+        // These appear under the fold of the half-height sheet.
+        .onChange(of: askingLocation) { if $0 { needsRoom() } }
+        .onChange(of: failures.count) { if $0 > 0 { needsRoom() } }
+        .onChange(of: error) { if $0 != nil { needsRoom() } }
         .onDisappear {
             pollTask?.cancel()
             generation += 1
@@ -1020,7 +1028,11 @@ private struct ContactRequestStep: View {
 
     private func send() async {
         #if DEBUG
-        if DemoMode.isOn { return }   // screenshot demo: never send a real request
+        if DemoMode.isOn {   // screenshot demo: check the conditions, never send a real request
+            failures = []
+            _ = await checkConditions(of: selectedContacts)
+            return
+        }
         #endif
         guard !sending else { return }
         sending = true

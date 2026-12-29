@@ -628,7 +628,8 @@ struct SkipWayDetailView: View {
             YouRowLabel(title: tr("Can approve"),
                         value: ContactConditionText.summary(
                             model.state.overrides.contacts.first { $0.id == id }?.approvalConditions ?? [],
-                            locale: locale))
+                            locale: locale),
+                        valueLines: nil)
         }
         .buttonStyle(.plain)
         .paperCard(padding: 0)

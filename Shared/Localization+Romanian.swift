@@ -1779,4 +1779,5 @@ let romanianStrings: [String: String] = [
     "Contact us": "Contactează-ne",
     "Source code": "Cod sursă",
     "little commons website": "site-ul little commons",
+    "learn to read sheet music": "învață să citești partituri",
 ]

@@ -77,6 +77,8 @@ struct ContactConditionsForm: View {
     @Binding var draft: ContactConditionsDraft
     /// Only so the place editor can offer places from When & where rules.
     let contactID: UUID
+    /// Off on the contact's own page, whose title already says it.
+    var showsHeader = true
 
     @State private var showChooser = false
     @State private var chosenKind: ConditionKind?
@@ -86,40 +88,12 @@ struct ContactConditionsForm: View {
     private var full: Bool { draft.items.count >= ConditionalRule.maximumConditions }
 
     var body: some View {
-        EditorSection(tr("Can approve")) {
-            Picker(tr("Can approve"), selection: $draft.limited) {
-                Text(tr("Anytime")).tag(false)
-                Text(tr("Only when…")).tag(true)
-            }
-            .pickerStyle(.segmented)
-            if draft.limited {
-                EditorNote(text: tr("All of these must be true when you ask. If Demora can't tell, you can't ask them."))
-                ForEach(draft.items) { row in
-                    ConditionEditorCard(condition: condition(row.id), negated: negated(row.id), onEditPlace: {
-                        if case .place(let place) = row.item.condition {
-                            placeEditing = PlaceEditRequest(conditionID: row.id, place: place)
-                        }
-                    }, onEditCountry: {
-                        if case .country(let code) = row.item.condition {
-                            countryEditing = CountryEditRequest(conditionID: row.id, code: code)
-                        }
-                    }) {
-                        draft.items.removeAll { $0.id == row.id }
-                    }
-                }
-                Button { showChooser = true } label: {
-                    Label(tr("Add condition"), systemImage: "plus")
-                        .demoraType(.body)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .overlay(RoundedRectangle(cornerRadius: DemoraRadius.card, style: .continuous)
-                            .strokeBorder(Ink.hairline, style: StrokeStyle(lineWidth: 1, dash: [4, 4])))
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .disabled(full)
-                .opacity(full ? 0.55 : 1)
-                if full { EditorNote(text: tr("You can add up to four conditions.")) }
-                if let problem = draft.problemKey { EditorNote(text: tr(problem)) }
+        Group {
+            if showsHeader {
+                EditorSection(tr("Can approve")) { fields }
+            } else {
+                VStack(alignment: .leading, spacing: DemoraSpace.s) { fields }
+                    .paperCard()
             }
         }
         .sheet(isPresented: $showChooser, onDismiss: addChosen) {
@@ -137,6 +111,43 @@ struct ContactConditionsForm: View {
             CountryPicker(initial: request.code) { code in
                 set(.country(code), id: request.conditionID)
             }
+        }
+    }
+
+    @ViewBuilder private var fields: some View {
+        Picker(tr("Can approve"), selection: $draft.limited) {
+            Text(tr("Anytime")).tag(false)
+            Text(tr("Only when…")).tag(true)
+        }
+        .pickerStyle(.segmented)
+        if draft.limited {
+            EditorNote(text: tr("All of these must be true when you ask. If Demora can't tell, you can't ask them."))
+            ForEach(draft.items) { row in
+                ConditionEditorCard(condition: condition(row.id), negated: negated(row.id), onEditPlace: {
+                    if case .place(let place) = row.item.condition {
+                        placeEditing = PlaceEditRequest(conditionID: row.id, place: place)
+                    }
+                }, onEditCountry: {
+                    if case .country(let code) = row.item.condition {
+                        countryEditing = CountryEditRequest(conditionID: row.id, code: code)
+                    }
+                }) {
+                    draft.items.removeAll { $0.id == row.id }
+                }
+            }
+            Button { showChooser = true } label: {
+                Label(tr("Add condition"), systemImage: "plus")
+                    .demoraType(.body)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .overlay(RoundedRectangle(cornerRadius: DemoraRadius.card, style: .continuous)
+                        .strokeBorder(Ink.hairline, style: StrokeStyle(lineWidth: 1, dash: [4, 4])))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(full)
+            .opacity(full ? 0.55 : 1)
+            if full { EditorNote(text: tr("You can add up to four conditions.")) }
+            if let problem = draft.problemKey { EditorNote(text: tr(problem)) }
         }
     }
 
@@ -186,6 +197,7 @@ struct ContactConditionsForm: View {
 /// You → a contact → Can approve.
 struct ContactConditionsPage: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
     let contactID: UUID
     @State private var draft = ContactConditionsDraft()
     @State private var loadedFor: [ContactCondition]?
@@ -202,7 +214,7 @@ struct ContactConditionsPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DemoraSpace.sectionGap) {
                 if let current {
-                    ContactConditionsForm(draft: $draft, contactID: contactID)
+                    ContactConditionsForm(draft: $draft, contactID: contactID, showsHeader: false)
                         .disabled(waiting)
                         .opacity(waiting ? 0.6 : 1)
                     if waiting {
@@ -227,9 +239,8 @@ struct ContactConditionsPage: View {
         .background(Ink.paper.ignoresSafeArea())
         .casedNavigationTitle(tr("Can approve"))
         .navigationBarTitleDisplayMode(.inline)
-        // After the receipt the form shows what is in force; a queued change
-        // shows on the contact's page.
-        .changeReceipt($receipt) { reload() }
+        // Back to the contact's page, which shows the queued change.
+        .changeReceipt($receipt) { dismiss() }
         .onAppear { if loadedFor == nil { reload() } }
         .onChange(of: current) { _ in reload() }
     }

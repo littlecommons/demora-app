@@ -1779,4 +1779,5 @@ let turkishStrings: [String: String] = [
     "Contact us": "Bize ulaş",
     "Source code": "Kaynak kodu",
     "little commons website": "little commons web sitesi",
+    "learn to read sheet music": "nota okumayı öğren",
 ]

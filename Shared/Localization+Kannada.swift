@@ -1779,4 +1779,5 @@ let kannadaStrings: [String: String] = [
     "Contact us": "ಸಂಪರ್ಕಿಸಿ",
     "Source code": "ಮೂಲ ಕೋಡ್",
     "little commons website": "little commons ವೆಬ್‌ಸೈಟ್",
+    "learn to read sheet music": "ಶೀಟ್ ಮ್ಯೂಸಿಕ್ ಓದಲು ಕಲಿಯಿರಿ",
 ]

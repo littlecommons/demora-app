@@ -486,6 +486,7 @@ struct ConditionEditorCard: View {
                 Text(tr(no)).tag(true)
             }
             .pickerStyle(.segmented)
+            .padding(.bottom, DemoraSpace.xs)
         }
     }
 

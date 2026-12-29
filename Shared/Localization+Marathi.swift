@@ -1779,4 +1779,5 @@ let marathiStrings: [String: String] = [
     "Contact us": "संपर्क करा",
     "Source code": "सोर्स कोड",
     "little commons website": "little commons ची वेबसाइट",
+    "learn to read sheet music": "शीट म्युझिक वाचायला शिका",
 ]

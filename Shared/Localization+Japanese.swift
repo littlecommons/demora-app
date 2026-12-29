@@ -1779,4 +1779,5 @@ let japaneseStrings: [String: String] = [
     "Contact us": "お問い合わせ",
     "Source code": "ソースコード",
     "little commons website": "little commonsのウェブサイト",
+    "learn to read sheet music": "楽譜の読み方を学ぶ",
 ]

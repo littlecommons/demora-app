@@ -1779,4 +1779,5 @@ let thaiStrings: [String: String] = [
     "Contact us": "ติดต่อเรา",
     "Source code": "ซอร์สโค้ด",
     "little commons website": "เว็บไซต์ little commons",
+    "learn to read sheet music": "เรียนรู้การอ่านโน้ตเพลง",
 ]

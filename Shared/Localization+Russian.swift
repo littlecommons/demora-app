@@ -1779,4 +1779,5 @@ let russianStrings: [String: String] = [
     "Contact us": "Связаться с нами",
     "Source code": "Исходный код",
     "little commons website": "сайт little commons",
+    "learn to read sheet music": "научись читать ноты",
 ]

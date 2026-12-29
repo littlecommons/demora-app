@@ -1778,4 +1778,5 @@ let danishStrings: [String: String] = [
     "Contact us": "Kontakt os",
     "Source code": "Kildekode",
     "little commons website": "little commons' hjemmeside",
+    "learn to read sheet music": "lær at læse noder",
 ]

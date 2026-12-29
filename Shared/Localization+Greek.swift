@@ -1779,4 +1779,5 @@ let greekStrings: [String: String] = [
     "Contact us": "Επικοινωνία",
     "Source code": "Πηγαίος κώδικας",
     "little commons website": "ιστότοπος του little commons",
+    "learn to read sheet music": "μάθε να διαβάζεις παρτιτούρες",
 ]

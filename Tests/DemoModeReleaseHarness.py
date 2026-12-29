@@ -105,7 +105,10 @@ pins = {
                              "        // time sync, CloudKit invites or contact checks (Latch/DemoMode.swift).\n"
                              "        if DemoMode.isOn { state = SharedStore.loadState(); return }\n        #endif\n"),
     "Latch/SkipWaitSheet.swift": ("    private func send() async {\n        #if DEBUG\n"
-                                  "        if DemoMode.isOn { return }   // screenshot demo: never send a real request\n"
+                                  "        if DemoMode.isOn {   // screenshot demo: check the conditions, never send a real request\n"
+                                  "            failures = []\n"
+                                  "            _ = await checkConditions(of: selectedContacts)\n"
+                                  "            return\n        }\n"
                                   "        #endif\n"),
 }
 for name, pin in pins.items():

@@ -123,6 +123,18 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var widgetDestination: WidgetDestination?
     @State private var insightsHasOpened = false
+    /// The little commons opening (LittleCommonsIntro.swift, the same file in
+    /// every little commons app). demora loads and applies rules underneath.
+    @State private var playsOpening = RootView.opensPlainly
+    /// Once-only sheets wait for it: a sheet would slide over it.
+    @State private var openingEnded = false
+
+    private static var opensPlainly: Bool {
+        #if DEBUG
+        if DemoMode.isOn { return false }
+        #endif
+        return !AppDelegate.launchedForSomething
+    }
     @AppStorage(SharedStore.redesignIntroKey, store: SharedStore.defaults)
     private var redesignIntroSeen = false
     @AppStorage(SharedStore.redesignWelcomeKey,
@@ -224,9 +236,9 @@ struct RootView: View {
                 // survive live in AppModel, and the reports re-query anyway.
                 .id(model.language)
                 // Once, for people who had demora before 2.2.0.
-                .modifier(LittleCommonsFirstOpen())
+                .modifier(LittleCommonsFirstOpen(ready: openingEnded))
                 // LEVEL's gift card, after setup (LevelPerk.swift).
-                .modifier(LevelPerkFirstOpen())
+                .modifier(LevelPerkFirstOpen(ready: openingEnded))
                 .alert(
                     model.queueNotice != nil ? tr(model.queueNoticeIsCapacity ? "Background monitoring limit" : "Already pending")
                                              : tr("Trusted contact removed"),
@@ -243,7 +255,9 @@ struct RootView: View {
                 OnboardingView()
             }
         }
+        .littleCommonsIntro(isEnabled: playsOpening) { openingEnded = true }
         .onOpenURL { url in
+            playsOpening = false
             guard model.state.isSetUp, !model.setupStorageUnavailable,
                   let destination = WidgetDestination.parse(url) else { return }
             model.selectedTab = 0

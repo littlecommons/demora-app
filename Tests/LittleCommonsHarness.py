@@ -9,7 +9,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / 'Latch/LittleCommonsNews.swift').read_text()
 apps = re.findall(r'LittleCommonsApp\(name: "([^"]+)", descriptionKey: "([^"]+)", page: "([^"]+)",\s+logo: "([^"]+)"(?:, isSquare: false)?\)', source)
-assert [(a[0], a[2]) for a in apps] == [('dian', 'dian'), ('abcdash', 'abcdash'), ('dot remote', 'dot-remote')], apps
+assert [(a[0], a[2]) for a in apps] == [('dian', 'dian'), ('abcdash', 'abcdash'), ('dot remote', 'dot-remote'), ('so la', 'so-la')], apps
 links = set(re.findall(r'https?://[^"\s]+', source))
 assert links == {'https://littlecommons.org/', 'https://github.com/littlecommons/demora-app'}, ('plain addresses, no codes', links)
 assert 'mailto:demora@littlecommons.org' in source and 'AppVersion.privacyURL' in source
@@ -26,6 +26,19 @@ intro = (ROOT / 'Latch/LittleCommonsIntro.swift').read_text()
 assert 'nonisolated struct LittleCommonsBird: Shape' in intro, 'the shared drawing'
 you = (ROOT / 'Latch/YouView.swift').read_text()
 assert re.search(r'LittleCommonsSection\(\)\n\s+footer\n', you) and you.count('LittleCommonsSection()') == 1, 'bottom of You'
+
+# --- The opening: the shared file as it is, only on a plain fresh launch ---
+import plistlib
+app = (ROOT / 'Latch/LatchApp.swift').read_text()
+assert app.count('.littleCommonsIntro(isEnabled: playsOpening) { openingEnded = true }') == 1
+assert app.index('playsOpening = false') > app.index('.onOpenURL { url in'), 'a link skips it'
+assert '.modifier(LittleCommonsFirstOpen(ready: openingEnded))' in app
+assert 'guard ready, LittleCommonsNews.isDue' in source, 'the news waits for the opening'
+delegate = (ROOT / 'Latch/AppDelegate.swift').read_text()
+assert 'options.notificationResponse != nil || !options.urlContexts.isEmpty' in delegate
+assert intro.count('private static var played') == 1 and 'played = false' not in intro, 'never again on return'
+info = plistlib.loads((ROOT / 'Latch/Info.plist').read_bytes())
+assert info['UILaunchScreen'] == {'UIColorName': 'LaunchPaper'} and (ROOT / 'Latch/Assets.xcassets/LaunchPaper.colorset/Contents.json').exists()
 
 keys = ['also by little commons', 'little commons website', 'Contact us', 'Source code'] + [a[1] for a in apps]
 tables = sorted((ROOT / 'Shared').glob('Localization+*.swift')) + [ROOT / 'Shared/Localization.swift']

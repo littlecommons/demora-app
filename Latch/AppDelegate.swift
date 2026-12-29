@@ -11,6 +11,19 @@ import BackgroundTasks
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
 
+    /// This launch came from a notification or a link (a widget): it goes
+    /// straight there, without the little commons opening.
+    @MainActor private(set) static var launchedForSomething = false
+
+    func application(_ application: UIApplication,
+                     configurationForConnecting session: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        if options.notificationResponse != nil || !options.urlContexts.isEmpty {
+            Self.launchedForSomething = true
+        }
+        return UISceneConfiguration(name: nil, sessionRole: session.role)
+    }
+
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions:

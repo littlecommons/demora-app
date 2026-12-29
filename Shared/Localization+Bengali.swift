@@ -1779,4 +1779,5 @@ let bengaliStrings: [String: String] = [
     "Contact us": "যোগাযোগ করুন",
     "Source code": "সোর্স কোড",
     "little commons website": "little commons-এর ওয়েবসাইট",
+    "learn to read sheet music": "শিট মিউজিক পড়তে শিখুন",
 ]

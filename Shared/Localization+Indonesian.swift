@@ -1779,4 +1779,5 @@ let indonesianStrings: [String: String] = [
     "Contact us": "Hubungi kami",
     "Source code": "Kode sumber",
     "little commons website": "situs web little commons",
+    "learn to read sheet music": "belajar membaca partitur",
 ]

@@ -1779,4 +1779,5 @@ let arabicStrings: [String: String] = [
     "Contact us": "تواصل معنا",
     "Source code": "الكود المصدري",
     "little commons website": "موقع little commons",
+    "learn to read sheet music": "تعلّم قراءة النوتة الموسيقية",
 ]

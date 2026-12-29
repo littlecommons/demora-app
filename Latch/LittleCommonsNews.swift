@@ -27,18 +27,20 @@ enum LittleCommonsNews {
 }
 
 struct LittleCommonsFirstOpen: ViewModifier {
+    /// False while the opening plays.
+    let ready: Bool
     @AppStorage(LittleCommonsNews.seenKey, store: SharedStore.defaults)
     private var seen = false
     @State private var showing = false
 
     func body(content: Content) -> some View {
         content
-            .task {
+            .task(id: ready) {
                 #if DEBUG
                 if DemoMode.isOn { return }
                 #endif
-                guard LittleCommonsNews.isDue(seen: seen) else { return }
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard ready, LittleCommonsNews.isDue(seen: seen) else { return }
+                try? await Task.sleep(nanoseconds: 500_000_000)
                 guard !Task.isCancelled, LittleCommonsNews.isDue(seen: seen) else { return }
                 LittleCommonsNews.openIsTaken = true
                 showing = true
@@ -121,6 +123,8 @@ struct LittleCommonsApp: Identifiable {
                          logo: "CommonsAbcdash"),
         LittleCommonsApp(name: "dot remote", descriptionKey: "your coffee scale on one calm screen", page: "dot-remote",
                          logo: "CommonsDotRemote"),
+        LittleCommonsApp(name: "so la", descriptionKey: "learn to read sheet music", page: "so-la",
+                         logo: "CommonsSoLa"),
     ]
 }
 

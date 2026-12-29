@@ -104,6 +104,8 @@ enum LevelPerkCardGate {
 /// users alike), never during setup, the migration welcome or a demo; at
 /// most twice (`LevelPerkCardGate`). You → LEVEL perk always stays.
 struct LevelPerkFirstOpen: ViewModifier {
+    /// False while the little commons opening plays.
+    let ready: Bool
     @AppStorage(LevelPerk.cardShowsKey, store: SharedStore.defaults)
     private var shows = 0
     @AppStorage(LevelPerk.cardLastShownKey, store: SharedStore.defaults)
@@ -122,11 +124,11 @@ struct LevelPerkFirstOpen: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .task {
+            .task(id: ready) {
                 #if DEBUG
                 if DemoMode.isOn { return }
                 #endif
-                guard due else { return }
+                guard ready, due else { return }
                 // After the tabs settle (and any once-only review prompt).
                 try? await Task.sleep(nanoseconds: 1_500_000_000)
                 guard !Task.isCancelled, due else { return }

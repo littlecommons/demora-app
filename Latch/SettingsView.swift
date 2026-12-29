@@ -235,7 +235,7 @@ struct LanguagePickerView: View {
                                     set: { if !$0 { model.betaNoticeLanguage = nil } })) {
             Button(tr("OK"), role: .cancel) { model.betaNoticeLanguage = nil }
         } message: {
-            Text(tr("This language is in beta. Please report any mistranslations or unclear phrasing to hello@getdemora.app."))
+            Text(tr("This language is in beta. Please report any mistranslations or unclear phrasing to demora@littlecommons.org."))
         }
     }
 

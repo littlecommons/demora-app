@@ -213,7 +213,7 @@ struct OnboardingView: View {
                isPresented: $showLanguageBetaNotice) {
             Button(tr("OK"), role: .cancel) { }
         } message: {
-            Text(tr("This language is in beta. Please report any mistranslations or unclear phrasing to hello@getdemora.app."))
+            Text(tr("This language is in beta. Please report any mistranslations or unclear phrasing to demora@littlecommons.org."))
         }
         .alert(tr("Setup couldn't be saved"), isPresented: $showCompletionError) {
             Button(tr("OK"), role: .cancel) { }

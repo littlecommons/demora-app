@@ -405,17 +405,17 @@ struct HelpGuideView: View {
                 VStack(alignment: .leading, spacing: DemoraSpace.cardGap) {
                     SectionHeader(tr("Contact & feedback"))
                     VStack(spacing: 0) {
-                        link(tr("Report a bug"), "bugs@getdemora.app", "mailto:bugs@getdemora.app")
+                        link(tr("Report a bug"), "demora@littlecommons.org", "mailto:demora@littlecommons.org?subject=demora%20bug%20report")
                         YouRowDivider()
-                        link(tr("Request a feature"), "features@getdemora.app", "mailto:features@getdemora.app")
+                        link(tr("Request a feature"), "demora@littlecommons.org", "mailto:demora@littlecommons.org?subject=demora%20feature%20idea")
                         YouRowDivider()
-                        link(tr("General help"), "hello@getdemora.app", "mailto:hello@getdemora.app")
+                        link(tr("General help"), "demora@littlecommons.org", "mailto:demora@littlecommons.org")
                         YouRowDivider()
                         link(tr("Feature roadmap"), tr("links to Trello"), "https://trello.com/b/0TKqYTdt/demora")
                         YouRowDivider()
                         link(tr("Bug tracker"), tr("links to Trello"), "https://trello.com/b/X9HQlORp/demora-bug-fixing")
                         YouRowDivider()
-                        link(tr("Website"), "getdemora.app", "https://getdemora.app")
+                        link(tr("Website"), "littlecommons.org/demora", "https://littlecommons.org/demora/")
                         YouRowDivider()
                         link(tr("Instagram"), "@get.demora", "https://instagram.com/get.demora")
                     }

@@ -477,8 +477,8 @@ enum AppVersion {
         return build.isEmpty ? "demora \(version)" : "demora \(version) (\(build))"
     }
 
-    /// The website's privacy page (it describes the disclosed relays).
-    static let privacyURL = URL(string: "https://getdemora.app/privacy-policy.html")!
+    /// demora's privacy page on littlecommons.org (it describes the disclosed relays).
+    static let privacyURL = URL(string: "https://littlecommons.org/demora/privacy")!
 }
 
 /// Third-party data bundled in the app, each shown as its attribution file

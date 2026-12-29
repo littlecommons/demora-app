@@ -195,11 +195,11 @@ struct RootView: View {
             if model.setupStorageUnavailable {
                 VStack(alignment: .leading, spacing: 24) {
                     DemoraPageTitle(title: tr("Your setup is safe"))
-                    Text(tr("Demora could not finish reading or backing up your saved setup. Nothing has been reset. Try again, or contact hello@getdemora.app before reinstalling."))
+                    Text(tr("Demora could not finish reading or backing up your saved setup. Nothing has been reset. Try again, or contact demora@littlecommons.org before reinstalling."))
                         .foregroundStyle(Ink.faint)
                     Button(tr("Try again")) { model.retrySetupStorage() }
                         .buttonStyle(DemoraPrimaryButtonStyle())
-                    Link("hello@getdemora.app", destination: URL(string: "mailto:hello@getdemora.app")!)
+                    Link("demora@littlecommons.org", destination: URL(string: "mailto:demora@littlecommons.org")!)
                 }
                 .padding(26).frame(maxWidth: 640).frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Ink.paper.ignoresSafeArea())

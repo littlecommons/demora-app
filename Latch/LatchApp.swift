@@ -213,6 +213,7 @@ struct RootView: View {
             } else if model.state.isSetUp, !redesignWelcomeSeen {
                 RedesignWelcomeView {
                     redesignWelcomeSeen = true
+                    LittleCommonsNews.openIsTaken = true
                     SharedStore.defaults.set(true, forKey: "latch.languageExpansionUpdate.shown")
                     requestUpdateReviewIfNeeded()
                 }
@@ -222,6 +223,8 @@ struct RootView: View {
                 // the tabs on a language change; navigation paths that must
                 // survive live in AppModel, and the reports re-query anyway.
                 .id(model.language)
+                // Once, for people who had demora before 2.2.0.
+                .modifier(LittleCommonsFirstOpen())
                 // LEVEL's gift card, after setup (LevelPerk.swift).
                 .modifier(LevelPerkFirstOpen())
                 .alert(

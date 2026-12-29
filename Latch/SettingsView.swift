@@ -436,7 +436,7 @@ struct WebsiteBlockerEditor: View {
             .frame(maxWidth: .infinity)
         }
         .background(Ink.paper.ignoresSafeArea())
-        .casedNavigationTitle(tr("Websites"))
+        .casedNavigationTitle(tr("Website blocker"))
         .navigationBarTitleDisplayMode(.inline)
         .changeReceipt($receipt) { newDomain = "" }
         .onAppear { if focusAdd { addFocused = true } }

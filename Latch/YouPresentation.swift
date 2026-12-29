@@ -238,7 +238,7 @@ struct SkipWayList: Equatable {
 
     private static func targets(_ action: ChangeAction, contact id: UUID) -> Bool {
         switch action {
-        case .setContactPermissions(let target, _), .removeContact(let target):
+        case .setContactPermissions(let target, _), .setContactConditions(let target, _), .removeContact(let target):
             return target == id
         default: return false
         }

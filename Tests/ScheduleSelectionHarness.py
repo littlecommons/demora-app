@@ -735,6 +735,74 @@ func asyncLatencyChecks() async {
             checked += 1
         }
     }
+    // 2.2.0: a contact with conditions counts only with an unchanged proof
+    // from the last hour, on both paths and for both kinds of grant.
+    let away = ContactCondition(condition: .country("MX"), negated: true)
+    for gate in 0..<2 {
+        for scenario in ["none", "valid", "expired", "changed", "changedAtCommit", "unreadable"] {
+            for extra in [false, true] {
+                resetLatency()
+                var fixture = GateFixture(gate)
+                let limit = extra ? fixture.addExtraLimit() : nil
+                let saved = scenario == "unreadable" ? ContactCondition.unreadable : away
+                fixture.state.overrides.contacts[0].approvalConditions = [saved]
+                SharedStore.save(fixture.state)
+                let proven = scenario == "changed" ? [ContactCondition(condition: .country("MX"))] : [saved]
+                let checks = scenario == "none" ? ContactConditionChecks.none
+                    : ContactConditionChecks(passed: [fixture.contact.id: proven],
+                                             checkedAt: TimeGuard.date.addingTimeInterval(scenario == "expired" ? -3600 : -3500))
+                let source: ChangeEngine.ContactApprovalSource = gate == 1
+                    ? .relay(contactIDs: [fixture.contact.id], approvedCodes: ["original-code"], checks: checks)
+                    : .email(contactIDs: [fixture.contact.id], checks: checks)
+                if scenario == "changedAtCommit" {
+                    let narrow = { SharedStore.state.overrides.contacts[0].approvalConditions
+                        = [away, ContactCondition(condition: .days([1]))] }
+                    if extra { Latency.coordination = narrow } else { Latency.onLoad = { if $0 == 3 { narrow() } } }
+                }
+                let ok: Bool
+                if let limit { ok = await fixture.extra(limit, source: source) }
+                else { ok = await ChangeEngine.applyNowWithContactOffMain(changeIDs: [fixture.target.id], source: source) == 1 }
+                expect(ok == (scenario == "valid"), "contact conditions: gate \(gate) \(scenario) extra \(extra)")
+                checked += 1
+            }
+        }
+    }
+    // Changing the conditions: added = stricter, anything else = looser; one
+    // at a time per contact; never skippable; invalid ones refused.
+    do {
+        resetLatency()
+        var fixture = GateFixture(0)
+        fixture.state.pending = []
+        fixture.state.lenientDelay = 600
+        SharedStore.save(fixture.state)
+        let id = fixture.contact.id
+        expect(ChangeEngine.classify(.setContactConditions(id: id, conditions: [away]), state: fixture.state) == .stricter, "adding is stricter")
+        fixture.state.overrides.contacts[0].approvalConditions = [away]
+        expect(ChangeEngine.classify(.setContactConditions(id: id, conditions: []), state: fixture.state) == .lenient, "removing is looser")
+        expect(ChangeEngine.overrideCapability(for: .setContactConditions(id: id, conditions: [])) == nil, "never skipped")
+        fixture.state.overrides.contacts[0].approvalConditions = []
+        SharedStore.save(fixture.state)
+        expect(ChangeEngine.queue(.setContactConditions(id: id, conditions: [.unreadable])) == nil, "invalid refused")
+        expect(ChangeEngine.queue(.setContactConditions(id: id, conditions: [])) == nil, "no change refused")
+        expect(ChangeEngine.queue(.setContactConditions(id: UUID(), conditions: [away])) == nil, "unknown contact refused")
+        guard let change = ChangeEngine.queue(.setContactConditions(id: id, conditions: [away])) else {
+            expect(false, "conditions not queued"); return
+        }
+        TimeGuard.date = max(TimeGuard.date, change.appliesAt)
+        ChangeEngine.applyDueChanges()
+        expect(SharedStore.state.overrides.contacts[0].approvalConditions == [away], "conditions applied")
+        // Taking them away waits, keeps them until then, and is one change per contact.
+        guard let removal = ChangeEngine.queue(.setContactConditions(id: id, conditions: [])) else {
+            expect(false, "removal not queued"); return
+        }
+        expect(removal.appliesAt > TimeGuard.date, "loosening waits")
+        expect(SharedStore.state.overrides.contacts[0].approvalConditions == [away], "kept while waiting")
+        expect(ChangeEngine.queue(.setContactPermissions(id: id, allowed: [])) == nil, "one change per contact")
+        TimeGuard.date = removal.appliesAt
+        ChangeEngine.applyDueChanges()
+        expect(SharedStore.state.overrides.contacts[0].approvalConditions.isEmpty, "removed after the wait")
+        checked += 1
+    }
     // No self-override of scope policies and no authorized subset of a mixed batch.
     for gate in 0..<4 {
         for scenario in ["scope", "mixedScope", "mixed", "missing"] {

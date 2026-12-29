@@ -310,13 +310,15 @@ check(rows(stateWith([mexicoSunday, allThree]), sundayNoon).count == 2, "countri
 check(rows(stateWith([mexicoSunday, allThree]), mondayNoon).isEmpty, "…not on Monday")
 
 // MARK: Place choices (C10, C11, C12)
-check(PlaceChoices.sizes == [100, 250, 500, 1000, 2000] && PlaceChoices.sizes.max() == 2000, "five sizes, capped at 2 km")
+check(PlaceChoices.sizes == [100, 250, 500, 1000, 2000, 5000, 10_000, 25_000], "eight sizes, capped at 25 km")
 check(PlaceChoices.sizes.contains(PlaceChoices.defaultRadius), "the default is one of them")
-check(Set(PlaceChoices.sizes.map(PlaceChoices.sizeWordsKey)).count == 5, "words for each size")
+check(Set(PlaceChoices.sizes.map(PlaceChoices.sizeWordsKey)).count == 8, "words for each size")
 let centre = PlaceCentre(latitude: 19.4326, longitude: -99.1332)
 check(PlaceChoices.place(name: "  Home ", centre: centre, radius: 250)
       == ConditionalPlace(name: "Home", latitude: 19.4326, longitude: -99.1332, radiusMeters: 250), "trimmed name")
-check(PlaceChoices.place(name: "Home", centre: centre, radius: 5000) == nil, "no 5 km place")
+check(PlaceChoices.place(name: "Home", centre: centre, radius: 50_000) == nil, "no 50 km place")
+check(PlaceChoices.sizes.indices.allSatisfy { PlaceChoices.sizeIndex(PlaceChoices.sizes[$0]) == $0 }, "slider positions")
+check(PlaceChoices.sizes[PlaceChoices.sizeIndex(300)] == PlaceChoices.defaultRadius, "an unlisted size is the default")
 check(PlaceChoices.place(name: "Home", centre: centre, radius: 300) == nil, "no free entry")
 check(PlaceChoices.place(name: " ", centre: centre, radius: 250) == nil, "needs a name")
 check(PlaceChoices.place(name: "Home", centre: nil, radius: 250) == nil, "needs a centre")
@@ -437,17 +439,21 @@ assert 'let decided = manager.authorizationStatus != .notDetermined' in auth_src
 assert re.search(r'case \.denied: return \.denied\s+@unknown default: return \.denied', locator), 'unknown status fails closed'
 assert '@MainActor\nfinal class LocationCheck' in locator
 
-# Only the check-in, place and country sheets read location, each with its own reader.
+# Only the check-in, place and country sheets, and (2.2.0) asking a contact
+# with conditions, read location, each with its own reader.
 readers = {}
 for directory in ('Latch', 'Shared', 'LatchMonitor', 'LatchReport', 'LatchWidgets', 'LatchShieldUI'):
     for path in (ROOT / directory).rglob('*.swift'):
         text = path.read_text()
         if path.name != 'LocationCheck.swift':
-            for word in ('import CoreLocation', 'CLLocationManager', 'CLGeocoder', 'import MapKit'):
+            for word in ('import CoreLocation', 'CLLocationManager', 'CLGeocoder'):
                 assert word not in text, ('CoreLocation only in Latch/LocationCheck.swift', path, word)
+            if path.name != 'PlaceMapPicker.swift':
+                assert 'MapKit' not in text and 'MKLocalSearch' not in text, ('MapKit only in the map picker', path)
             if 'LocationCheck' in text:
                 readers[path.name] = text
-assert set(readers) - {'RulesPresentation.swift'} == {'CheckInSheet.swift', 'PlaceEditor.swift', 'CountryPicker.swift'}, \
+assert set(readers) - {'RulesPresentation.swift'} == {'CheckInSheet.swift', 'PlaceEditor.swift', 'CountryPicker.swift',
+                                                    'SkipWaitSheet.swift'}, \
     sorted(readers)
 for name in ('CheckInSheet.swift', 'PlaceEditor.swift', 'CountryPicker.swift'):
     text = readers[name]
@@ -507,13 +513,26 @@ place_editor = readers['PlaceEditor.swift']
 assert 'LocationTrust.centre(outcome, wallNow: Date())' in place_editor
 set_here = declaration(place_editor, 'private func setFromHere()')
 assert 'case .notAsked:\n            asking = true' in set_here and 'case .denied, .restricted:' in set_here
-assert 'ChoiceList(selection: $radius, options: PlaceChoices.sizes.map' in place_editor, 'only the fixed sizes'
+assert 'PlaceSizeSlider(radius: $radius)' in place_editor, 'only the fixed sizes'
 assert 'PlaceChoices.otherPlaces(state: model.state, excluding: ruleID)' in place_editor
 # Review fix: copying a place cancels a fix still on its way, so it can't
-# replace the copied centre a moment later.
+# replace the copied centre a moment later. The map does the same (2.2.0).
 copy = place_editor.split('private var copyMenu: some View {', 1)[1].split('} label: {', 1)[0]
-assert copy.index('generation += 1') < copy.index('locator.cancel()') < copy.index('centre = PlaceCentre('), copy
-assert 'geocode' not in place_editor.lower() and 'Map(' not in place_editor, 'no address search or map (C12)'
+drop_fix = declaration(place_editor, 'private func dropFix()')
+assert drop_fix.index('generation += 1') < drop_fix.index('locator.cancel()'), drop_fix
+assert copy.index('dropFix()') < copy.index('centre = PlaceCentre('), copy
+picked = place_editor.split('PlaceMapPicker(centre: centre, radius: radius) { choice in', 1)[1].split('.onDisappear', 1)[0]
+assert picked.index('dropFix()') < picked.index('centre = choice.centre'), picked
+# 2.2.0 §3: the map never shows or reads where you are, searches only on the
+# user's Search tap, keeps nothing, and says what Apple Maps gets.
+picker = (ROOT / 'Latch/PlaceMapPicker.swift').read_text()
+assert 'map.showsUserLocation = false' in picker and 'userLocation' not in picker.replace('showsUserLocation', '')
+assert 'LocationCheck' not in picker.replace('LocationTrust', ''), 'no location read'
+assert picker.count('MKLocalSearch(request: request).start()') == 1 and 'MKLocalSearchCompleter' not in picker
+assert picker.count('find)') == 1 and 'find()' not in picker.replace('private func find()', ''), 'only .onSubmit(find)'
+assert 'tr("Apple Maps loads this area and gets what you search for.")' in picker
+for forbidden in ('print(', 'NSLog', 'UserDefaults', 'AppStorage', 'SharedStore', 'URLSession'):
+    assert forbidden not in picker, ('nothing logged or saved', forbidden)
 print('When & where location source guards passed: one fix, While Using, host only, nothing kept or logged')
 
 # --- Permission strings: build settings, Info.plist, InfoPlist.xcstrings ---
@@ -531,7 +550,7 @@ assert len(host) == 2, ('Debug and Release host configurations', len(host))
 values = [re.search(KEY + r' = "((?:[^"\\]|\\.)*)";', block) for block in host]
 assert all(values) and values[0].group(1) == values[1].group(1), 'Debug and Release use the same purpose string'
 when_in_use = values[0].group(1)
-assert 'Check in' in when_in_use and "isn't sent" in when_in_use, when_in_use
+assert 'Check in' in when_in_use and 'ask a contact' in when_in_use and "isn't sent" in when_in_use, when_in_use
 for block in others:
     assert 'NSLocation' not in block, 'extensions never ask for location'
 for word in ('NSLocationAlways', 'NSLocationUsageDescription', 'NSLocationAlwaysAndWhenInUse'):
@@ -571,7 +590,7 @@ for key in expected_en:
     assert localizations['en']['stringUnit']['value'] == expected_en[key], ('English matches the plist', key)
     assert len({v['stringUnit']['value'] for v in localizations.values()}) == len(localizations), ('each language its own', key)
 privacy = (ROOT / 'Latch/PrivacyInfo.xcprivacy').read_text()
-assert 'Location' not in privacy, 'location is processed on the device only: no collected data type (logged decision)'
+assert 'Location' not in privacy, 'location is processed on the device only, and typed map searches go straight to Apple Maps: no collected data type'
 print('When & where permission strings passed: Debug = Release, While Using only, generated catalog, original 8 languages present')
 
 # --- Translations of the new place words ------------------------------------

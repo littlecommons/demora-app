@@ -451,7 +451,7 @@ for path in (ROOT / 'Latch').glob('*.swift'):
     text = path.read_text()
     if path.name != 'LocationCheck.swift':
         assert 'import CoreLocation' not in text, ('CoreLocation only in LocationCheck.swift', path.name)
-    if path.name not in ('LocationCheck.swift', 'CheckInSheet.swift', 'PlaceEditor.swift', 'CountryPicker.swift'):
+    if path.name not in ('LocationCheck.swift', 'CheckInSheet.swift', 'PlaceEditor.swift', 'CountryPicker.swift', 'SkipWaitSheet.swift'):
         assert 'LocationCheck()' not in text, \
             ("location is read only from Check in, Set to where I am now or Use the country I'm in", path.name)
 print('When & where source guards passed: receipt-only editor, places through the place sheet, Check in on, owned windows')

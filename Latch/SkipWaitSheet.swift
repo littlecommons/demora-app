@@ -694,6 +694,16 @@ private struct ContactRequestStep: View {
     @State private var verifying = false
     @State private var error: String?
     @State private var pollTask: Task<Void, Never>?
+    /// Contacts whose conditions weren't true at the last check.
+    @State private var failures: [ContactConditionFailure] = []
+    @State private var checkingConditions = false
+    /// The in-sheet card before iOS's prompt.
+    @State private var askingLocation = false
+    @State private var requestingPermission = false
+    /// Bumped when the page goes away: a check still running then sends nothing.
+    @State private var generation = 0
+    @StateObject private var locator = LocationCheck()
+    @Environment(\.locale) private var locale
 
     @State private var emailSent = false
     @State private var latchSent = false
@@ -746,7 +756,11 @@ private struct ContactRequestStep: View {
                 usage = try? await EmailCodeService.usage()
             }
         }
-        .onDisappear { pollTask?.cancel() }
+        .onDisappear {
+            pollTask?.cancel()
+            generation += 1
+            locator.stop()
+        }
     }
 
     // Step 1: who to ask, an optional message, Send request.
@@ -771,11 +785,29 @@ private struct ContactRequestStep: View {
             if let u = usage, selectedContacts.contains(where: \.isEmail) {
                 EmailUsageBars(usage: u)
             }
-            Button(sending ? tr("Sending…") : tr("Send request")) {
-                Task { await send() }
+            ForEach(failures) { failure in
+                ContactConditionFailureCard(name: displayName(failure.contact), failure: failure)
             }
-            .buttonStyle(DemoraPrimaryButtonStyle())
-            .disabled(selectedContacts.isEmpty || sending)
+            if askingLocation {
+                Text(tr("Demora checks where you are once to see who you can ask. It doesn't send your location."))
+                    .demoraType(.meta)
+                    .foregroundStyle(Ink.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(tr("Allow location")) { allowLocation() }
+                    .buttonStyle(DemoraPrimaryButtonStyle())
+                    .disabled(requestingPermission)
+                Button(tr("Not now")) { askingLocation = false }
+                    .buttonStyle(.plain)
+                    .font(DemoraType.button)
+                    .foregroundStyle(accent)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            } else {
+                Button(checkingConditions ? tr("Checking…") : (sending ? tr("Sending…") : tr("Send request"))) {
+                    Task { await send() }
+                }
+                .buttonStyle(DemoraPrimaryButtonStyle())
+                .disabled(selectedContacts.isEmpty || sending)
+            }
         }
     }
 
@@ -783,20 +815,25 @@ private struct ContactRequestStep: View {
         let isOn = selected.contains(contact.id)
         return Button {
             if isOn { selected.remove(contact.id) } else { selected.insert(contact.id) }
+            askingLocation = false
         } label: {
             HStack(spacing: DemoraSpace.s) {
                 ContactAvatarView(avatar: contact.latchUserCode.flatMap {
                     resolvedAvatar(forCode: $0, model: model)
                 } ?? contact.avatar, size: 36)
                 VStack(alignment: .leading, spacing: DemoraSpace.xxs) {
-                    Text(contact.latchUserCode.map {
-                        resolvedName(forCode: $0, model: model, fallback: contact.name)
-                    } ?? contact.name)
+                    Text(displayName(contact))
                         .demoraType(.cardTitle).foregroundStyle(Ink.ink)
                     Text(usable ? (contact.isEmail ? tr("gets an email code") : tr("asks in their Demora app"))
                          : (contact.isEmail ? tr("Email approvals aren't available in this version")
                                             : tr("Can't reach right now")))
                         .demoraType(.meta).foregroundStyle(Ink.inkSoft)
+                    if usable, !contact.approvalConditions.isEmpty {
+                        Text(ContactConditionText.summary(contact.approvalConditions, locale: locale))
+                            .demoraType(.meta).foregroundStyle(Ink.inkSoft)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 Spacer(minLength: DemoraSpace.xs)
                 if usable {
@@ -882,6 +919,105 @@ private struct ContactRequestStep: View {
         return tr("Your contact received a code by email. Enter it here. It expires in 15 minutes.")
     }
 
+    private func displayName(_ contact: TrustedContact) -> String {
+        contact.latchUserCode.map { resolvedName(forCode: $0, model: model, fallback: contact.name) }
+            ?? contact.name
+    }
+
+    private func allowLocation() {
+        guard !requestingPermission else { return }
+        requestingPermission = true
+        let token = generation
+        Task { @MainActor in
+            await locator.requestPermission()
+            requestingPermission = false
+            guard token == generation else { return }
+            askingLocation = false
+            // Not answered: the card comes back on the next tap, never a loop.
+            guard locator.permission != .notAsked else { return }
+            await send()
+        }
+    }
+
+    /// Conditions of the chosen contacts, checked now with at most one read
+    /// (docs/release-2.2.0.md §2, R1, R2). Nil: nothing may be sent; the page
+    /// says why. Keeps which conditions passed, never where you are.
+    private func checkConditions(of recipients: [TrustedContact]) async -> ContactConditionChecks? {
+        let limited = recipients.filter { !$0.approvalConditions.isEmpty }
+        guard !limited.isEmpty else { return ContactConditionChecks.none }
+        checkingConditions = true
+        defer { checkingConditions = false }
+        let token = generation
+        // Days, times and dates first: location is read only for someone it
+        // could still say yes for (like the check-in, C8).
+        let early = ConditionalClockInput.current(for: SharedStore.loadState())
+        let ruledOut = Set(limited.filter { contact in
+            contact.approvalConditions.contains {
+                !$0.condition.usesLocation
+                    && ConditionEvaluator.contactResult($0, clock: early, location: .notRead).status != .met
+            }
+        }.map(\.id))
+        let conditions = limited.filter { !ruledOut.contains($0.id) }
+            .flatMap(\.approvalConditions).map(\.condition)
+        var location = ConditionalLocationInput.notRead
+        if conditions.contains(where: \.usesLocation) {
+            switch locator.permission {
+            case .notAsked:
+                askingLocation = true
+                return nil
+            case .denied, .restricted:
+                location = .unavailable(.locationOff)
+            case .allowed:
+                location = await readLocation(for: conditions, token: token)
+            }
+        }
+        guard token == generation else { return nil }
+        let clock = ConditionalClockInput.current(for: SharedStore.loadState())
+        var passed: [UUID: [ContactCondition]] = [:]
+        for contact in limited {
+            let skipped = ruledOut.contains(contact.id)
+            let results = contact.approvalConditions.map { item in
+                skipped && item.condition.usesLocation
+                    ? ConditionResult(status: .notNeeded, reason: .notNeeded)
+                    : ConditionEvaluator.contactResult(item, clock: clock, location: location)
+            }
+            if results.allSatisfy({ $0.status == .met }) {
+                passed[contact.id] = contact.approvalConditions
+            } else {
+                failures.append(ContactConditionFailure(contact: contact, results: results))
+                selected.remove(contact.id)
+            }
+        }
+        return failures.isEmpty
+            ? ContactConditionChecks(passed: passed, checkedAt: clock.guardedNow) : nil
+    }
+
+    private func readLocation(for conditions: [ConditionalCondition],
+                              token: Int) async -> ConditionalLocationInput {
+        var needsPlace = false, needsCountry = false
+        for condition in conditions {
+            if case .place = condition { needsPlace = true }
+            if case .country = condition { needsCountry = true }
+        }
+        var country: LocationTrust.CountryAt?
+        if needsCountry {
+            let borders = await Task.detached(priority: .userInitiated) { CountryBorders.bundled }.value
+            country = borders.map { borders in { borders.lookup(latitude: $0, longitude: $1) } }
+        }
+        guard token == generation else { return .notRead }
+        var outcome = await locator.readOnce(wantsPrecise: needsPlace)
+        guard token == generation else { return .notRead }
+        // Approximate Location near a border: once more, precisely.
+        if !needsPlace, case .sample(let sample, precise: false) = outcome,
+           let found = country?(sample.latitude, sample.longitude),
+           found.borderDistanceMeters <= LocationTrust.trustedAccuracy(sample, precise: false)
+               + ConditionEvaluator.borderMargin,
+           LocationTrust.preciseCouldDecide(sample, country: country) {
+            outcome = await locator.readOnce(wantsPrecise: true)
+        }
+        return LocationTrust.checkInInput(outcome, wallNow: Date(), country: country)
+    }
+
     private func send() async {
         #if DEBUG
         if DemoMode.isOn { return }   // screenshot demo: never send a real request
@@ -909,6 +1045,8 @@ private struct ContactRequestStep: View {
                 return
             }
         }
+        failures = []
+        guard let checks = await checkConditions(of: selectedContacts) else { return }
         let requestId = reqId
         let currentState = SharedStore.loadState()
         guard !SharedStore.stateRecoveryNeeded else {
@@ -916,7 +1054,7 @@ private struct ContactRequestStep: View {
             return
         }
         let recipients = currentContacts(in: currentState.overrides)
-            .filter { $0.1 && selected.contains($0.0.id) }.map(\.0)
+            .filter { $0.1 && selected.contains($0.0.id) && checks.allows($0.0, now: TimeGuard.now()) }.map(\.0)
         guard !recipients.isEmpty else {
             error = approvalError
             return
@@ -953,7 +1091,8 @@ private struct ContactRequestStep: View {
                 let latest = SharedStore.loadState()
                 let recipientIDs = Set(recipients.map(\.id))
                 let currentRecipients = SharedStore.stateRecoveryNeeded ? [] : currentContacts(in: latest.overrides)
-                    .filter { $0.1 && recipientIDs.contains($0.0.id) }
+                    .filter { $0.1 && recipientIDs.contains($0.0.id)
+                        && checks.allows($0.0, now: TimeGuard.now()) }
                     .map(\.0).filter { $0.latchUserCode != nil }
                 let currentCodes = currentRecipients.compactMap(\.latchUserCode)
                 if !currentCodes.isEmpty {
@@ -988,13 +1127,13 @@ private struct ContactRequestStep: View {
                 ContactsRelay.recordOutgoingExtra(extraContext,
                                                   email: emailOK, relay: codesOK,
                                                   emailContactIDs: emailIDs,
-                                                  relayContactIDs: relayIDs)
+                                                  relayContactIDs: relayIDs, checks: checks)
             } else {
                 ContactsRelay.recordOutgoing(requestId: requestId,
                                              changeIds: changes.map(\.id),
                                              email: emailOK, relay: codesOK,
                                              emailContactIDs: emailIDs,
-                                             relayContactIDs: relayIDs)
+                                             relayContactIDs: relayIDs, checks: checks)
             }
             sent = true
         }

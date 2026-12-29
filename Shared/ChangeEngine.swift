@@ -408,8 +408,8 @@ enum ChangeEngine {
     }
 
     enum ContactApprovalSource {
-        case relay(contactIDs: [UUID], approvedCodes: Set<String>)
-        case email(contactIDs: [UUID])
+        case relay(contactIDs: [UUID], approvedCodes: Set<String>, checks: ContactConditionChecks = .none)
+        case email(contactIDs: [UUID], checks: ContactConditionChecks = .none)
     }
 
     /// Contact permissions are checked on the same serialized queue that
@@ -448,13 +448,16 @@ enum ChangeEngine {
                                          required: Set<OverrideCapability>) -> Bool {
         guard state.overrides.contactsEnabled else { return false }
         switch source {
-        case .relay(let contactIDs, let approvedCodes):
+        case .relay(let contactIDs, let approvedCodes, let checks):
+            let now = TimeGuard.now()
             return !contactIDs.isEmpty && state.overrides.contacts.contains { contact in
                 contactIDs.contains(contact.id) && contact.isUsable
                     && required.isSubset(of: contact.allowed)
                     && contact.latchUserCode.map(approvedCodes.contains) == true
+                    && checks.allows(contact, now: now)
             }
-        case .email(let contactIDs):
+        case .email(let contactIDs, let checks):
+            let now = TimeGuard.now()
             // The Worker uses one code for all recipients. Every recipient
             // must remain permitted because the code cannot identify which
             // person supplied it.
@@ -462,6 +465,7 @@ enum ChangeEngine {
                 state.overrides.contacts.contains { contact in
                     contact.id == id && contact.isEmail && contact.isUsable
                         && required.isSubset(of: contact.allowed)
+                        && checks.allows(contact, now: now)
                 }
             }
         }
@@ -519,7 +523,7 @@ enum ChangeEngine {
             return .contactChanges
         case .setMathOverride, .setPasswordOverride, .upsertPasswordPolicy,
              .removePasswordPolicy, .upsertPhrasePolicy, .removePhrasePolicy,
-             .setContactPermissions:
+             .setContactPermissions, .setContactConditions:
             return nil // self-override policies never edit themselves instantly
         }
     }
@@ -690,6 +694,10 @@ enum ChangeEngine {
             guard let old = state.overrides.contacts.first(where: { $0.id == id })?.allowed
             else { return .lenient }
             return allowed.isSubset(of: old) ? .stricter : .lenient
+        case .setContactConditions(let id, let conditions):
+            guard let old = state.overrides.contacts.first(where: { $0.id == id })?.approvalConditions
+            else { return .lenient }
+            return ContactCondition.isStricter(conditions, than: old) ? .stricter : .lenient
         case .addSchedule:
             return .stricter
         case .updateScheduleSelection:
@@ -827,6 +835,10 @@ enum ChangeEngine {
             let name = state.overrides.contacts
                 .first { $0.id == id }?.name ?? tr("contact")
             return String(format: tr("Change trusted-contact permissions: %@"), name)
+        case .setContactConditions(let id, _):
+            let name = state.overrides.contacts
+                .first { $0.id == id }?.name ?? tr("contact")
+            return String(format: tr("Change when %@ can approve"), name)
         case .addSchedule(let s):
             return String(format: tr("Add schedule: %@ (%@ %@)"),
                           s.name, s.mode.label, s.windowLabel)
@@ -940,7 +952,7 @@ enum ChangeEngine {
             return "addContact-\(c.detail.lowercased())"
         case .removeContact(let id):
             return "contact-\(id.uuidString)"
-        case .setContactPermissions(let id, _):
+        case .setContactPermissions(let id, _), .setContactConditions(let id, _):
             return "contact-\(id.uuidString)"
         case .addSchedule(let s):
             return "addSchedule-\(s.name.lowercased())"
@@ -1036,6 +1048,14 @@ enum ChangeEngine {
         if case .setContactPermissions(let id, let allowed) = action {
             guard let contact = state.overrides.contacts.first(where: { $0.id == id }),
                   contact.allowed != allowed else { return nil }
+        }
+        if case .setContactConditions(let id, let conditions) = action {
+            guard let contact = state.overrides.contacts.first(where: { $0.id == id }),
+                  ContactCondition.areValid(conditions),
+                  contact.approvalConditions != conditions else { return nil }
+        }
+        if case .addContact(let contact) = action {
+            guard ContactCondition.areValid(contact.approvalConditions) else { return nil }
         }
         if case .configureLimit(let limit) = action {
             guard state.limits.contains(where: { $0.id == limit.id }),
@@ -1752,6 +1772,10 @@ enum ChangeEngine {
         case .setContactPermissions(let id, let allowed):
             if let index = state.overrides.contacts.firstIndex(where: { $0.id == id }) {
                 state.overrides.contacts[index].allowed = allowed
+            }
+        case .setContactConditions(let id, let conditions):
+            if let index = state.overrides.contacts.firstIndex(where: { $0.id == id }) {
+                state.overrides.contacts[index].approvalConditions = conditions
             }
         case .addSchedule(let s):
             state.schedules.append(s)

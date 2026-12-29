@@ -54,6 +54,8 @@ store_logic = store_logic.replace("in defaults: UserDefaults", "in defaults: Loc
 store_logic = store_logic.replace(block(store, "private static var stateCoordinationURL: URL?"),
     'private static var stateCoordinationURL: URL? { FileManager.default.temporaryDirectory.appendingPathComponent(defaults.suite + ".lock") }')
 
+assert 'static let seenKey = "latch.littleCommons.seen"' in (ROOT / 'Latch/LittleCommonsNews.swift').read_text()
+
 infrastructure = r'''
 import Foundation
 struct FamilyActivitySelection: Codable, Equatable {
@@ -139,6 +141,8 @@ enum LimitFeatures {
     static func reconcile(state: LatchState) { Effects.monitoring += 1 }
 }
 enum ShieldController { static func refresh() { Effects.monitoring += 1 } }
+// The marker's real key is checked against Latch/LittleCommonsNews.swift above.
+enum LittleCommonsNews { static let seenKey = "latch.littleCommons.seen" }
 final class AppModel {
     var setupStorageUnavailable = false
     var state = LatchState()

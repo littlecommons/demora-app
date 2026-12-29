@@ -14,6 +14,7 @@ enum OverrideCapability: String, CaseIterable, Hashable {
 
 enum ChangeAction {
     case setContactPermissions(id: UUID, allowed: Set<OverrideCapability>)
+    case setContactConditions(id: UUID, conditions: [String])
     case removeContact(id: UUID)
     case unrelated
 }
@@ -26,6 +27,8 @@ struct PendingChange {
 let contactID = UUID()
 let otherID = UUID()
 let edit = PendingChange(action: .setContactPermissions(id: contactID, allowed: [.extraTime]))
+let conditions = PendingChange(action: .setContactConditions(id: contactID, conditions: []))
+precondition(ContactPermissionPresentation.pendingChange(for: contactID, in: [conditions])?.id == conditions.id)
 let removal = PendingChange(action: .removeContact(id: contactID))
 let otherEdit = PendingChange(action: .setContactPermissions(id: otherID, allowed: []))
 let unrelated = PendingChange(action: .unrelated)

@@ -12,7 +12,7 @@ enum ContactPermissionPresentation {
     static func pendingChange(for contactID: UUID, in changes: [PendingChange]) -> PendingChange? {
         changes.first { change in
             switch change.action {
-            case .setContactPermissions(let id, _), .removeContact(let id):
+            case .setContactPermissions(let id, _), .setContactConditions(let id, _), .removeContact(let id):
                 return id == contactID
             default: return false
             }

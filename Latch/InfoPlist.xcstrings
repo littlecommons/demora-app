@@ -548,265 +548,265 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تقرأ Demora موقعك مرة واحدة عندما تضغط تسجيل الحضور أو تحدد مكانًا أو تستخدم البلد الذي أنت فيه، لترى هل ينطبق مكان القاعدة أو بلدها. لا يُرسل موقعك إلى أي مكان؛ لا يُحتفظ إلا بالأماكن التي تحفظها."
+            "value": "تقرأ Demora موقعك مرة واحدة عندما تضغط تسجيل الحضور أو ترسل طلبًا إلى جهة اتصال أو تحدد مكانًا أو تستخدم البلد الذي أنت فيه، لترى هل ينطبق مكان أو بلد. لا يُرسل موقعك إلى أي مكان؛ لا يُحتفظ إلا بالأماكن التي تحفظها."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "চেক ইন ট্যাপ করলে, জায়গা ঠিক করলে বা আপনার দেশ ব্যবহার করলে Demora একবার আপনার লোকেশন পড়ে, কোনো নিয়মের জায়গা বা দেশ প্রযোজ্য কি না দেখতে। আপনার লোকেশন কোথাও পাঠানো হয় না; শুধু আপনার সেভ করা জায়গা থাকে।"
+            "value": "চেক ইন ট্যাপ করলে, কোনো যোগাযোগকে অনুরোধ করলে, জায়গা ঠিক করলে বা আপনার দেশ ব্যবহার করলে Demora একবার আপনার লোকেশন পড়ে, কোনো জায়গা বা দেশ প্রযোজ্য কি না দেখতে। আপনার লোকেশন কোথাও পাঠানো হয় না; শুধু আপনার সেভ করা জায়গা থাকে।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora llegeix la teva ubicació una vegada quan toques Check-in, fixes un lloc o fas servir el país on ets, per veure si s'aplica el lloc o país d'una regla. La teva ubicació no s'envia enlloc; només es conserven els llocs que deses."
+            "value": "Demora llegeix la teva ubicació una vegada quan toques Check-in, demanes a un contacte, fixes un lloc o fas servir el país on ets, per veure si s'aplica un lloc o un país. La teva ubicació no s'envia enlloc; només es conserven els llocs que deses."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora zjistí vaši polohu jednou, když klepnete na Přihlásit se, nastavíte místo nebo použijete zemi, ve které jste, aby zjistila, zda platí místo nebo země pravidla. Vaše poloha se nikam neodesílá; ukládají se jen místa, která uložíte."
+            "value": "Demora zjistí vaši polohu jednou, když klepnete na Přihlásit se, požádáte kontakt, nastavíte místo nebo použijete zemi, ve které jste, aby zjistila, zda platí místo nebo země. Vaše poloha se nikam neodesílá; ukládají se jen místa, která uložíte."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora læser din position én gang, når du trykker på Tjek ind, sætter et sted eller bruger det land, du er i, for at se, om en regels sted eller land gælder. Din position sendes ikke nogen steder; kun de steder, du gemmer, bevares."
+            "value": "Demora læser din position én gang, når du trykker på Tjek ind, spørger en kontakt, sætter et sted eller bruger det land, du er i, for at se, om et sted eller land gælder. Din position sendes ikke nogen steder; kun de steder, du gemmer, bevares."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora liest deinen Standort einmal, wenn du auf „Einchecken“ tippst, einen Ort festlegst oder das Land verwendest, in dem du bist, um zu prüfen, ob der Ort oder das Land einer Regel zutrifft. Dein Standort wird nirgendwohin gesendet; gespeichert werden nur die Orte, die du speicherst."
+            "value": "Demora liest deinen Standort einmal, wenn du auf „Einchecken“ tippst, einen Kontakt fragst, einen Ort festlegst oder das Land verwendest, in dem du bist, um zu prüfen, ob ein Ort oder Land zutrifft. Dein Standort wird nirgendwohin gesendet; gespeichert werden nur die Orte, die du speicherst."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το Demora διαβάζει την τοποθεσία σου μία φορά όταν πατάς Check-in, ορίζεις ένα μέρος ή χρησιμοποιείς τη χώρα όπου βρίσκεσαι, για να δει αν ισχύει το μέρος ή η χώρα ενός κανόνα. Η τοποθεσία σου δεν στέλνεται πουθενά· κρατιούνται μόνο τα μέρη που αποθηκεύεις."
+            "value": "Το Demora διαβάζει την τοποθεσία σου μία φορά όταν πατάς Check-in, ρωτάς μια επαφή, ορίζεις ένα μέρος ή χρησιμοποιείς τη χώρα όπου βρίσκεσαι, για να δει αν ισχύει ένα μέρος ή μια χώρα. Η τοποθεσία σου δεν στέλνεται πουθενά· κρατιούνται μόνο τα μέρη που αποθηκεύεις."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora reads your location once when you tap Check in, set a place or use the country you're in, to see if a rule's place or country applies. Your location isn't sent anywhere; only the places you save are kept."
+            "value": "Demora reads your location once when you tap Check in, ask a contact, set a place or use the country you're in, to see if a place or country applies. Your location isn't sent anywhere; only the places you save are kept."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora lee tu ubicación una vez cuando tocas Comprobar, defines un lugar o usas el país en el que estás, para ver si se cumple el lugar o el país de una regla. Tu ubicación no se envía a ningún sitio; solo se guardan los lugares que guardas."
+            "value": "Demora lee tu ubicación una vez cuando tocas Comprobar, pides algo a un contacto, defines un lugar o usas el país en el que estás, para ver si se cumple un lugar o un país. Tu ubicación no se envía a ningún sitio; solo se guardan los lugares que guardas."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora lukee sijaintisi kerran, kun napautat Kirjaudu sisään, asetat paikan tai käytät maata, jossa olet, nähdäkseen, koskeeko säännön paikka tai maa sinua. Sijaintiasi ei lähetetä minnekään; vain tallentamasi paikat säilytetään."
+            "value": "Demora lukee sijaintisi kerran, kun napautat Kirjaudu sisään, pyydät yhteyshenkilöltä, asetat paikan tai käytät maata, jossa olet, nähdäkseen, täsmääkö paikka tai maa. Sijaintiasi ei lähetetä minnekään; vain tallentamasi paikat säilytetään."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora lit votre position une seule fois lorsque vous touchez Vérifier, définissez un lieu ou utilisez le pays où vous êtes, pour savoir si le lieu ou le pays d'une règle s'applique. Votre position n'est envoyée nulle part ; seuls les lieux que vous enregistrez sont conservés."
+            "value": "Demora lit votre position une seule fois lorsque vous touchez Vérifier, sollicitez un contact, définissez un lieu ou utilisez le pays où vous êtes, pour savoir si un lieu ou un pays s'applique. Votre position n'est envoyée nulle part ; seuls les lieux que vous enregistrez sont conservés."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તમે ચેક ઇન ટૅપ કરો, જગ્યા નક્કી કરો કે તમારો દેશ વાપરો ત્યારે નિયમની જગ્યા કે દેશ લાગુ પડે છે કે નહીં તે જોવા Demora એકવાર તમારું લોકેશન વાંચે છે. તમારું લોકેશન ક્યાંય મોકલાતું નથી; ફક્ત તમે સાચવેલી જગ્યાઓ રખાય છે."
+            "value": "તમે ચેક ઇન ટૅપ કરો, કોઈ સંપર્કને વિનંતી કરો, જગ્યા નક્કી કરો કે તમારો દેશ વાપરો ત્યારે કોઈ જગ્યા કે દેશ લાગુ પડે છે કે નહીં તે જોવા Demora એકવાર તમારું લોકેશન વાંચે છે. તમારું લોકેશન ક્યાંય મોકલાતું નથી; ફક્ત તમે સાચવેલી જગ્યાઓ રખાય છે."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora קוראת את המיקום שלכם פעם אחת כשאתם מקישים על צ׳ק-אין, מגדירים מקום או משתמשים במדינה שבה אתם נמצאים, כדי לראות אם המקום או המדינה של כלל חלים. המיקום שלכם לא נשלח לשום מקום; רק מקומות שתשמרו נשמרים."
+            "value": "Demora קוראת את המיקום שלכם פעם אחת כשאתם מקישים על צ׳ק-אין, מבקשים מאיש קשר, מגדירים מקום או משתמשים במדינה שבה אתם נמצאים, כדי לראות אם מקום או מדינה חלים. המיקום שלכם לא נשלח לשום מקום; רק מקומות שתשמרו נשמרים."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जब आप चेक इन पर टैप करते हैं, कोई जगह सेट करते हैं या जिस देश में आप हैं उसे इस्तेमाल करते हैं, तब Demora एक बार आपकी लोकेशन पढ़ता है, यह देखने के लिए कि किसी नियम की जगह या देश लागू होता है या नहीं। आपकी लोकेशन कहीं नहीं भेजी जाती; सिर्फ़ आपकी सहेजी गई जगहें रखी जाती हैं।"
+            "value": "जब आप चेक इन पर टैप करते हैं, किसी संपर्क से अनुरोध करते हैं, कोई जगह सेट करते हैं या जिस देश में आप हैं उसे इस्तेमाल करते हैं, तब Demora एक बार आपकी लोकेशन पढ़ता है, यह देखने के लिए कि कोई जगह या देश लागू होता है या नहीं। आपकी लोकेशन कहीं नहीं भेजी जाती; सिर्फ़ आपकी सहेजी गई जगहें रखी जाती हैं।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora jednom čita tvoju lokaciju kad dodirneš Prijavi se, postaviš mjesto ili koristiš državu u kojoj si, da vidi vrijedi li mjesto ili država nekog pravila. Tvoja lokacija se nigdje ne šalje; čuvaju se samo mjesta koja spremiš."
+            "value": "Demora jednom čita tvoju lokaciju kad dodirneš Prijavi se, pitaš kontakt, postaviš mjesto ili koristiš državu u kojoj si, da vidi vrijedi li mjesto ili država. Tvoja lokacija se nigdje ne šalje; čuvaju se samo mjesta koja spremiš."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Demora egyszer olvassa le a helyzetedet, amikor a Bejelentkezést érinted, helyet állítasz be, vagy azt az országot használod, ahol vagy, hogy lássa, érvényes-e egy szabály helye vagy országa. A helyzetedet sehová nem küldi el; csak az általad mentett helyek maradnak meg."
+            "value": "A Demora egyszer olvassa le a helyzetedet, amikor a Bejelentkezést érinted, megkérsz egy kapcsolattartót, helyet állítasz be, vagy azt az országot használod, ahol vagy, hogy lássa, érvényes-e egy hely vagy ország. A helyzetedet sehová nem küldi el; csak az általad mentett helyek maradnak meg."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora membaca lokasimu sekali saat kamu mengetuk Check-in, menetapkan tempat, atau memakai negara tempatmu berada, untuk melihat apakah tempat atau negara aturan berlaku. Lokasimu tidak dikirim ke mana pun; hanya tempat yang kamu simpan yang disimpan."
+            "value": "Demora membaca lokasimu sekali saat kamu mengetuk Check-in, meminta kepada kontak, menetapkan tempat, atau memakai negara tempatmu berada, untuk melihat apakah tempat atau negara berlaku. Lokasimu tidak dikirim ke mana pun; hanya tempat yang kamu simpan yang disimpan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora legge la tua posizione una volta quando tocchi Check-in, imposti un luogo o usi il paese in cui sei, per vedere se si applica il luogo o il paese di una regola. La tua posizione non viene inviata da nessuna parte; vengono conservati solo i luoghi che salvi."
+            "value": "Demora legge la tua posizione una volta quando tocchi Check-in, chiedi a un contatto, imposti un luogo o usi il paese in cui sei, per vedere se si applica un luogo o un paese. La tua posizione non viene inviata da nessuna parte; vengono conservati solo i luoghi che salvi."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "demoraは、「チェックイン」をタップしたとき、場所を設定したとき、いる国を使うときに、一度だけ現在地を確認し、ルールの場所や国が当てはまるかを調べます。位置情報はどこにも送信されず、保存した場所だけが残ります。"
+            "value": "demoraは、「チェックイン」をタップしたとき、連絡先の方にリクエストするとき、場所を設定したとき、いる国を使うときに、一度だけ現在地を確認し、場所や国が当てはまるかを調べます。位置情報はどこにも送信されず、保存した場所だけが残ります。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ನೀವು ಚೆಕ್ ಇನ್ ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ, ಸ್ಥಳ ಹೊಂದಿಸಿದಾಗ ಅಥವಾ ನೀವಿರುವ ದೇಶ ಬಳಸಿದಾಗ, ನಿಯಮದ ಸ್ಥಳ ಅಥವಾ ದೇಶ ಅನ್ವಯಿಸುತ್ತದೆಯೇ ಎಂದು ನೋಡಲು Demora ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಓದುತ್ತದೆ. ನಿಮ್ಮ ಸ್ಥಳ ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ; ನೀವು ಉಳಿಸುವ ಸ್ಥಳಗಳು ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ."
+            "value": "ನೀವು ಚೆಕ್ ಇನ್ ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ, ಸಂಪರ್ಕವನ್ನು ಕೇಳಿದಾಗ, ಸ್ಥಳ ಹೊಂದಿಸಿದಾಗ ಅಥವಾ ನೀವಿರುವ ದೇಶ ಬಳಸಿದಾಗ, ಸ್ಥಳ ಅಥವಾ ದೇಶ ಅನ್ವಯಿಸುತ್ತದೆಯೇ ಎಂದು ನೋಡಲು Demora ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಓದುತ್ತದೆ. ನಿಮ್ಮ ಸ್ಥಳ ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ; ನೀವು ಉಳಿಸುವ ಸ್ಥಳಗಳು ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "demora는 체크인을 누르거나, 장소를 설정하거나, 현재 국가를 사용할 때 규칙의 장소나 국가가 적용되는지 확인하려고 위치를 한 번 읽어요. 위치는 어디로도 전송되지 않으며 저장한 장소만 보관돼요."
+            "value": "demora는 체크인을 누르거나, 연락처에게 요청하거나, 장소를 설정하거나, 현재 국가를 사용할 때 장소나 국가가 적용되는지 확인하려고 위치를 한 번 읽어요. 위치는 어디로도 전송되지 않으며 저장한 장소만 보관돼요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ചെക്ക് ഇൻ ടാപ്പ് ചെയ്യുമ്പോഴോ സ്ഥലം സജ്ജമാക്കുമ്പോഴോ നിങ്ങൾ ഉള്ള രാജ്യം ഉപയോഗിക്കുമ്പോഴോ, ഒരു നിയമത്തിന്റെ സ്ഥലമോ രാജ്യമോ ബാധകമാണോ എന്ന് നോക്കാൻ Demora നിങ്ങളുടെ ലൊക്കേഷൻ ഒരു തവണ വായിക്കും. നിങ്ങളുടെ ലൊക്കേഷൻ എവിടേക്കും അയയ്ക്കില്ല; നിങ്ങൾ സേവ് ചെയ്യുന്ന സ്ഥലങ്ങൾ മാത്രം സൂക്ഷിക്കും."
+            "value": "ചെക്ക് ഇൻ ടാപ്പ് ചെയ്യുമ്പോഴോ ഒരു കോൺടാക്റ്റിനോട് ആവശ്യപ്പെടുമ്പോഴോ സ്ഥലം സജ്ജമാക്കുമ്പോഴോ നിങ്ങൾ ഉള്ള രാജ്യം ഉപയോഗിക്കുമ്പോഴോ, ഒരു സ്ഥലമോ രാജ്യമോ ബാധകമാണോ എന്ന് നോക്കാൻ Demora നിങ്ങളുടെ ലൊക്കേഷൻ ഒരു തവണ വായിക്കും. നിങ്ങളുടെ ലൊക്കേഷൻ എവിടേക്കും അയയ്ക്കില്ല; നിങ്ങൾ സേവ് ചെയ്യുന്ന സ്ഥലങ്ങൾ മാത്രം സൂക്ഷിക്കും."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुम्ही चेक इन टॅप करता, ठिकाण ठरवता किंवा तुम्ही ज्या देशात आहात तो वापरता तेव्हा नियमाचे ठिकाण किंवा देश लागू होतो का ते पाहण्यासाठी Demora एकदा तुमचे लोकेशन वाचते. तुमचे लोकेशन कुठेही पाठवले जात नाही; फक्त तुम्ही सेव्ह केलेली ठिकाणे राखली जातात."
+            "value": "तुम्ही चेक इन टॅप करता, एखाद्या संपर्काला विनंती करता, ठिकाण ठरवता किंवा तुम्ही ज्या देशात आहात तो वापरता तेव्हा एखादे ठिकाण किंवा देश लागू होतो का ते पाहण्यासाठी Demora एकदा तुमचे लोकेशन वाचते. तुमचे लोकेशन कुठेही पाठवले जात नाही; फक्त तुम्ही सेव्ह केलेली ठिकाणे राखली जातात."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora membaca lokasi anda sekali apabila anda mengetik Daftar masuk, menetapkan tempat atau menggunakan negara tempat anda berada, untuk melihat sama ada tempat atau negara sesuatu peraturan terpakai. Lokasi anda tidak dihantar ke mana-mana; hanya tempat yang anda simpan disimpan."
+            "value": "Demora membaca lokasi anda sekali apabila anda mengetik Daftar masuk, meminta kepada kenalan, menetapkan tempat atau menggunakan negara tempat anda berada, untuk melihat sama ada tempat atau negara terpakai. Lokasi anda tidak dihantar ke mana-mana; hanya tempat yang anda simpan disimpan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora leser posisjonen din én gang når du trykker på Sjekk inn, setter et sted eller bruker landet du er i, for å se om stedet eller landet til en regel gjelder. Posisjonen din sendes ingen steder; bare stedene du lagrer, beholdes."
+            "value": "Demora leser posisjonen din én gang når du trykker på Sjekk inn, spør en kontakt, setter et sted eller bruker landet du er i, for å se om et sted eller land gjelder. Posisjonen din sendes ingen steder; bare stedene du lagrer, beholdes."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora leest je locatie één keer wanneer je op Inchecken tikt, een plek instelt of het land gebruikt waar je bent, om te zien of de plek of het land van een regel van toepassing is. Je locatie wordt nergens naartoe verstuurd; alleen de plekken die je opslaat worden bewaard."
+            "value": "Demora leest je locatie één keer wanneer je op Inchecken tikt, een contact iets vraagt, een plek instelt of het land gebruikt waar je bent, om te zien of een plek of land van toepassing is. Je locatie wordt nergens naartoe verstuurd; alleen de plekken die je opslaat worden bewaard."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଆପଣ ଚେକ୍ ଇନ୍ ଟ୍ୟାପ୍ କଲେ, ଏକ ସ୍ଥାନ ଠିକ୍ କଲେ କିମ୍ବା ଆପଣ ଥିବା ଦେଶ ବ୍ୟବହାର କଲେ, ନିୟମର ସ୍ଥାନ କିମ୍ବା ଦେଶ ଲାଗୁ ହେଉଛି କି ନାହିଁ ଦେଖିବାକୁ Demora ଥରେ ଆପଣଙ୍କ ଲୋକେସନ୍ ପଢ଼େ। ଆପଣଙ୍କ ଲୋକେସନ୍ କେଉଁଠି ପଠାଯାଏ ନାହିଁ; କେବଳ ଆପଣ ସେଭ୍ କରିଥିବା ସ୍ଥାନ ରଖାଯାଏ।"
+            "value": "ଆପଣ ଚେକ୍ ଇନ୍ ଟ୍ୟାପ୍ କଲେ, କୌଣସି ସମ୍ପର୍କକୁ ଅନୁରୋଧ କଲେ, ଏକ ସ୍ଥାନ ଠିକ୍ କଲେ କିମ୍ବା ଆପଣ ଥିବା ଦେଶ ବ୍ୟବହାର କଲେ, କୌଣସି ସ୍ଥାନ କିମ୍ବା ଦେଶ ଲାଗୁ ହେଉଛି କି ନାହିଁ ଦେଖିବାକୁ Demora ଥରେ ଆପଣଙ୍କ ଲୋକେସନ୍ ପଢ଼େ। ଆପଣଙ୍କ ଲୋକେସନ୍ କେଉଁଠି ପଠାଯାଏ ନାହିଁ; କେବଳ ଆପଣ ସେଭ୍ କରିଥିବା ସ୍ଥାନ ରଖାଯାଏ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਇੱਕ ਵਾਰ ਪੜ੍ਹਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਚੈੱਕ ਇਨ ਛੂਹਦੇ ਹੋ, ਕੋਈ ਥਾਂ ਤੈਅ ਕਰਦੇ ਹੋ ਜਾਂ ਉਹ ਦੇਸ਼ ਵਰਤਦੇ ਹੋ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਹੋ, ਇਹ ਦੇਖਣ ਲਈ ਕਿ ਨਿਯਮ ਦੀ ਥਾਂ ਜਾਂ ਦੇਸ਼ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਕਿਤੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ; ਸਿਰਫ਼ ਉਹ ਥਾਵਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜੋ ਤੁਸੀਂ ਸੰਭਾਲਦੇ ਹੋ।"
+            "value": "Demora ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਇੱਕ ਵਾਰ ਪੜ੍ਹਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਚੈੱਕ ਇਨ ਛੂਹਦੇ ਹੋ, ਕਿਸੇ ਸੰਪਰਕ ਨੂੰ ਬੇਨਤੀ ਕਰਦੇ ਹੋ, ਕੋਈ ਥਾਂ ਤੈਅ ਕਰਦੇ ਹੋ ਜਾਂ ਉਹ ਦੇਸ਼ ਵਰਤਦੇ ਹੋ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਹੋ, ਇਹ ਦੇਖਣ ਲਈ ਕਿ ਕੋਈ ਥਾਂ ਜਾਂ ਦੇਸ਼ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਕਿਤੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ; ਸਿਰਫ਼ ਉਹ ਥਾਵਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜੋ ਤੁਸੀਂ ਸੰਭਾਲਦੇ ਹੋ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora odczytuje Twoją lokalizację raz, gdy stukniesz Sprawdź, ustawisz miejsce lub użyjesz kraju, w którym jesteś, aby sprawdzić, czy miejsce lub kraj z zasady pasuje. Twoja lokalizacja nie jest nigdzie wysyłana; zachowywane są tylko miejsca, które zapiszesz."
+            "value": "Demora odczytuje Twoją lokalizację raz, gdy stukniesz Sprawdź, poprosisz kontakt, ustawisz miejsce lub użyjesz kraju, w którym jesteś, aby sprawdzić, czy miejsce lub kraj pasuje. Twoja lokalizacja nie jest nigdzie wysyłana; zachowywane są tylko miejsca, które zapiszesz."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Demora lê sua localização uma vez quando você toca em Verificar, define um lugar ou usa o país em que está, para ver se o lugar ou o país de uma regra se aplica. Sua localização não é enviada a lugar nenhum; só os lugares que você salva são guardados."
+            "value": "O Demora lê sua localização uma vez quando você toca em Verificar, pede algo a um contato, define um lugar ou usa o país em que está, para ver se um lugar ou país se aplica. Sua localização não é enviada a lugar nenhum; só os lugares que você salva são guardados."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora îți citește locația o singură dată, când atingi Check-in, stabilești un loc sau folosești țara în care ești, ca să vadă dacă se aplică locul sau țara unei reguli. Locația ta nu este trimisă nicăieri; doar locurile pe care le salvezi sunt păstrate."
+            "value": "Demora îți citește locația o singură dată, când atingi Check-in, ceri unui contact, stabilești un loc sau folosești țara în care ești, ca să vadă dacă se aplică un loc sau o țară. Locația ta nu este trimisă nicăieri; doar locurile pe care le salvezi sunt păstrate."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora один раз определяет ваше местоположение, когда вы нажимаете «Отметиться», задаёте место или используете страну, где вы находитесь, чтобы понять, действует ли место или страна правила. Ваше местоположение никуда не отправляется; сохраняются только места, которые вы записали."
+            "value": "Demora один раз определяет ваше местоположение, когда вы нажимаете «Отметиться», просите контакт, задаёте место или используете страну, где вы находитесь, чтобы понять, подходит ли место или страна. Ваше местоположение никуда не отправляется; сохраняются только места, которые вы записали."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora raz prečíta vašu polohu, keď klepnete na Ohlásiť sa, nastavíte miesto alebo použijete krajinu, v ktorej ste, aby zistila, či platí miesto alebo krajina pravidla. Vaša poloha sa nikam neodosiela; ukladajú sa len miesta, ktoré uložíte."
+            "value": "Demora raz prečíta vašu polohu, keď klepnete na Ohlásiť sa, požiadate kontakt, nastavíte miesto alebo použijete krajinu, v ktorej ste, aby zistila, či platí miesto alebo krajina. Vaša poloha sa nikam neodosiela; ukladajú sa len miesta, ktoré uložíte."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora enkrat prebere tvojo lokacijo, ko tapneš Prijavi se, nastaviš kraj ali uporabiš državo, v kateri si, da vidi, ali velja kraj ali država pravila. Tvoja lokacija se nikamor ne pošlje; shranjeni so samo kraji, ki jih shraniš."
+            "value": "Demora enkrat prebere tvojo lokacijo, ko tapneš Prijavi se, prosiš stik, nastaviš kraj ali uporabiš državo, v kateri si, da vidi, ali velja kraj ali država. Tvoja lokacija se nikamor ne pošlje; shranjeni so samo kraji, ki jih shraniš."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora läser din plats en gång när du trycker på Checka in, anger en plats eller använder landet du är i, för att se om en regels plats eller land gäller. Din plats skickas ingenstans; bara de platser du sparar behålls."
+            "value": "Demora läser din plats en gång när du trycker på Checka in, frågar en kontakt, anger en plats eller använder landet du är i, för att se om en plats eller ett land gäller. Din plats skickas ingenstans; bara de platser du sparar behålls."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "செக் இன் தட்டும்போது, இடத்தை அமைக்கும்போது அல்லது நீங்கள் இருக்கும் நாட்டைப் பயன்படுத்தும்போது, ஒரு விதியின் இடமோ நாடோ பொருந்துகிறதா என்று பார்க்க Demora உங்கள் இருப்பிடத்தை ஒருமுறை படிக்கும். உங்கள் இருப்பிடம் எங்கும் அனுப்பப்படாது; நீங்கள் சேமிக்கும் இடங்கள் மட்டுமே வைக்கப்படும்."
+            "value": "செக் இன் தட்டும்போது, ஒரு தொடர்பிடம் கேட்கும்போது, இடத்தை அமைக்கும்போது அல்லது நீங்கள் இருக்கும் நாட்டைப் பயன்படுத்தும்போது, ஓர் இடமோ நாடோ பொருந்துகிறதா என்று பார்க்க Demora உங்கள் இருப்பிடத்தை ஒருமுறை படிக்கும். உங்கள் இருப்பிடம் எங்கும் அனுப்பப்படாது; நீங்கள் சேமிக்கும் இடங்கள் மட்டுமே வைக்கப்படும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీరు చెక్ ఇన్ నొక్కినప్పుడు, చోటును సెట్ చేసినప్పుడు లేదా మీరు ఉన్న దేశాన్ని వాడినప్పుడు, నియమం యొక్క చోటు లేదా దేశం వర్తిస్తుందో చూడడానికి Demora మీ లొకేషన్‌ను ఒక్కసారి చదువుతుంది. మీ లొకేషన్ ఎక్కడికీ పంపబడదు; మీరు సేవ్ చేసిన చోట్లు మాత్రమే ఉంటాయి."
+            "value": "మీరు చెక్ ఇన్ నొక్కినప్పుడు, కాంటాక్ట్‌ను అడిగినప్పుడు, చోటును సెట్ చేసినప్పుడు లేదా మీరు ఉన్న దేశాన్ని వాడినప్పుడు, ఏదైనా చోటు లేదా దేశం వర్తిస్తుందో చూడడానికి Demora మీ లొకేషన్‌ను ఒక్కసారి చదువుతుంది. మీ లొకేషన్ ఎక్కడికీ పంపబడదు; మీరు సేవ్ చేసిన చోట్లు మాత్రమే ఉంటాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora อ่านตำแหน่งของคุณหนึ่งครั้งเมื่อคุณแตะเช็กอิน ตั้งสถานที่ หรือใช้ประเทศที่คุณอยู่ เพื่อดูว่าสถานที่หรือประเทศของกฎใช้ได้หรือไม่ ตำแหน่งของคุณไม่ถูกส่งไปที่ใด บันทึกเฉพาะสถานที่ที่คุณบันทึก"
+            "value": "Demora อ่านตำแหน่งของคุณหนึ่งครั้งเมื่อคุณแตะเช็กอิน ส่งคำขอถึงผู้ติดต่อ ตั้งสถานที่ หรือใช้ประเทศที่คุณอยู่ เพื่อดูว่าสถานที่หรือประเทศใช้ได้หรือไม่ ตำแหน่งของคุณไม่ถูกส่งไปที่ใด บันทึกเฉพาะสถานที่ที่คุณบันทึก"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora, Kontrol et'e dokunduğunda, bir yer belirlediğinde veya bulunduğun ülkeyi kullandığında konumunu bir kez okur; böylece bir kuralın yerinin ya da ülkesinin geçerli olup olmadığını görür. Konumun hiçbir yere gönderilmez; yalnızca kaydettiğin yerler saklanır."
+            "value": "Demora, Kontrol et'e dokunduğunda, bir kişiden onay istediğinde, bir yer belirlediğinde veya bulunduğun ülkeyi kullandığında konumunu bir kez okur; böylece bir yerin ya da ülkenin geçerli olup olmadığını görür. Konumun hiçbir yere gönderilmez; yalnızca kaydettiğin yerler saklanır."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora один раз визначає ваше місцеперебування, коли ви торкаєтеся «Відмітитися», задаєте місце або використовуєте країну, де ви перебуваєте, щоб зрозуміти, чи діє місце або країна правила. Ваше місцеперебування нікуди не надсилається; зберігаються лише місця, які ви записали."
+            "value": "Demora один раз визначає ваше місцеперебування, коли ви торкаєтеся «Відмітитися», просите контакт, задаєте місце або використовуєте країну, де ви перебуваєте, щоб зрозуміти, чи підходить місце або країна. Ваше місцеперебування нікуди не надсилається; зберігаються лише місця, які ви записали."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora آپ کی لوکیشن ایک بار پڑھتا ہے جب آپ چیک اِن پر ٹیپ کریں، جگہ مقرر کریں یا جس ملک میں ہیں وہی استعمال کریں، تاکہ دیکھ سکے کہ اصول کی جگہ یا ملک لاگو ہوتا ہے یا نہیں۔ آپ کی لوکیشن کہیں نہیں بھیجی جاتی؛ صرف آپ کی محفوظ کی ہوئی جگہیں رکھی جاتی ہیں۔"
+            "value": "Demora آپ کی لوکیشن ایک بار پڑھتا ہے جب آپ چیک اِن پر ٹیپ کریں، کسی رابطے سے درخواست کریں، جگہ مقرر کریں یا جس ملک میں ہیں وہی استعمال کریں، تاکہ دیکھ سکے کہ جگہ یا ملک لاگو ہوتا ہے یا نہیں۔ آپ کی لوکیشن کہیں نہیں بھیجی جاتی؛ صرف آپ کی محفوظ کی ہوئی جگہیں رکھی جاتی ہیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demora đọc vị trí của bạn một lần khi bạn chạm Check-in, đặt một nơi hoặc dùng quốc gia bạn đang ở, để xem nơi chốn hay quốc gia của một quy tắc có áp dụng không. Vị trí của bạn không được gửi đi đâu cả; chỉ các nơi bạn lưu mới được giữ."
+            "value": "Demora đọc vị trí của bạn một lần khi bạn chạm Check-in, gửi yêu cầu cho một liên hệ, đặt một nơi hoặc dùng quốc gia bạn đang ở, để xem nơi chốn hay quốc gia có áp dụng không. Vị trí của bạn không được gửi đi đâu cả; chỉ các nơi bạn lưu mới được giữ."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当你轻点「签到」、设置地点或使用你所在的国家时，Demora 会读取一次你的位置，以判断某条规则的地点或国家是否适用。你的位置不会被发送到任何地方；只保存你保存的地点。"
+            "value": "当你轻点「签到」、向联系人发送请求、设置地点或使用你所在的国家时，Demora 会读取一次你的位置，以判断某个地点或国家是否适用。你的位置不会被发送到任何地方；只保存你保存的地点。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "當你點「簽到」、設定地點或使用你所在的國家時，Demora 會讀取一次你的位置，以判斷規則的地點或國家是否適用。你的位置不會傳送到任何地方；只會保留你儲存的地點。"
+            "value": "當你點「簽到」、向聯絡人送出請求、設定地點或使用你所在的國家時，Demora 會讀取一次你的位置，以判斷地點或國家是否適用。你的位置不會傳送到任何地方；只會保留你儲存的地點。"
           }
         }
       }

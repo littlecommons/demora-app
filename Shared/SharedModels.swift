@@ -146,6 +146,8 @@ struct TrustedContact: Codable, Equatable, Identifiable {
     /// start, but their approvals don't count until the wait ends. Decodes as
     /// false, so contacts saved before this field existed stay active.
     var awaitingActivation: Bool = false
+    /// All must be true when they are asked (2.2.0); empty means anytime.
+    var approvalConditions: [ContactCondition] = []
 
     enum Kind: Codable, Equatable {
         case email(String)
@@ -156,7 +158,8 @@ struct TrustedContact: Codable, Equatable, Identifiable {
          accepted: Bool = true, inviteId: String = "",
          allowed: Set<OverrideCapability> = Set(
              OverrideCapability.allCases.filter { $0 != .extraTime }),
-         awaitingActivation: Bool = false) {
+         awaitingActivation: Bool = false,
+         approvalConditions: [ContactCondition] = []) {
         self.id = id
         self.name = name
         self.kind = kind
@@ -164,6 +167,7 @@ struct TrustedContact: Codable, Equatable, Identifiable {
         self.inviteId = inviteId
         self.allowed = allowed
         self.awaitingActivation = awaitingActivation
+        self.approvalConditions = approvalConditions
     }
 
     /// Tolerant decode: contacts saved before these fields existed keep working.
@@ -178,6 +182,11 @@ struct TrustedContact: Codable, Equatable, Identifiable {
         allowed = try c.decodeIfPresent(Set<OverrideCapability>.self, forKey: .allowed)
             ?? Set(OverrideCapability.allCases.filter { $0 != .extraTime })
         awaitingActivation = try c.decodeIfPresent(Bool.self, forKey: .awaitingActivation) ?? false
+        // Absent: anytime, as before. Present but unreadable: never (R2).
+        if c.contains(.approvalConditions) {
+            approvalConditions = (try? c.decode([ContactCondition].self, forKey: .approvalConditions))
+                ?? [.unreadable]
+        }
     }
 
     var detail: String {
@@ -1225,6 +1234,7 @@ enum ChangeAction: Codable, Equatable {
     case addContact(TrustedContact)
     case removeContact(id: UUID)
     case setContactPermissions(id: UUID, allowed: Set<OverrideCapability>)
+    case setContactConditions(id: UUID, conditions: [ContactCondition])
     case addSchedule(BlockSchedule)
     /// Selection-only edit: preserve identity, recurrence, window, mode and
     /// addedAt precedence. Every selection change uses the less-strict delay.
@@ -1297,7 +1307,9 @@ extension TimeInterval {
 /// A saved place: the centre the user chose, never a record of where they
 /// were. Sizes are a fixed choice (C10).
 struct ConditionalPlace: Codable, Equatable {
-    static let radiusChoices = [100, 250, 500, 1000, 2000]
+    /// The only sizes. Up to 2 km until 2.2.0, which added the map and larger
+    /// places; for more than a city there are countries.
+    static let radiusChoices = [100, 250, 500, 1000, 2000, 5000, 10_000, 25_000]
     var name: String
     var latitude: Double
     var longitude: Double
@@ -1379,6 +1391,49 @@ enum ConditionalCondition: Codable, Equatable {
         case .dates(let first, let last):
             return first.isValid && last.isValid && first <= last
         }
+    }
+}
+
+/// One thing that must be true to ask a trusted contact (docs/release-2.2.0.md
+/// §2). "Not" exists only here: in a When & where rule it would make free time
+/// too easy to get (R9).
+struct ContactCondition: Codable, Equatable {
+    var condition: ConditionalCondition
+    /// "I'm not at / not in": places and countries only.
+    var negated = false
+
+    var isValid: Bool { condition.isValid && (!negated || condition.usesLocation) }
+
+    /// Saved conditions this build can't read: never true, never "anytime".
+    static let unreadable = ContactCondition(condition: .country(""))
+
+    static func areValid(_ conditions: [ContactCondition]) -> Bool {
+        conditions.count <= ConditionalRule.maximumConditions && conditions.allSatisfy(\.isValid)
+    }
+
+    /// Stricter only when everything asked before is still asked (R3).
+    static func isStricter(_ new: [ContactCondition], than old: [ContactCondition]) -> Bool {
+        !new.isEmpty && old.allSatisfy(new.contains)
+    }
+}
+
+/// What a request passed when it was sent: the exact conditions of each
+/// contact asked, and when. Never a location. An approval counts only with it.
+struct ContactConditionChecks: Codable, Equatable {
+    static let lifetime: TimeInterval = 3600
+    static let none = ContactConditionChecks(passed: [:], checkedAt: .distantPast)
+    var passed: [UUID: [ContactCondition]]
+    /// On the guarded clock (`TimeGuard.now()`), so the device clock can't stretch it.
+    var checkedAt: Date
+
+    /// Anytime contacts need no check. Otherwise the conditions must be the
+    /// ones that passed, unchanged since, within the hour (R1, R5).
+    func allows(_ contact: TrustedContact, now: Date) -> Bool {
+        if contact.approvalConditions.isEmpty { return true }
+        guard ContactCondition.areValid(contact.approvalConditions),
+              passed[contact.id] == contact.approvalConditions else { return false }
+        let age = now.timeIntervalSince(checkedAt)
+        return age >= -ConditionEvaluator.clockTolerance && age < Self.lifetime
     }
 }
 
@@ -1984,6 +2039,30 @@ enum ConditionEvaluator {
             return .unknown(.nearBorder)
         case .days, .time, .dates:
             return .unknown(.notChecked)
+        }
+    }
+
+    /// One contact condition, with the strict reading free time uses: only a
+    /// clear answer counts, in both directions (R2). "Not in" a country also
+    /// needs to know which country you are in, so the open sea can't pass.
+    static func contactResult(_ item: ContactCondition, clock: ConditionalClockInput,
+                              location: ConditionalLocationInput) -> ConditionResult {
+        guard item.isValid else { return .unknown(.notChecked) }
+        let plain = item.condition.usesLocation
+            ? locationResult(item.condition, input: location, free: true)
+            : clockResult(item.condition, clock: clock)
+        guard item.negated else { return plain }
+        switch plain.status {
+        case .met:
+            return ConditionResult(status: .notMet, reason: plain.reason)
+        case .notMet:
+            if case .country = item.condition {
+                guard case .fix(_, let country?) = location, country.regionCode != nil
+                else { return .unknown(.countryUnavailable) }
+            }
+            return ConditionResult(status: .met, reason: plain.reason)
+        case .unknown, .notNeeded:
+            return plain
         }
     }
 

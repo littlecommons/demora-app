@@ -66,7 +66,9 @@ def source_checks(app, baseline):
     # This covers setup/reset, migration, retry recovery, authorization, timing,
     # accounting access, and the actual asynchronous delayed-apply path.
     exceptions = {"queue", "refreshAfterExternalApply", "restoreFromReplay", "debugFullReset",
-                  "refreshIncomingInviteCount", "tick", "resolveInvite"}
+                  "refreshIncomingInviteCount", "tick", "resolveInvite",
+                  # 2.2.0, checked line by line below.
+                  "sendPendingEmailInvites", "completeInitialSetup"}
     unchanged = 0
     for match in re.finditer(r"^    (?:(?:private|nonisolated|static) )*func (\w+)\(",
                              baseline, re.MULTILINE):
@@ -166,7 +168,34 @@ def source_checks(app, baseline):
     tour_end = original_queue.index(tour_branch) + len(tour_branch) + 1
     expected_queue = original_queue[:tour_start] + original_queue[tour_end:]
     expected_queue = expected_queue.replace("if let change {", "if change != nil {", 1)
-    equal_source(block(app, "func queue("), expected_queue, "queue (tutorial branch only)")
+    # 2.2.0 (docs/release-2.2.0.md §1b): adding an email contact sends the code
+    # at once, through the one path Tests/EmailInvitesHarness.py checks.
+    saved = "            haptic.notificationOccurred(.success)\n"
+    assert expected_queue.count(saved) == 1
+    expected_queue = expected_queue.replace(
+        saved, saved
+        + "            // A new email contact gets the code now, not on the next tick.\n"
+        + "            if case .addContact = action { sendPendingEmailInvites() }\n", 1)
+    equal_source(block(app, "func queue("), expected_queue,
+                 "queue (tutorial branch, and the contact code only)")
+    # 2.2.0: people who set demora up now never see the little commons news.
+    setup_signature = re.search(r"    func completeInitialSetup\([^{]*", baseline).group(0)
+    setup = block(baseline, setup_signature)
+    seen = '        SharedStore.defaults.set(true, forKey: "latch.languageExpansionUpdate.shown")\n'
+    assert setup.count(seen) == 1
+    equal_source(block(app, setup_signature), setup.replace(
+        seen, seen + "        SharedStore.defaults.set(true, forKey: LittleCommonsNews.seenKey)\n", 1),
+        "completeInitialSetup (news marker only)")
+    invites = block(baseline, "private func sendPendingEmailInvites()")
+    guard_line = "        guard !pending.isEmpty else { return }\n"
+    loop = block(invites, "        for contact in pending {")
+    assert invites.count(guard_line) == 1
+    expected_send = invites.replace(guard_line, "", 1).replace(
+        loop, "        for contact in pending {\n"
+              "            Task { await sendEmailInvite(contact, automatic: true) }\n"
+              "        }", 1)
+    equal_source(block(app, "private func sendPendingEmailInvites()"), expected_send,
+                 "sendPendingEmailInvites (one sending path only)")
     original_refresh = block(baseline, "func refreshAfterExternalApply()")
     expected_refresh = original_refresh[:original_refresh.index("        // Tutorial:")] + "    }"
     equal_source(block(app, "func refreshAfterExternalApply()"), expected_refresh,

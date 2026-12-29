@@ -435,9 +435,9 @@ enum RuleNames {
 
     static func name(_ ref: RuleRef, saved: String) -> String {
         switch ref {
-        case .appDeletion: return tr("App deletion")
-        case .adultWebsites: return tr("Adult websites")
-        case .websites: return tr("Websites")
+        case .appDeletion: return tr("Block app deletion")
+        case .adultWebsites: return tr("Block adult websites")
+        case .websites: return tr("Website blocker")
         case .legacyWake: return tr("Wake-up")
         case .legacySleep: return tr("Sleep")
         case .waits: return tr("Your waits")

@@ -125,6 +125,7 @@ enum RulePending {
              .upsertPasswordPolicy, .removePasswordPolicy,
              .upsertPhrasePolicy, .removePhrasePolicy,
              .setContactsOverride, .addContact, .removeContact, .setContactPermissions,
+             .setContactConditions,
              .unlockPreventGuide, .unlockPasswordView:
             return nil
         case .addConditionalRule(let rule), .updateConditionalRule(let rule):
@@ -2421,10 +2422,10 @@ struct PlaceCentreProblem: Error, Equatable {
     }
 }
 
-/// The place editor's choices (spec §5.7, C10–C12).
+/// The place editor's choices (spec §5.7, C11; docs/release-2.2.0.md §3).
 enum PlaceChoices {
     static let defaultRadius = 250
-    /// The only sizes; nothing larger than 2 km (C10).
+    /// The only sizes, 100 m to 25 km (2.2.0 R11).
     static let sizes = ConditionalPlace.radiusChoices
 
     static func sizeWordsKey(_ meters: Int) -> String {
@@ -2433,8 +2434,16 @@ enum PlaceChoices {
         case ...250: return "A building and its grounds"
         case ...500: return "A campus or a few blocks"
         case ...1000: return "A neighbourhood"
-        default: return "A small town centre"
+        case ...2000: return "A small town centre"
+        case ...5000: return "A town"
+        case ...10_000: return "A city"
+        default: return "A large city and its surroundings"
         }
+    }
+
+    /// The slider's position; an unlisted size falls back to the default.
+    static func sizeIndex(_ meters: Int) -> Int {
+        sizes.firstIndex(of: meters) ?? sizes.firstIndex(of: defaultRadius) ?? 0
     }
 
     /// Places in the user's other When & where rules, saved or waiting to be

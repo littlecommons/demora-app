@@ -78,6 +78,7 @@ struct YouView: View {
                     #if DEBUG
                     if !DemoMode.isOn { developerSection }
                     #endif
+                    LittleCommonsSection()
                     footer
                 }
                 .padding(.horizontal, DemoraSpace.pageGutter)
@@ -203,18 +204,16 @@ struct YouView: View {
 
     private var footer: some View {
         VStack(spacing: DemoraSpace.xs) {
+            LittleCommonsLinks()
+                .padding(.bottom, DemoraSpace.s)
             Text(AppVersion.label)
                 .demoraType(.meta)
                 .foregroundStyle(Ink.inkSoft)
-            HStack(spacing: DemoraSpace.s) {
-                Link(tr("Privacy"), destination: AppVersion.privacyURL)
-                Text("·").accessibilityHidden(true).foregroundStyle(Ink.inkSoft)
-                Button(tr("Credits")) { model.youPath.append(.credits) }
-                    .buttonStyle(.plain)
-            }
-            .demoraType(.meta)
-            .foregroundStyle(accent)
-            .frame(minHeight: 44)
+            Button(tr("Credits")) { model.youPath.append(.credits) }
+                .buttonStyle(.plain)
+                .demoraType(.meta)
+                .foregroundStyle(accent)
+                .frame(minHeight: 44)
         }
         .frame(maxWidth: .infinity)
         .multilineTextAlignment(.center)

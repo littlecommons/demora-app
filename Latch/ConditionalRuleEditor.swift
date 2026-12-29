@@ -404,11 +404,13 @@ private func clockBinding(_ minutes: Binding<Int>) -> Binding<Date> {
 
 // MARK: - One condition, editable
 
-private struct ConditionEditorCard: View {
+struct ConditionEditorCard: View {
     @AppAccent private var accent
     @AppLoosen private var loosen
     @Environment(\.locale) private var locale
     @Binding var condition: ConditionalCondition
+    /// Trusted contacts only (2.2.0): adds "I'm at / I'm not at".
+    var negated: Binding<Bool>? = nil
     var onEditPlace: () -> Void = {}
     var onEditCountry: () -> Void = {}
     let onRemove: () -> Void
@@ -467,11 +469,23 @@ private struct ConditionEditorCard: View {
             DatePicker(tr("Last day"), selection: dateBinding(first: false), displayedComponents: .date)
                 .frame(minHeight: 44)
         case .place:
-            ConditionRow(condition: condition)
+            notPicker(is: "I'm at", isNot: "I'm not at")
+            ConditionRow(condition: condition, negated: negated?.wrappedValue ?? false)
             shortcut(tr("Change place"), action: onEditPlace)
         case .country:
-            ConditionRow(condition: condition)
+            notPicker(is: "I'm in", isNot: "I'm not in")
+            ConditionRow(condition: condition, negated: negated?.wrappedValue ?? false)
             shortcut(tr("Change country"), action: onEditCountry)
+        }
+    }
+
+    @ViewBuilder private func notPicker(is yes: String, isNot no: String) -> some View {
+        if let negated {
+            Picker(tr(ConditionKind.of(condition).titleKey), selection: negated) {
+                Text(tr(yes)).tag(false)
+                Text(tr(no)).tag(true)
+            }
+            .pickerStyle(.segmented)
         }
     }
 
@@ -535,6 +549,8 @@ struct ConditionRow: View {
     @AppLoosen private var loosen
     @Environment(\.locale) private var locale
     let condition: ConditionalCondition
+    /// "Not at", "Not in": trusted contacts only.
+    var negated = false
     var status: ConditionStatus? = nil
     /// The check-in's spinner row while one fix is read ("Checking where you are").
     var checking = false
@@ -543,7 +559,10 @@ struct ConditionRow: View {
     var body: some View {
         var calendar = Calendar.current
         calendar.locale = locale
-        let line = ConditionalText.sheetLine(condition, translate: tr, locale: locale, calendar: calendar)
+        let line = negated
+            ? ConditionalText.capitalizedFirst(ContactConditionText.item(
+                ContactCondition(condition: condition, negated: true), locale: locale), locale: locale)
+            : ConditionalText.sheetLine(condition, translate: tr, locale: locale, calendar: calendar)
         return HStack(alignment: .firstTextBaseline, spacing: DemoraSpace.s) {
             Group {
                 if checking {

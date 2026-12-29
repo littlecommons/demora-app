@@ -369,7 +369,8 @@ including in paid apps.
 
 The demora name, the app icon and the artwork are not included. That covers the
 logo, everything in `Latch/AppIcon.icon` and the images in the `Assets.xcassets`
-folders, including the LEVEL artwork. If you publish your own version, give it
+folders, including the LEVEL artwork and the other apps' logos, and the little commons name
+and bird (`LittleCommonsIntro.swift`). If you publish your own version, give it
 another name and icon.
 
 Two bundled data files come from others and keep their own terms:

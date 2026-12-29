@@ -110,10 +110,13 @@ struct LevelPerkFirstOpen: ViewModifier {
     private var lastShown: Double = 0
     @AppStorage(LevelPerk.claimedKey, store: SharedStore.defaults)
     private var claimed = false
+    @AppStorage(LittleCommonsNews.seenKey, store: SharedStore.defaults)
+    private var littleCommonsSeen = false
     @State private var showing = false
 
     private var due: Bool {
-        LevelPerkCardGate.shouldShow(shows: shows, lastShown: lastShown, claimed: claimed,
+        LittleCommonsNews.allowsLevelCard(seen: littleCommonsSeen)
+            && LevelPerkCardGate.shouldShow(shows: shows, lastShown: lastShown, claimed: claimed,
                                      now: Date().timeIntervalSince1970)
     }
 

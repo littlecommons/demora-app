@@ -409,7 +409,7 @@ scenario("rule validation") {
     expect(rule([.place(home), weekend], outcome: free(30, uses: 2)).isValid, "example 3 invalid")
     expect(!rule([]).isValid, "no conditions accepted")
     expect(!rule([sunday, sunday, sunday, sunday, sunday]).isValid, "five conditions accepted")
-    var wide = home; wide.radiusMeters = 5000
+    var wide = home; wide.radiusMeters = 50_000
     expect(!rule([.place(wide)]).isValid, "free radius accepted")
     expect(!rule([.country("mx")]).isValid && !rule([.country("MEX")]).isValid, "bad region code")
     expect(!rule([.days([])]).isValid && !rule([.days([8])]).isValid, "bad weekdays")

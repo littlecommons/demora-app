@@ -535,6 +535,9 @@ enum ContactsRelay {
         var emailContactIDs: [UUID]? = nil
         var relayContactIDs: [UUID]? = nil
         var extraContext: ExtraContactContext? = nil
+        /// The contact conditions this request passed when it was sent
+        /// (2.2.0). Absent on older requests: conditioned contacts don't count.
+        var checks: ContactConditionChecks? = nil
         var id: String { requestId }
     }
 
@@ -551,7 +554,8 @@ enum ContactsRelay {
     }
     static func recordOutgoing(requestId: String, changeIds: [UUID],
                                email: Bool, relay: Bool,
-                               emailContactIDs: [UUID], relayContactIDs: [UUID]) {
+                               emailContactIDs: [UUID], relayContactIDs: [UUID],
+                               checks: ContactConditionChecks) {
         #if DEBUG
         print("📤 recordOutgoing req=\(requestId.prefix(8)) changeIds=\(changeIds.count)")
         #endif
@@ -560,19 +564,21 @@ enum ContactsRelay {
                                        email: email, relay: relay,
                                        sentAt: Date().timeIntervalSince1970,
                                        emailContactIDs: emailContactIDs,
-                                       relayContactIDs: relayContactIDs)
+                                       relayContactIDs: relayContactIDs,
+                                       checks: checks)
         saveOutgoing(d)
     }
 
     static func recordOutgoingExtra(_ context: ExtraContactContext,
                                     email: Bool, relay: Bool,
-                                    emailContactIDs: [UUID], relayContactIDs: [UUID]) {
+                                    emailContactIDs: [UUID], relayContactIDs: [UUID],
+                                    checks: ContactConditionChecks) {
         var d = outgoingDict()
         d[context.requestID] = OutgoingRequest(
             requestId: context.requestID, changeIds: [], email: email,
             relay: relay, sentAt: Date().timeIntervalSince1970,
             emailContactIDs: emailContactIDs,
-            relayContactIDs: relayContactIDs, extraContext: context)
+            relayContactIDs: relayContactIDs, extraContext: context, checks: checks)
         saveOutgoing(d)
     }
 
@@ -650,7 +656,8 @@ enum ContactsRelay {
             let granted = await ChangeEngine.grantContactExtraTimeOffMain(
                 context: context,
                 source: .relay(contactIDs: request.relayContactIDs ?? [],
-                               approvedCodes: approverCodes))
+                               approvedCodes: approverCodes,
+                               checks: request.checks ?? .none))
             if granted || context.day != SharedStore.dayKey(for: TimeGuard.now())
                 || Date().timeIntervalSince1970 - request.sentAt >= requestTTL {
                 clearSent(request.requestId)
@@ -662,8 +669,13 @@ enum ContactsRelay {
         let appliedCount = await ChangeEngine.applyNowWithContactOffMain(
             changeIDs: request.changeIds,
             source: .relay(contactIDs: request.relayContactIDs ?? [],
-                           approvedCodes: approverCodes))
-        if appliedCount > 0 || request.changeIds.allSatisfy({ id in
+                           approvedCodes: approverCodes,
+                               checks: request.checks ?? .none))
+        // A checked request older than an hour can never count: drop it, so
+        // the contact can be asked again.
+        let checkExpired = request.checks?.passed.isEmpty == false
+            && Date().timeIntervalSince1970 - request.sentAt >= requestTTL
+        if appliedCount > 0 || checkExpired || request.changeIds.allSatisfy({ id in
             !SharedStore.loadState().pending.contains(where: { $0.id == id })
         }) {
             clearSent(request.requestId)
@@ -690,11 +702,13 @@ enum ContactsRelay {
         if let context = request.extraContext {
             approved = await ChangeEngine.grantContactExtraTimeOffMain(
                 context: context,
-                source: .email(contactIDs: request.emailContactIDs ?? []))
+                source: .email(contactIDs: request.emailContactIDs ?? [],
+                               checks: request.checks ?? .none))
         } else {
             let count = await ChangeEngine.applyNowWithContactOffMain(
                 changeIDs: request.changeIds,
-                source: .email(contactIDs: request.emailContactIDs ?? []))
+                source: .email(contactIDs: request.emailContactIDs ?? [],
+                               checks: request.checks ?? .none))
             approved = count == Set(request.changeIds).count && count > 0
         }
         clearSent(requestId)

@@ -191,8 +191,11 @@ struct AddSkipWaySheet: View {
     private func contactNote(_ draft: SkipWayDraft) -> String? {
         guard case .contact(let contact) = draft else { return nil }
         let name = contact.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return String(format: tr("%@ gets the request now and can approve once they accept and the wait ends."),
-                      name.isEmpty ? tr("This contact") : name)
+        let who = name.isEmpty ? tr("This contact") : name
+        if contact.isEmail {
+            return String(format: tr("We email %@ a code now. Ask for it, then enter it on their page under You."), who)
+        }
+        return String(format: tr("%@ gets the request now and can approve once they accept and the wait ends."), who)
     }
 }
 
@@ -214,22 +217,27 @@ private struct AddContactDetails: View {
     /// Fresh per add, so re-adding a contact requires a new acceptance.
     @State private var inviteId = UUID().uuidString
     @State private var allowed = Set(OverrideCapability.allCases.filter { $0 != .extraTime })
+    @State private var conditions = ContactConditionsDraft()
+    @State private var conditionsID = UUID()
 
     private var draft: TrustedContact {
         switch type {
         case .email:
             return TrustedContact(name: name, kind: .email(
                 email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()),
-                accepted: false, inviteId: inviteId, allowed: allowed)
+                accepted: false, inviteId: inviteId, allowed: allowed,
+                approvalConditions: conditions.value ?? [.unreadable])
         case .latchUser:
             return TrustedContact(name: name, kind: .latchUser(code:
                 code.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()),
-                accepted: false, inviteId: inviteId, allowed: allowed)
+                accepted: false, inviteId: inviteId, allowed: allowed,
+                approvalConditions: conditions.value ?? [.unreadable])
         }
     }
 
     private var isValid: Bool {
-        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              conditions.value != nil else { return false }
         switch type {
         case .email: return EmailCodeService.isConfigured && email.contains("@")
         case .latchUser: return code.trimmingCharacters(in: .whitespaces).count == 6
@@ -277,6 +285,7 @@ private struct AddContactDetails: View {
                     }
                 }
                 .paperCard()
+                ContactConditionsForm(draft: $conditions, contactID: conditionsID)
                 SkipPermissionsChecklist(allowed: $allowed)
                 if let error {
                     Text(error)
@@ -535,6 +544,7 @@ struct SkipWayDetailView: View {
                 if let current {
                     identity
                     if let pending { pendingStrip(pending) }
+                    if kind == .contact { canApproveRow }
                     SkipPermissionsChecklist(allowed: $allowed, disabled: pending != nil)
                     if allowed != current {
                         if pending != nil {
@@ -611,6 +621,19 @@ struct SkipWayDetailView: View {
         }
     }
 
+    private var canApproveRow: some View {
+        NavigationLink {
+            ContactConditionsPage(contactID: id)
+        } label: {
+            YouRowLabel(title: tr("Can approve"),
+                        value: ContactConditionText.summary(
+                            model.state.overrides.contacts.first { $0.id == id }?.approvalConditions ?? [],
+                            locale: locale))
+        }
+        .buttonStyle(.plain)
+        .paperCard(padding: 0)
+    }
+
     private func phraseKind(_ policy: PhrasePolicy) -> String {
         switch policy.kind {
         case .random(let count): return String(format: tr("%d random words"), count)
@@ -633,6 +656,8 @@ struct SkipWayDetailView: View {
            edit.change.id == change.id {
             text = String(format: tr("From %@: %@"), when,
                           SkipWayPermissionText.summary(edit.allowed, translate: tr))
+        } else if case .setContactConditions(_, let conditions) = change.action {
+            text = String(format: tr("From %@: %@"), when, ContactConditionText.summary(conditions, locale: locale))
         } else {
             text = String(format: tr("Removed %@"), when)
         }
@@ -782,14 +807,13 @@ private struct ContactIdentityCard: View {
     @State private var loaded = false
     // Email confirmation (unchanged flow).
     @State private var codeInput = ""
-    @State private var sending = false
     @State private var verifying = false
-    @State private var sentNow = false
     @State private var error: String?
-    @State private var info: String?
 
+    private var inviteStatus: EmailInviteStatus? { model.emailInvites.status[contact.inviteId] }
+    private var sending: Bool { inviteStatus == .sending }
     private var inviteSent: Bool {
-        sentNow || ContactsRelay.wasSentEmail("invite-" + contact.inviteId)
+        inviteStatus == .sent || ContactsRelay.wasSentEmail("invite-" + contact.inviteId)
     }
 
     var body: some View {
@@ -828,7 +852,6 @@ private struct ContactIdentityCard: View {
             if contact.isEmail && !contact.accepted && EmailCodeService.isConfigured {
                 emailConfirmation
             }
-            if let info { Text(info).demoraType(.meta).foregroundStyle(Ink.inkSoft) }
             if let error { Text(error).demoraType(.meta).foregroundStyle(Ink.danger) }
         }
         .paperCard()
@@ -874,16 +897,28 @@ private struct ContactIdentityCard: View {
                 .demoraType(.meta)
                 .foregroundStyle(Ink.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
+            if case .failed(let failure) = inviteStatus {
+                Text(tr(failure.messageKey))
+                    .demoraType(.meta)
+                    .foregroundStyle(Ink.danger)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if inviteStatus == .sent {
+                Text(tr("Code sent. Ask your contact for it."))
+                    .demoraType(.meta)
+                    .foregroundStyle(Ink.inkSoft)
+            }
             Button(sending ? tr("Sending…")
                    : (inviteSent ? tr("Resend code") : tr("Send confirmation code"))) {
-                Task { await sendCode() }
+                error = nil
+                Task { await model.sendEmailInvite(contact, automatic: false) }
             }
             .buttonStyle(.plain)
             .font(DemoraType.button)
             .foregroundStyle(accent)
             .frame(minHeight: 44)
             .disabled(sending)
-            if inviteSent {
+            // Also while it's on its way: the page opens ready for the code.
+            if inviteSent || sending {
                 TextField(tr("6-digit code"), text: $codeInput)
                     .keyboardType(.numberPad)
                     .font(.title2.monospaced())
@@ -895,30 +930,6 @@ private struct ContactIdentityCard: View {
                 .buttonStyle(DemoraPrimaryButtonStyle())
                 .disabled(codeInput.count != 6 || verifying)
             }
-        }
-    }
-
-    private var email: String {
-        if case .email(let address) = contact.kind { return address }
-        return ""
-    }
-
-    private func sendCode() async {
-        guard !contact.inviteId.isEmpty, !email.isEmpty else { return }
-        sending = true
-        defer { sending = false }
-        error = nil; info = nil
-        do {
-            try await EmailCodeService.sendInviteCode(
-                inviteId: contact.inviteId, email: email, ownerName: ContactsRelay.myName)
-            ContactsRelay.markSent(requestId: "invite-" + contact.inviteId, relay: false)
-            sentNow = true
-            info = tr("Code sent. Ask your contact for it.")
-        } catch let EmailCodeError.rateLimited(global) {
-            error = global ? tr("Daily email limit reached. Try again later.")
-                           : tr("You've sent too many codes today. Try again tomorrow.")
-        } catch {
-            self.error = tr("Couldn't send the code. Check your connection and try again.")
         }
     }
 

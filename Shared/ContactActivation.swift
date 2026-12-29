@@ -34,7 +34,7 @@ enum ContactActivation {
             contact.awaitingActivation = true
             state.overrides.contacts.append(contact)
             return .addContact(contact)
-        case .setContactPermissions(let id, _), .removeContact(let id):
+        case .setContactPermissions(let id, _), .setContactConditions(let id, _), .removeContact(let id):
             // A waiting contact is removed at once (dropAwaiting), never by a
             // delayed removal that could land first and orphan its add.
             let waiting = state.overrides.contacts.first { $0.id == id }?.awaitingActivation == true

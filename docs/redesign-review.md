@@ -2423,3 +2423,25 @@ Harness: `Tests/LevelPerkHarness.py` (one TestFlight constant, the claim
 sends only the perk name, code shape = LEVEL's, query scheme, card gating,
 keys in every table). Not seen on a phone; App Attest needs a signed build and
 the Worker route deployed with `PERK_SIGNING_KEY`.
+
+## 2.2.0 — 2026-12-28
+
+Spec and decisions: `docs/release-2.2.0.md` (approved by the owner the same day,
+with one addition: the contact code should go out by itself).
+
+| Decision | Why | Done? |
+| --- | --- | --- |
+| Contact addresses and links move to little commons (demora@littlecommons.org, littlecommons.org/demora) | Owner; old links redirect | Yes |
+| One pop-up, once, for existing users; the LEVEL card waits for a later open | Never two in one open | Yes |
+| An email contact's code is sent the moment they are added; marked as sent only once the server accepted it; up to five automatic retries | Owner: the page still said "Send confirmation code". A failed first try was also recorded as sent | Yes |
+| Places can be searched and picked on a map, up to 25 km (replaces C10 and C12) | Owner. Searches only on the Search tap, never shows or reads where you are | Yes |
+| Contacts can be limited to conditions, including "not in" and "not at"; checked once when asked; proof lasts an hour; can't tell = no | Owner. Approvals may arrive in the background, where location can't be read | Yes |
+| Changing conditions can never be skipped; adding one is stricter, anything else looser | Same rule as contact permissions | Yes |
+| Adding a contact can still be skipped, so removing someone and adding them back without conditions stays possible | Owner, 2026-12-28: that is how the app works; contacts are one of several ways to skip, each with its own switches | Kept |
+| "Block app deletion", "Block adult websites", "Website blocker" on Rules | Owner: "App deletion: off" was confusing | Yes |
+| "also by little commons" at the bottom of You: dian, abcdash, dot remote with logos, then littlecommons.org | Owner wants it in every little commons app; built in, plain links | Yes |
+| "at %@" and "in %@" corrected in the translations | About 30 languages used the words for time ("in 5 minutes") for places and countries | Yes |
+| A code that may already be on its way is never emailed again by itself | Review: a second email cancels the first code | Yes |
+
+Before release: the privacy policy needs the map sentence and "asking a contact"
+as a moment location is read.

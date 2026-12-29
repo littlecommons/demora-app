@@ -1,7 +1,6 @@
 # 2.2.0: little commons, contact conditions, places on a map (proposal, 2026-12-28)
 
-Asked for by the owner on 2026-12-28. Nothing below is built yet except the
-version number and the new contact address. No analytics in this release.
+Asked for by the owner on 2026-12-28. Approved the same day; being built. No analytics in this release.
 
 ## 1. "demora is now part of little commons"
 
@@ -13,7 +12,25 @@ version number and the new contact address. No analytics in this release.
   small, free apps with open code. No ads, no accounts, no tracking." / "Nothing
   changes in your app. Your rules, waits and contacts stay as they are."
 - Buttons: **Continue** and **See little commons** (opens littlecommons.org).
-  Closing it any way counts as seen. Marker saved before it shows.
+  Closing it any way counts as seen. Marked as seen when it appears.
+
+The bottom of You also gets **also by little commons**: dian, abcdash and dot
+remote with their logos, then "little commons website". Below it, contact, source
+code and privacy are icons; the version and Credits stay as text. The layout is the
+same in every little commons app. Plain links, built into the app: nothing is loaded
+and the links carry no codes.
+
+The always-on rules are now called **Block app deletion**, **Block adult
+websites** and **Website blocker** (they were App deletion, Adult websites and
+Websites).
+
+## 1b. The confirmation code goes out by itself
+
+Adding an email contact emails the code at once (it used to wait for the
+30-second check, so the page still offered "Send confirmation code"), and the
+page opens ready for the code. It counts as sent only once the server accepted
+it. A failed send shows why and is retried up to five times with growing gaps;
+"Resend code" always works.
 
 ## 2. When a contact can approve
 
@@ -41,11 +58,12 @@ Example: Mom · only when I'm not in Mexico.
 | R1 | Check when you **ask**, not when they answer | Approvals can arrive while demora is closed. Checking then would need "Always" location. The one-hour expiry bounds it |
 | R2 | Can't tell counts as **not allowed** | Turning location off must not be a way around it |
 | R3 | Adding a first condition, or adding one more, is stricter. Any other edit or removal is less strict and waits | Same rule as contact permissions |
-| R4 | Condition changes can **never be skipped early**, by anyone | Already true of what a contact may skip |
+| R4 | Condition changes can **never be skipped early**, by anyone | Already true of what a contact may skip. Removing a contact and adding them again without conditions is still possible, and that add can be skipped like any other: the owner chose to keep this (2026-12-28), since contacts are one of several ways to skip |
 | R5 | The engine rechecks: a request records the exact conditions it passed; if they changed since, the approval doesn't count. Requests to conditioned contacts older than an hour are refused in the engine too | A stale approval can't skip a wait |
 | R6 | Covers extra-time requests too, app and email contacts | One rule per person |
 | R7 | One emailed code goes to all email contacts asked, so each of them must pass | The code doesn't say who used it |
 | R8 | The contact isn't told the conditions or your location | Private |
+| R8b | "Not in" also needs to know which country you are in | At sea or in a gap of the bundled borders it can't tell, so it doesn't pass |
 | R9 | "Not in" exists only here, not in When & where rules | There it would make free time too easy to get |
 
 Model: `TrustedContact.approvalConditions` (absent = anytime, so saved contacts
@@ -67,6 +85,10 @@ In the place editor, next to "Set to where I am now": **Choose on a map**.
 | R10 | Replaces C12 (no address search) and C10 (2 km cap) | The owner asked for both. A saved rule still waits before it applies |
 | R11 | Stops at 100, 250, 500 m, 1, 2, 5, 10, 25 km | A whole city fits; for more, use a country |
 | R12 | One line on the map: "Apple Maps loads this area and gets what you search for." | Honest: it's the only new network use. Your position isn't sent by demora |
+
+Known limit: in mainland China Apple Maps shifts its coordinates by a few hundred
+metres, so a small place chosen on the map there can be off; standing at it and
+tapping "Set to where I am now" is exact.
 
 Before release: the privacy policy (little commons site, EN + ES) needs the map
 sentence, and App Privacy answers get rechecked.

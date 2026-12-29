@@ -1,13 +1,12 @@
 //
 //  PlaceEditor.swift
 //  One place inside a When & where rule (docs/conditional-sessions-redesign.md
-//  §5.7; C10–C12; C15 step 4): a name, a centre set from where you are now
-//  (one foreground fix through `LocationCheck`, never at launch), and a size
-//  from 100 m to 2 km. "Use a place from another rule" copies that place into
-//  this rule; nothing is shared between rules (C11). Only the name, rounded
-//  centre and size travel back to the rule editor, whose change waits like
-//  any looser edit. No map and no address search in this build: both would
-//  load from Apple's servers (C12), and the map is left for later.
+//  §5.7; C11; docs/release-2.2.0.md §3): a name, a centre set on a map
+//  (`PlaceMapPicker`) or from where you are now (one foreground fix through
+//  `LocationCheck`, never at launch), and a size from 100 m to 25 km. "Use a
+//  place from another rule" copies that place into this rule; nothing is
+//  shared between rules (C11). Only the name, rounded centre and size travel
+//  back to the caller, whose change waits like any looser edit.
 //
 
 import SwiftUI
@@ -43,6 +42,9 @@ struct PlaceEditor: View {
     @State private var generation = 0
     /// iOS's prompt is up: a second tap on Allow location does nothing.
     @State private var requestingPermission = false
+    @State private var choosingOnMap = false
+    /// The name the map filled in, so the next map choice can replace it.
+    @State private var filledName: String?
 
     init(initial: ConditionalPlace?, ruleID: UUID, onDone: @escaping (ConditionalPlace) -> Void) {
         self.initial = initial
@@ -73,9 +75,7 @@ struct PlaceEditor: View {
                 }
                 EditorSection(tr("Centre")) { centreControls }
                 EditorSection(tr("Size")) {
-                    ChoiceList(selection: $radius, options: PlaceChoices.sizes.map {
-                        ($0, ConditionalText.radius($0, locale: locale) + " · " + tr(PlaceChoices.sizeWordsKey($0)))
-                    })
+                    PlaceSizeSlider(radius: $radius)
                 }
                 if !others.isEmpty { copyMenu }
                 VStack(spacing: DemoraSpace.s) {
@@ -99,6 +99,18 @@ struct PlaceEditor: View {
         }
         .background(Ink.cardRaised.ignoresSafeArea())
         .presentationDetents([.large])
+        .sheet(isPresented: $choosingOnMap) {
+            PlaceMapPicker(centre: centre, radius: radius) { choice in
+                dropFix()
+                centre = choice.centre
+                radius = choice.radius
+                // A typed name stays; one the map filled in follows the map.
+                if name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || name == filledName {
+                    name = choice.suggestedName ?? ""
+                    filledName = choice.suggestedName
+                }
+            }
+        }
         .onDisappear {
             generation += 1
             locator.stop()
@@ -106,7 +118,7 @@ struct PlaceEditor: View {
     }
 
     @ViewBuilder private var centreControls: some View {
-        EditorNote(text: tr(centre == nil ? "Stand at the place, then set its centre."
+        EditorNote(text: tr(centre == nil ? "Choose the place on a map, or set it while you're there."
                                           : "Centre set. Only the centre and size are saved, on this iPhone."))
         if asking {
             EditorNote(text: tr("Demora reads where you are once to set this place's centre. It doesn't send your location."))
@@ -122,6 +134,14 @@ struct PlaceEditor: View {
             .frame(minHeight: 44)
             .accessibilityElement(children: .combine)
         } else {
+            Button { choosingOnMap = true } label: {
+                Label(tr("Choose on a map"), systemImage: "map")
+                    .demoraType(.body)
+                    .foregroundStyle(accent)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
             Button { setFromHere() } label: {
                 Label(tr("Set to where I am now"), systemImage: "location")
                     .demoraType(.body)
@@ -141,15 +161,10 @@ struct PlaceEditor: View {
             ForEach(Array(others.enumerated()), id: \.offset) { _, other in
                 Button(other.name + " · " + ConditionalText.radius(other.radiusMeters, locale: locale)) {
                     // A copy: later edits to either rule don't touch the other (C11).
-                    // A fix still on its way must not replace the copied centre.
-                    generation += 1
-                    locator.cancel()
-                    reading = false
-                    asking = false
+                    dropFix()
                     name = other.name
                     centre = PlaceCentre(latitude: other.latitude, longitude: other.longitude)
                     radius = other.radiusMeters
-                    problemKey = nil
                 }
             }
         } label: {
@@ -171,6 +186,15 @@ struct PlaceEditor: View {
     }
 
     // MARK: Events
+
+    /// A fix still on its way must not replace a centre chosen since.
+    private func dropFix() {
+        generation += 1
+        locator.cancel()
+        reading = false
+        asking = false
+        problemKey = nil
+    }
 
     /// The user's tap: the card if Demora was never asked, words if location
     /// is off (no re-prompt, no Settings redirect), otherwise one fix.

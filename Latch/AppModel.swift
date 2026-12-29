@@ -65,6 +65,9 @@ final class AppModel: ObservableObject {
     /// in-app "Unavailable" indicator; no notification is sent.
     @Published var unavailableContactCodes: Set<String> = []
 
+    /// Invitation codes being emailed, sent or failed in this run.
+    @Published private(set) var emailInvites = EmailInviteAttempts()
+
     /// Selected bottom tab (0 Today, 1 Rules, 2 Insights, 3 You).
     /// Published for navigation-only cross-tab actions and widget links.
     @Published var selectedTab = 0
@@ -225,26 +228,53 @@ final class AppModel: ObservableObject {
         state = s
     }
 
-    /// Email contacts must confirm with a code before they can approve. Send the
-    /// confirmation code once per pending email contact (the profile screen
-    /// offers a manual resend if it doesn't arrive).
+    /// Email contacts must confirm with a code before they can approve. Send it
+    /// as soon as they're added (`queue`), and again on later ticks if that
+    /// failed; the contact's page shows what happened and offers a resend.
     private func sendPendingEmailInvites() {
         guard EmailCodeService.isConfigured else { return }
         let pending = state.overrides.contacts.filter {
             $0.isEmail && !$0.accepted && !$0.inviteId.isEmpty
                 && !ContactsRelay.wasSentEmail("invite-" + $0.inviteId)
         }
-        guard !pending.isEmpty else { return }
         for contact in pending {
-            guard case .email(let address) = contact.kind else { continue }
-            // Mark first so a slow/failed send doesn't re-fire every tick.
+            Task { await sendEmailInvite(contact, automatic: true) }
+        }
+    }
+
+    /// The one path that emails an invitation code. It is marked as sent only
+    /// after the server accepted it, so a failed try is never taken for sent.
+    func sendEmailInvite(_ contact: TrustedContact, automatic: Bool) async {
+        guard EmailCodeService.isConfigured, case .email(let address) = contact.kind,
+              emailInvites.begin(contact.inviteId, automatic: automatic,
+                                 uptime: ProcessInfo.processInfo.systemUptime) else { return }
+        // Locking the phone right after adding someone mustn't cut it off.
+        var background = UIBackgroundTaskIdentifier.invalid
+        func finishBackground() {
+            guard background != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(background)
+            background = .invalid
+        }
+        background = UIApplication.shared.beginBackgroundTask { finishBackground() }
+        defer { finishBackground() }
+        let failure: EmailInviteFailure
+        do {
+            try await EmailCodeService.sendInviteCode(
+                inviteId: contact.inviteId, email: address, ownerName: ContactsRelay.myName)
             ContactsRelay.markSent(requestId: "invite-" + contact.inviteId, relay: false)
-            Task {
-                try? await EmailCodeService.sendInviteCode(
-                    inviteId: contact.inviteId, email: address,
-                    ownerName: ContactsRelay.myName)
+            emailInvites.succeeded(contact.inviteId)
+            return
+        } catch let EmailCodeError.rateLimited(global) {
+            failure = global ? .globalLimit : .dailyLimit
+        } catch {
+            failure = .forConnection(error)
+            // Kept across launches: no automatic second email that would
+            // cancel a code already on its way.
+            if failure == .mayHaveArrived {
+                ContactsRelay.markSent(requestId: "invite-" + contact.inviteId, relay: false)
             }
         }
+        emailInvites.failed(contact.inviteId, failure, uptime: ProcessInfo.processInfo.systemUptime)
     }
 
     /// Rename a trusted contact — metadata only, no delay gate.
@@ -488,6 +518,8 @@ final class AppModel: ObservableObject {
         let haptic = UINotificationFeedbackGenerator()
         if change != nil {
             haptic.notificationOccurred(.success)
+            // A new email contact gets the code now, not on the next tick.
+            if case .addContact = action { sendPendingEmailInvites() }
         } else {
             haptic.notificationOccurred(.error)
             let capacityNotice = MonitorRegistration.rejectionMessage
@@ -648,6 +680,7 @@ final class AppModel: ObservableObject {
         SharedStore.defaults.set(true, forKey: SharedStore.redesignWelcomeKey)
         SharedStore.defaults.set(true, forKey: SharedStore.redesignMigrationKey)
         SharedStore.defaults.set(true, forKey: "latch.languageExpansionUpdate.shown")
+        SharedStore.defaults.set(true, forKey: LittleCommonsNews.seenKey)
         selectedTab = 0
         await ChangeEngine.ensureMonitoringOffMain()
         return true

@@ -238,7 +238,7 @@ struct LittleCommonsSection: View {
 struct LittleCommonsLinks: View {
     var body: some View {
         HStack(spacing: DemoraSpace.l) {
-            icon(tr("Contact us"), "envelope", URL(string: "mailto:demora@littlecommons.org")!)
+            icon(tr("Contact us"), "envelope", URL(string: "mailto:hello@littlecommons.org?subject=demora")!)
             icon(tr("Source code"), "chevron.left.forwardslash.chevron.right",
                  URL(string: "https://github.com/littlecommons/demora-app")!)
             icon(tr("Privacy"), "hand.raised", AppVersion.privacyURL)

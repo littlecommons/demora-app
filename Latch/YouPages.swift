@@ -405,11 +405,11 @@ struct HelpGuideView: View {
                 VStack(alignment: .leading, spacing: DemoraSpace.cardGap) {
                     SectionHeader(tr("Contact & feedback"))
                     VStack(spacing: 0) {
-                        link(tr("Report a bug"), "demora@littlecommons.org", "mailto:demora@littlecommons.org?subject=demora%20bug%20report")
+                        link(tr("Report a bug"), "hello@littlecommons.org", "mailto:hello@littlecommons.org?subject=demora%20bug%20report")
                         YouRowDivider()
-                        link(tr("Request a feature"), "demora@littlecommons.org", "mailto:demora@littlecommons.org?subject=demora%20feature%20idea")
+                        link(tr("Request a feature"), "hello@littlecommons.org", "mailto:hello@littlecommons.org?subject=demora%20feature%20idea")
                         YouRowDivider()
-                        link(tr("General help"), "demora@littlecommons.org", "mailto:demora@littlecommons.org")
+                        link(tr("General help"), "hello@littlecommons.org", "mailto:hello@littlecommons.org?subject=demora")
                         YouRowDivider()
                         link(tr("Feature roadmap"), tr("links to Trello"), "https://trello.com/b/0TKqYTdt/demora")
                         YouRowDivider()
@@ -434,8 +434,11 @@ struct HelpGuideView: View {
 
     private func link(_ title: String, _ detail: String, _ address: String) -> some View {
         Link(destination: URL(string: address)!) {
-            YouRowLabel(title: title, value: detail)
+            // A narrow row breaks an address after the @; a hyphen inside it
+            // would read as part of the address.
+            YouRowLabel(title: title, value: detail.replacingOccurrences(of: "@", with: "@\u{200B}"))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title + ", " + detail)
     }
 }

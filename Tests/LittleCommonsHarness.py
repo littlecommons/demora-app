@@ -12,7 +12,7 @@ apps = re.findall(r'LittleCommonsApp\(name: "([^"]+)", descriptionKey: "([^"]+)"
 assert [(a[0], a[2]) for a in apps] == [('roce', 'roce'), ('ladera', 'ladera'), ('dian', 'dian'), ('abcdash', 'abcdash'), ('dot remote', 'dot-remote'), ('so la', 'so-la')], apps
 links = set(re.findall(r'https?://[^"\s]+', source))
 assert links == {'https://littlecommons.org/', 'https://github.com/littlecommons/demora-app'}, ('plain addresses, no codes', links)
-assert 'mailto:demora@littlecommons.org' in source and 'AppVersion.privacyURL' in source
+assert 'mailto:hello@littlecommons.org?subject=demora' in source and 'AppVersion.privacyURL' in source
 assert 'appendingPathComponent(page, isDirectory: true)' in source, 'pages end in a slash'
 for word in ('URLSession', 'AsyncImage', 'WKWebView', 'apps.apple.com', 'utm_', 'URLQueryItem'):
     assert word not in source, ('built in, not tracked', word)
@@ -61,4 +61,21 @@ for table in tables:
         if len(found) != 1 or (found[0] == key and key != 'Source code'):
             missing.append((table.stem, key))
 assert len(tables) == 43 and not missing, ('translated once in every table', missing[:5], len(missing))
+# --- One shared address: hello@, with demora in the subject of every mail link ---
+code = [p for d in ('Latch', 'Shared', 'LatchReport', 'LatchMonitor', 'LatchWidgets', 'LatchShieldUI') for p in (ROOT / d).rglob('*')
+        if p.suffix in ('.swift', '.xcstrings', '.plist')]
+written = {p: p.read_text(errors='ignore') for p in code}
+addresses = {(m, p.name) for p, text in written.items() for m in re.findall(r'[A-Za-z0-9][A-Za-z0-9.+-]*@(?:littlecommons\.org|getdemora\.app)', text)}
+assert {a for a, _ in addresses} == {'hello@littlecommons.org'}, ('no other address', sorted(a for a in addresses if a[0] != 'hello@littlecommons.org')[:5])
+mails = [m for text in written.values() for m in re.findall(r'"mailto:([^"]*)"', text)]
+assert len(mails) == 5 and all(m.startswith('hello@littlecommons.org?subject=demora') for m in mails), mails
+# The address is part of two translation keys: the key the app asks for must be in every table.
+asked = {k for text in (written[ROOT / 'Latch' / f] for f in ('LatchApp.swift', 'OnboardingView.swift', 'SettingsView.swift'))
+         for k in re.findall(r'tr\("([^"]*hello@littlecommons\.org[^"]*)"\)', text)}
+assert len(asked) == 2, asked
+for table in tables:
+    for key in asked:
+        found = re.findall(r'^    "' + re.escape(key) + r'": "((?:[^"\\]|\\.)+)"', written[table], re.M)
+        assert len(found) == 1 and found[0].count('hello@littlecommons.org') == 1 and found[0] != key, (table.stem, key[:30])
+
 print(f'little commons: {len(apps)} apps, plain links, {len(keys)} strings in {len(tables)} tables')

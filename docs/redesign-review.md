@@ -2507,3 +2507,24 @@ Not checked: VoiceOver.
 **Version: 2.2.0 again (owner, 2026-12-30).** The first 2.2.0 was taken back from
 review because one iPad store picture was caught mid-slide. The website switches,
 roce and ladera, and this credit all ship in the new 2.2.0; there is no 2.2.1.
+
+## One shared contact address — 2026-12-30 (after 2.2.0)
+
+Owner request: little commons uses a few shared addresses instead of one per app.
+
+| Decision | Why | Done? |
+| --- | --- | --- |
+| `hello@littlecommons.org` everywhere demora@ was: help, bug, idea, contact icon, recovery screen, beta-language note | Owner. demora@ keeps receiving mail for older versions | Yes |
+| Every mail link starts its subject with "demora" | One inbox for all apps | Yes |
+| The address inside two translated texts changed in key and translation together, in 43 tables; a test finds leftovers and one-sided changes | Otherwise a language falls back to English | Yes |
+| A narrow row breaks an address after the @ (Help & guide) | It was hyphenated as "littlecommon-s.org", which reads as another address | Yes |
+| No privacy@ in the app | The app has no contact line about data; its Privacy links open the privacy page, where privacy@ belongs | Yes |
+
+Test: `Tests/LittleCommonsHarness.py`.
+
+Looked at in the simulator: Help & guide in English, the beta-language note in Urdu;
+Hebrew and Arabic drawn on the Mac. The address reads left to right in all three.
+Found, older and not fixed: the beta-language note doesn't show when the language was
+found through the search field.
+Also older: a Hebrew, Arabic or Urdu sentence that starts with a Latin word, such as
+"Demora", is laid out from the left (seen in the Mac drawing, not checked on iOS).

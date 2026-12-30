@@ -1786,6 +1786,7 @@ let gujaratiStrings: [String: String] = [
     "Source code": "સોર્સ કોડ",
     "little commons website": "little commons ની વેબસાઇટ",
     "learn to read sheet music": "શીટ મ્યુઝિક વાંચતા શીખો",
+    "keeps track of your clothes and what needs a wash": "તમારાં કપડાં અને શું ધોવાનું છે તેનો હિસાબ રાખે છે",
     "a racing game where the walls make you faster": "રેસિંગ ગેમ, જેમાં દીવાલો તમને વધુ ઝડપી બનાવે છે",
     "a coffee guide to follow while you pour": "પાણી રેડતાં રેડતાં અનુસરવાની કૉફી માર્ગદર્શિકા",
 ]

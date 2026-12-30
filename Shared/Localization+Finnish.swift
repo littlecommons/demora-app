@@ -1786,6 +1786,7 @@ let finnishStrings: [String: String] = [
     "Source code": "Lähdekoodi",
     "little commons website": "little commonsin verkkosivusto",
     "learn to read sheet music": "opi lukemaan nuotteja",
+    "keeps track of your clothes and what needs a wash": "pitää kirjaa vaatteistasi ja siitä, mikä kaipaa pesua",
     "a racing game where the walls make you faster": "ajopeli, jossa seinät lisäävät vauhtiasi",
     "a coffee guide to follow while you pour": "kahviopas, jota seuraat kaataessasi",
 ]

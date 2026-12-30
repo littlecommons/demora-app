@@ -1786,6 +1786,7 @@ let punjabiStrings: [String: String] = [
     "Source code": "ਸੋਰਸ ਕੋਡ",
     "little commons website": "little commons ਦੀ ਵੈੱਬਸਾਈਟ",
     "learn to read sheet music": "ਸ਼ੀਟ ਮਿਊਜ਼ਿਕ ਪੜ੍ਹਨਾ ਸਿੱਖੋ",
+    "keeps track of your clothes and what needs a wash": "ਤੁਹਾਡੇ ਕੱਪੜਿਆਂ ਅਤੇ ਕੀ ਧੋਣ ਵਾਲਾ ਹੈ, ਇਸਦਾ ਹਿਸਾਬ ਰੱਖਦੀ ਹੈ",
     "a racing game where the walls make you faster": "ਇੱਕ ਰੇਸਿੰਗ ਗੇਮ ਜਿਸ ਵਿੱਚ ਕੰਧਾਂ ਤੁਹਾਨੂੰ ਹੋਰ ਤੇਜ਼ ਕਰਦੀਆਂ ਹਨ",
     "a coffee guide to follow while you pour": "ਪਾਣੀ ਪਾਉਂਦੇ ਹੋਏ ਨਾਲ-ਨਾਲ ਚੱਲਣ ਵਾਲੀ ਕੌਫੀ ਗਾਈਡ",
 ]

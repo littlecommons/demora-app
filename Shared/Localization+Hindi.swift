@@ -1786,6 +1786,7 @@ let hindiStrings: [String: String] = [
     "Source code": "सोर्स कोड",
     "little commons website": "little commons की वेबसाइट",
     "learn to read sheet music": "शीट म्यूज़िक पढ़ना सीखें",
+    "keeps track of your clothes and what needs a wash": "आपके कपड़ों और क्या धोना है, इसका हिसाब रखता है",
     "a racing game where the walls make you faster": "एक रेसिंग गेम जिसमें दीवारें आपको और तेज़ बनाती हैं",
     "a coffee guide to follow while you pour": "कॉफ़ी गाइड, जिसे पानी डालते हुए फ़ॉलो करें",
 ]

@@ -1786,6 +1786,7 @@ let norwegianStrings: [String: String] = [
     "Source code": "Kildekode",
     "little commons website": "nettstedet til little commons",
     "learn to read sheet music": "lær å lese noter",
+    "keeps track of your clothes and what needs a wash": "holder oversikt over klærne dine og hva som må vaskes",
     "a racing game where the walls make you faster": "et racingspill der veggene gjør deg raskere",
     "a coffee guide to follow while you pour": "en kaffeguide du følger mens du heller",
 ]

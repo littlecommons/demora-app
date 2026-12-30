@@ -1786,6 +1786,7 @@ let slovenianStrings: [String: String] = [
     "Source code": "Izvorna koda",
     "little commons website": "spletna stran little commons",
     "learn to read sheet music": "nauči se brati note",
+    "keeps track of your clothes and what needs a wash": "spremlja tvoja oblačila in kaj je treba oprati",
     "a racing game where the walls make you faster": "dirkaška igra, v kateri te stene pospešijo",
     "a coffee guide to follow while you pour": "vodnik za kavo, ki mu slediš med nalivanjem",
 ]

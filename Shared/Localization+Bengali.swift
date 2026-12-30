@@ -1786,6 +1786,7 @@ let bengaliStrings: [String: String] = [
     "Source code": "সোর্স কোড",
     "little commons website": "little commons-এর ওয়েবসাইট",
     "learn to read sheet music": "শিট মিউজিক পড়তে শিখুন",
+    "keeps track of your clothes and what needs a wash": "আপনার জামাকাপড় আর কোনটা ধোয়া দরকার, তার হিসাব রাখে",
     "a racing game where the walls make you faster": "একটা রেসিং গেম, যেখানে দেয়াল আপনাকে আরও দ্রুত করে",
     "a coffee guide to follow while you pour": "কফি ঢালতে ঢালতে অনুসরণ করার গাইড",
 ]

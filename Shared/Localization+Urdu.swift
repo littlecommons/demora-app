@@ -1786,6 +1786,7 @@ let urduStrings: [String: String] = [
     "Source code": "سورس کوڈ",
     "little commons website": "little commons کی ویب سائٹ",
     "learn to read sheet music": "شیٹ میوزک پڑھنا سیکھیں",
+    "keeps track of your clothes and what needs a wash": "آپ کے کپڑوں اور کیا دھونا ہے، اس کا حساب رکھتی ہے",
     "a racing game where the walls make you faster": "ایک ریسنگ گیم جس میں دیواریں آپ کو اور تیز کرتی ہیں",
     "a coffee guide to follow while you pour": "کافی گائیڈ جس پر پانی ڈالتے ہوئے عمل کریں",
 ]

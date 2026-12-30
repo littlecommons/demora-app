@@ -1786,6 +1786,7 @@ let swedishStrings: [String: String] = [
     "Source code": "Källkod",
     "little commons website": "little commons webbplats",
     "learn to read sheet music": "lär dig läsa noter",
+    "keeps track of your clothes and what needs a wash": "håller reda på dina kläder och vad som behöver tvättas",
     "a racing game where the walls make you faster": "ett racingspel där väggarna gör dig snabbare",
     "a coffee guide to follow while you pour": "en kaffeguide att följa medan du häller",
 ]

@@ -1786,6 +1786,7 @@ let czechStrings: [String: String] = [
     "Source code": "Zdrojový kód",
     "little commons website": "web little commons",
     "learn to read sheet music": "nauč se číst noty",
+    "keeps track of your clothes and what needs a wash": "hlídá vaše oblečení a co je potřeba vyprat",
     "a racing game where the walls make you faster": "závodní hra, ve které vás stěny zrychlují",
     "a coffee guide to follow while you pour": "průvodce kávou, který vás vede při nalévání",
 ]

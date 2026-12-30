@@ -2528,3 +2528,13 @@ Found, older and not fixed: the beta-language note doesn't show when the languag
 found through the search field.
 Also older: a Hebrew, Arabic or Urdu sentence that starts with a Latin word, such as
 "Demora", is laid out from the left (seen in the Mac drawing, not checked on iOS).
+
+## pinza in "also by little commons", version 2.2.1 — 2026-12-30
+
+Owner request: pinza last, after so la, with its light and dark logo. One new text in
+all 43 tables. 2.2.1 also carries the shared address above; 2.2.0 (84) is in review.
+
+**Don't release before `littlecommons.org/pinza/` is live** (404 on 2026-12-30): the
+row links to it.
+
+Looked at in the simulator (iPhone, English, light and dark).

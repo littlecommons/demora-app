@@ -1786,6 +1786,7 @@ let ukrainianStrings: [String: String] = [
     "Source code": "Вихідний код",
     "little commons website": "сайт little commons",
     "learn to read sheet music": "навчися читати ноти",
+    "keeps track of your clothes and what needs a wash": "стежить за вашим одягом і за тим, що час випрати",
     "a racing game where the walls make you faster": "гоночна гра, де стіни додають швидкості",
     "a coffee guide to follow while you pour": "кавовий гід, за яким ідеш, поки ллєш воду",
 ]

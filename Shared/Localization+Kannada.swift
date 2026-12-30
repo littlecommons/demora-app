@@ -1786,6 +1786,7 @@ let kannadaStrings: [String: String] = [
     "Source code": "ಮೂಲ ಕೋಡ್",
     "little commons website": "little commons ವೆಬ್‌ಸೈಟ್",
     "learn to read sheet music": "ಶೀಟ್ ಮ್ಯೂಸಿಕ್ ಓದಲು ಕಲಿಯಿರಿ",
+    "keeps track of your clothes and what needs a wash": "ನಿಮ್ಮ ಬಟ್ಟೆಗಳು ಮತ್ತು ಯಾವುದನ್ನು ಒಗೆಯಬೇಕು ಎಂಬುದರ ಲೆಕ್ಕ ಇಡುತ್ತದೆ",
     "a racing game where the walls make you faster": "ಗೋಡೆಗಳು ನಿಮ್ಮನ್ನು ಇನ್ನಷ್ಟು ವೇಗಗೊಳಿಸುವ ರೇಸಿಂಗ್ ಆಟ",
     "a coffee guide to follow while you pour": "ನೀರು ಸುರಿಯುತ್ತಾ ಅನುಸರಿಸಬಹುದಾದ ಕಾಫಿ ಮಾರ್ಗದರ್ಶಿ",
 ]

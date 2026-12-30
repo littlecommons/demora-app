@@ -1786,6 +1786,7 @@ let slovakStrings: [String: String] = [
     "Source code": "Zdrojový kód",
     "little commons website": "web little commons",
     "learn to read sheet music": "nauč sa čítať noty",
+    "keeps track of your clothes and what needs a wash": "sleduje vaše oblečenie a čo treba vyprať",
     "a racing game where the walls make you faster": "pretekárska hra, v ktorej vás steny zrýchľujú",
     "a coffee guide to follow while you pour": "sprievodca kávou, ktorý vás vedie pri nalievaní",
 ]

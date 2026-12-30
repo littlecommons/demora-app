@@ -1786,6 +1786,7 @@ let hebrewStrings: [String: String] = [
     "Source code": "קוד מקור",
     "little commons website": "האתר של little commons",
     "learn to read sheet music": "לומדים לקרוא תווים",
+    "keeps track of your clothes and what needs a wash": "עוקבת אחרי הבגדים שלכם ומה צריך כביסה",
     "a racing game where the walls make you faster": "משחק מרוצים שבו הקירות מאיצים אתכם",
     "a coffee guide to follow while you pour": "מדריך קפה שמלווה אתכם בזמן המזיגה",
 ]

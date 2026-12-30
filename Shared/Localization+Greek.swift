@@ -1786,6 +1786,7 @@ let greekStrings: [String: String] = [
     "Source code": "Πηγαίος κώδικας",
     "little commons website": "ιστότοπος του little commons",
     "learn to read sheet music": "μάθε να διαβάζεις παρτιτούρες",
+    "keeps track of your clothes and what needs a wash": "παρακολουθεί τα ρούχα σου και τι θέλει πλύσιμο",
     "a racing game where the walls make you faster": "ένα παιχνίδι αγώνων όπου οι τοίχοι σε κάνουν πιο γρήγορο",
     "a coffee guide to follow while you pour": "ένας οδηγός καφέ που ακολουθείς καθώς ρίχνεις το νερό",
 ]

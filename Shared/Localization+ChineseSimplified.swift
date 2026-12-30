@@ -1786,6 +1786,7 @@ let chineseSimplifiedStrings: [String: String] = [
     "Source code": "源代码",
     "little commons website": "little commons 网站",
     "learn to read sheet music": "学习识读乐谱",
+    "keeps track of your clothes and what needs a wash": "记录你的衣物，以及哪些该洗了",
     "a racing game where the walls make you faster": "撞墙反而更快的赛车游戏",
     "a coffee guide to follow while you pour": "边注水边跟着做的咖啡指南",
 ]

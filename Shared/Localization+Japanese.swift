@@ -1786,6 +1786,7 @@ let japaneseStrings: [String: String] = [
     "Source code": "ソースコード",
     "little commons website": "little commonsのウェブサイト",
     "learn to read sheet music": "楽譜の読み方を学ぶ",
+    "keeps track of your clothes and what needs a wash": "手持ちの服と、洗濯が必要なものを管理",
     "a racing game where the walls make you faster": "壁を使うほど速くなるレースゲーム",
     "a coffee guide to follow while you pour": "注ぎながら見て進めるコーヒーガイド",
 ]

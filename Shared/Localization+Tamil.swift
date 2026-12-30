@@ -1786,6 +1786,7 @@ let tamilStrings: [String: String] = [
     "Source code": "மூலக் குறியீடு",
     "little commons website": "little commons இணையதளம்",
     "learn to read sheet music": "இசைக் குறியீடுகளைப் படிக்கக் கற்றுக்கொள்ளுங்கள்",
+    "keeps track of your clothes and what needs a wash": "உங்கள் உடைகளையும் எவற்றைத் துவைக்க வேண்டும் என்பதையும் கண்காணிக்கும்",
     "a racing game where the walls make you faster": "சுவர்கள் உங்களை இன்னும் வேகமாக்கும் பந்தய விளையாட்டு",
     "a coffee guide to follow while you pour": "நீர் ஊற்றும்போதே பின்பற்றக்கூடிய காபி வழிகாட்டி",
 ]

@@ -1786,6 +1786,7 @@ let romanianStrings: [String: String] = [
     "Source code": "Cod sursă",
     "little commons website": "site-ul little commons",
     "learn to read sheet music": "învață să citești partituri",
+    "keeps track of your clothes and what needs a wash": "ține evidența hainelor tale și a ce trebuie spălat",
     "a racing game where the walls make you faster": "un joc de curse în care pereții te fac mai rapid",
     "a coffee guide to follow while you pour": "un ghid de cafea de urmat în timp ce torni",
 ]

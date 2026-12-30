@@ -1786,6 +1786,7 @@ let thaiStrings: [String: String] = [
     "Source code": "ซอร์สโค้ด",
     "little commons website": "เว็บไซต์ little commons",
     "learn to read sheet music": "เรียนรู้การอ่านโน้ตเพลง",
+    "keeps track of your clothes and what needs a wash": "ช่วยจำว่าคุณมีเสื้อผ้าอะไรบ้างและชิ้นไหนต้องซัก",
     "a racing game where the walls make you faster": "เกมแข่งรถที่กำแพงทำให้คุณเร็วขึ้น",
     "a coffee guide to follow while you pour": "คู่มือกาแฟให้ทำตามระหว่างรินน้ำ",
 ]

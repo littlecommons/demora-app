@@ -1786,6 +1786,7 @@ let koreanStrings: [String: String] = [
     "Source code": "소스 코드",
     "little commons website": "little commons 웹사이트",
     "learn to read sheet music": "악보 읽는 법 배우기",
+    "keeps track of your clothes and what needs a wash": "내 옷과 빨아야 할 옷을 관리하는 앱",
     "a racing game where the walls make you faster": "벽이 나를 더 빠르게 만드는 레이싱 게임",
     "a coffee guide to follow while you pour": "물을 부으면서 따라 하는 커피 가이드",
 ]

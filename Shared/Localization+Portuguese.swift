@@ -1785,6 +1785,7 @@ let portugueseStrings: [String: String] = [
     "Source code": "Código-fonte",
     "little commons website": "site do little commons",
     "learn to read sheet music": "aprenda a ler partituras",
+    "keeps track of your clothes and what needs a wash": "acompanha suas roupas e o que precisa lavar",
     "a racing game where the walls make you faster": "um jogo de corrida em que as paredes deixam você mais rápido",
     "a coffee guide to follow while you pour": "um guia de café para seguir enquanto você despeja a água",
 ]

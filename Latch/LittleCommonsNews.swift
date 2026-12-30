@@ -166,6 +166,8 @@ struct LittleCommonsApp: Identifiable {
                          logo: "CommonsDotRemote"),
         LittleCommonsApp(name: "so la", descriptionKey: "learn to read sheet music", page: "so-la",
                          logo: "CommonsSoLa"),
+        LittleCommonsApp(name: "pinza", descriptionKey: "keeps track of your clothes and what needs a wash", page: "pinza",
+                         logo: "CommonsPinza"),
     ]
 }
 

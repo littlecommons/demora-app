@@ -1786,6 +1786,7 @@ let malayalamStrings: [String: String] = [
     "Source code": "സോഴ്സ് കോഡ്",
     "little commons website": "little commons വെബ്സൈറ്റ്",
     "learn to read sheet music": "ഷീറ്റ് മ്യൂസിക് വായിക്കാൻ പഠിക്കൂ",
+    "keeps track of your clothes and what needs a wash": "നിങ്ങളുടെ വസ്ത്രങ്ങളും അലക്കേണ്ടവയും ഓർത്തുവയ്ക്കുന്നു",
     "a racing game where the walls make you faster": "ചുവരുകൾ നിങ്ങളെ കൂടുതൽ വേഗത്തിലാക്കുന്ന റേസിംഗ് ഗെയിം",
     "a coffee guide to follow while you pour": "വെള്ളം ഒഴിക്കുമ്പോൾ പിന്തുടരാവുന്ന കോഫി ഗൈഡ്",
 ]

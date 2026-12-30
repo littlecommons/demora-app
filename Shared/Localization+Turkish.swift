@@ -1786,6 +1786,7 @@ let turkishStrings: [String: String] = [
     "Source code": "Kaynak kodu",
     "little commons website": "little commons web sitesi",
     "learn to read sheet music": "nota okumayı öğren",
+    "keeps track of your clothes and what needs a wash": "giysilerini ve neyin yıkanması gerektiğini takip eder",
     "a racing game where the walls make you faster": "duvarların seni hızlandırdığı bir yarış oyunu",
     "a coffee guide to follow while you pour": "suyu dökerken takip edeceğin bir kahve rehberi",
 ]

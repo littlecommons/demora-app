@@ -1786,6 +1786,7 @@ let polishStrings: [String: String] = [
     "Source code": "Kod źródłowy",
     "little commons website": "strona little commons",
     "learn to read sheet music": "naucz się czytać nuty",
+    "keeps track of your clothes and what needs a wash": "pilnuje twoich ubrań i tego, co trzeba wyprać",
     "a racing game where the walls make you faster": "gra wyścigowa, w której ściany dodają ci prędkości",
     "a coffee guide to follow while you pour": "przewodnik po kawie, który prowadzi cię podczas nalewania",
 ]

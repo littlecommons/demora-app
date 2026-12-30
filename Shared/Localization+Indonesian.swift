@@ -1786,6 +1786,7 @@ let indonesianStrings: [String: String] = [
     "Source code": "Kode sumber",
     "little commons website": "situs web little commons",
     "learn to read sheet music": "belajar membaca partitur",
+    "keeps track of your clothes and what needs a wash": "mencatat pakaianmu dan mana yang perlu dicuci",
     "a racing game where the walls make you faster": "gim balap yang dindingnya membuatmu makin cepat",
     "a coffee guide to follow while you pour": "panduan kopi untuk diikuti sambil menuang",
 ]

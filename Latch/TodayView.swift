@@ -49,6 +49,7 @@ struct TodayHeader: View {
             HStack {
                 Wordmark(size: 20).foregroundStyle(Ink.ink)
                 Spacer()
+                LittleCommonsCredit()
                 if hasRequests {
                     Button(action: onBell) {
                         Image(systemName: "bell.badge")

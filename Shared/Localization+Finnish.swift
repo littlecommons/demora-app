@@ -1776,6 +1776,7 @@ let finnishStrings: [String: String] = [
     "not at %@": "ei paikassa %@",
     "not in %@": "ei maassa %@",
     "also by little commons": "myös little commonsilta",
+    "by little commons": "tekijä: little commons",
     "a paper-like journal for your days": "paperimainen päiväkirja päivillesi",
     "how fast can you type the alphabet?": "kuinka nopeasti kirjoitat aakkoset?",
     "your coffee scale on one calm screen": "kahvivaakasi yhdellä rauhallisella näytöllä",

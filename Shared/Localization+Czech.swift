@@ -1776,6 +1776,7 @@ let czechStrings: [String: String] = [
     "not at %@": "ne na místě %@",
     "not in %@": "ne v zemi %@",
     "also by little commons": "také od little commons",
+    "by little commons": "od little commons",
     "a paper-like journal for your days": "deník jako z papíru pro vaše dny",
     "how fast can you type the alphabet?": "jak rychle napíšete abecedu?",
     "your coffee scale on one calm screen": "vaše váha na kávu na jedné klidné obrazovce",

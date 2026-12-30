@@ -1775,6 +1775,7 @@ let catalanStrings: [String: String] = [
     "not at %@": "no a %@",
     "not in %@": "fora del país: %@",
     "also by little commons": "també de little commons",
+    "by little commons": "de little commons",
     "a paper-like journal for your days": "un diari com de paper per als teus dies",
     "how fast can you type the alphabet?": "com de ràpid pots teclejar l'abecedari?",
     "your coffee scale on one calm screen": "la teva bàscula de cafè en una pantalla tranquil·la",

@@ -1776,6 +1776,7 @@ let arabicStrings: [String: String] = [
     "not at %@": "ليس في %@",
     "not in %@": "ليس في %@",
     "also by little commons": "أيضًا من little commons",
+    "by little commons": "من little commons",
     "a paper-like journal for your days": "دفتر يوميات أشبه بالورق لأيامك",
     "how fast can you type the alphabet?": "ما مدى سرعتك في كتابة الأبجدية؟",
     "your coffee scale on one calm screen": "ميزان قهوتك على شاشة واحدة هادئة",

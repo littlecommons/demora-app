@@ -1776,6 +1776,7 @@ let punjabiStrings: [String: String] = [
     "not at %@": "%@ ਤੇ ਨਹੀਂ",
     "not in %@": "%@ ਵਿੱਚ ਨਹੀਂ",
     "also by little commons": "little commons ਦੀਆਂ ਹੋਰ ਐਪਾਂ",
+    "by little commons": "little commons ਵੱਲੋਂ",
     "a paper-like journal for your days": "ਤੁਹਾਡੇ ਦਿਨਾਂ ਲਈ ਕਾਗਜ਼ ਵਰਗੀ ਡਾਇਰੀ",
     "how fast can you type the alphabet?": "ਤੁਸੀਂ ਕਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਵਰਣਮਾਲਾ ਟਾਈਪ ਕਰ ਸਕਦੇ ਹੋ?",
     "your coffee scale on one calm screen": "ਤੁਹਾਡਾ ਕੌਫੀ ਸਕੇਲ, ਇੱਕ ਸ਼ਾਂਤ ਸਕ੍ਰੀਨ ’ਤੇ",

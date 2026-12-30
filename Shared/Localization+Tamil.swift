@@ -1776,6 +1776,7 @@ let tamilStrings: [String: String] = [
     "not at %@": "%@-இல் இல்லாதபோது",
     "not in %@": "%@ நாட்டில் இல்லாதபோது",
     "also by little commons": "little commons-இன் பிற ஆப்கள்",
+    "by little commons": "little commons வழங்கும்",
     "a paper-like journal for your days": "உங்கள் நாட்களுக்கான காகிதம் போன்ற நாட்குறிப்பு",
     "how fast can you type the alphabet?": "அகரவரிசையை எவ்வளவு வேகமாகத் தட்டச்சு செய்வீர்கள்?",
     "your coffee scale on one calm screen": "உங்கள் காபி தராசு, ஒரே அமைதியான திரையில்",

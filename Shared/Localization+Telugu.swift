@@ -1776,6 +1776,7 @@ let teluguStrings: [String: String] = [
     "not at %@": "%@ వద్ద కాదు",
     "not in %@": "%@లో కాదు",
     "also by little commons": "little commons నుండి మరిన్ని యాప్‌లు",
+    "by little commons": "little commons నుండి",
     "a paper-like journal for your days": "మీ రోజుల కోసం కాగితం లాంటి డైరీ",
     "how fast can you type the alphabet?": "మీరు అక్షరమాలను ఎంత వేగంగా టైప్ చేయగలరు?",
     "your coffee scale on one calm screen": "మీ కాఫీ స్కేల్, ఒకే ప్రశాంతమైన స్క్రీన్‌పై",

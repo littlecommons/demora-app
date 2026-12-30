@@ -1776,6 +1776,7 @@ let slovakStrings: [String: String] = [
     "not at %@": "nie na mieste %@",
     "not in %@": "nie v krajine %@",
     "also by little commons": "tiež od little commons",
+    "by little commons": "od little commons",
     "a paper-like journal for your days": "denník ako z papiera pre vaše dni",
     "how fast can you type the alphabet?": "ako rýchlo napíšete abecedu?",
     "your coffee scale on one calm screen": "vaša váha na kávu na jednej pokojnej obrazovke",

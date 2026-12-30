@@ -29,6 +29,15 @@ assert 'nonisolated struct LittleCommonsBird: Shape' in intro, 'the shared drawi
 you = (ROOT / 'Latch/YouView.swift').read_text()
 assert re.search(r'LittleCommonsSection\(\)\n\s+footer\n', you) and you.count('LittleCommonsSection()') == 1, 'bottom of You'
 
+# --- The credit: Today's top corner only, quiet, and read out even as a bird ---
+credit = source.split('struct LittleCommonsCredit: View {', 1)[1].split('// MARK:', 1)[0]
+assert 'ViewThatFits(in: .horizontal)' in credit and '.accessibilityLabel(tr("by little commons"))' in credit
+assert '.dynamicTypeSize(...DynamicTypeSize.xxLarge)' in credit and 'ScaledMetric' not in credit, \
+    'the bird scales inside the size limit, not outside it'
+assert 'Link(' not in credit and 'Button(' not in credit, 'not a button beside the bell'
+used = [p.name for p in (ROOT / 'Latch').glob('*.swift') if 'LittleCommonsCredit()' in p.read_text()]
+assert used == ['TodayView.swift'], ('main screen only', used)
+
 # --- The opening: the shared file as it is, only on a plain fresh launch ---
 import plistlib
 app = (ROOT / 'Latch/LatchApp.swift').read_text()
@@ -42,7 +51,7 @@ assert intro.count('private static var played') == 1 and 'played = false' not in
 info = plistlib.loads((ROOT / 'Latch/Info.plist').read_bytes())
 assert info['UILaunchScreen'] == {'UIColorName': 'LaunchPaper'} and (ROOT / 'Latch/Assets.xcassets/LaunchPaper.colorset/Contents.json').exists()
 
-keys = ['also by little commons', 'little commons website', 'Contact us', 'Source code'] + [a[1] for a in apps]
+keys = ['by little commons', 'also by little commons', 'little commons website', 'Contact us', 'Source code'] + [a[1] for a in apps]
 tables = sorted((ROOT / 'Shared').glob('Localization+*.swift')) + [ROOT / 'Shared/Localization.swift']
 missing = []
 for table in tables:

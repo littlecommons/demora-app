@@ -1775,6 +1775,7 @@ let frenchStrings: [String: String] = [
     "not at %@": "pas à %@",
     "not in %@": "hors du pays : %@",
     "also by little commons": "aussi par little commons",
+    "by little commons": "par little commons",
     "a paper-like journal for your days": "un journal comme sur papier pour vos journées",
     "how fast can you type the alphabet?": "à quelle vitesse tapez-vous l'alphabet ?",
     "your coffee scale on one calm screen": "votre balance à café sur un écran apaisé",

@@ -1776,6 +1776,7 @@ let odiaStrings: [String: String] = [
     "not at %@": "%@ ରେ ନୁହେଁ",
     "not in %@": "%@ ରେ ନୁହେଁ",
     "also by little commons": "little commonsର ଅନ୍ୟ ଆପ୍‌ଗୁଡ଼ିକ",
+    "by little commons": "little commonsରୁ",
     "a paper-like journal for your days": "ଆପଣଙ୍କ ଦିନଗୁଡ଼ିକ ପାଇଁ କାଗଜ ପରି ଏକ ଡାଏରୀ",
     "how fast can you type the alphabet?": "ଆପଣ କେତେ ଶୀଘ୍ର ବର୍ଣ୍ଣମାଳା ଟାଇପ୍ କରିପାରିବେ?",
     "your coffee scale on one calm screen": "ଆପଣଙ୍କ କଫି ସ୍କେଲ୍, ଏକ ଶାନ୍ତ ସ୍କ୍ରିନ୍‌ରେ",

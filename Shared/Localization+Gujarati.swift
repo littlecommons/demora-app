@@ -1776,6 +1776,7 @@ let gujaratiStrings: [String: String] = [
     "not at %@": "%@ પર નહીં",
     "not in %@": "%@ માં નહીં",
     "also by little commons": "little commons ની બીજી ઍપ્સ પણ",
+    "by little commons": "little commons દ્વારા",
     "a paper-like journal for your days": "તમારા દિવસો માટે કાગળ જેવી ડાયરી",
     "how fast can you type the alphabet?": "તમે કેટલી ઝડપથી કક્કો ટાઇપ કરી શકો?",
     "your coffee scale on one calm screen": "તમારો કૉફી સ્કેલ, એક શાંત સ્ક્રીન પર",

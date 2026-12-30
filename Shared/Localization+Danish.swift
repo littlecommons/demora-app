@@ -1775,6 +1775,7 @@ let danishStrings: [String: String] = [
     "not at %@": "ikke ved %@",
     "not in %@": "ikke i %@",
     "also by little commons": "også fra little commons",
+    "by little commons": "fra little commons",
     "a paper-like journal for your days": "en dagbog som på papir til dine dage",
     "how fast can you type the alphabet?": "hvor hurtigt kan du taste alfabetet?",
     "your coffee scale on one calm screen": "din kaffevægt på én rolig skærm",

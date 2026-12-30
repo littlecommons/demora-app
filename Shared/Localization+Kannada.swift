@@ -1776,6 +1776,7 @@ let kannadaStrings: [String: String] = [
     "not at %@": "%@ ನಲ್ಲಿ ಅಲ್ಲ",
     "not in %@": "%@ ನಲ್ಲಿ ಅಲ್ಲ",
     "also by little commons": "little commons ನಿಂದ ಇನ್ನಷ್ಟು ಆ್ಯಪ್‌ಗಳು",
+    "by little commons": "little commons ನಿಂದ",
     "a paper-like journal for your days": "ನಿಮ್ಮ ದಿನಗಳಿಗಾಗಿ ಕಾಗದದಂತಹ ದಿನಚರಿ",
     "how fast can you type the alphabet?": "ನೀವು ವರ್ಣಮಾಲೆಯನ್ನು ಎಷ್ಟು ವೇಗವಾಗಿ ಟೈಪ್ ಮಾಡಬಲ್ಲಿರಿ?",
     "your coffee scale on one calm screen": "ನಿಮ್ಮ ಕಾಫಿ ತೂಕಯಂತ್ರ, ಒಂದು ಶಾಂತ ಪರದೆಯಲ್ಲಿ",

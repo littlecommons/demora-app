@@ -1776,6 +1776,7 @@ let marathiStrings: [String: String] = [
     "not at %@": "%@ येथे नाही",
     "not in %@": "%@ मध्ये नाही",
     "also by little commons": "little commons ची आणखी ॲप्स",
+    "by little commons": "little commons कडून",
     "a paper-like journal for your days": "तुमच्या दिवसांसाठी कागदासारखी डायरी",
     "how fast can you type the alphabet?": "तुम्ही किती वेगाने वर्णमाला टाइप करू शकता?",
     "your coffee scale on one calm screen": "तुमचा कॉफी स्केल, एका शांत स्क्रीनवर",

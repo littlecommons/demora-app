@@ -1776,6 +1776,7 @@ let bengaliStrings: [String: String] = [
     "not at %@": "%@-এ নয়",
     "not in %@": "%@-এ নয়",
     "also by little commons": "little commons-এর আরও অ্যাপ",
+    "by little commons": "little commons-এর তৈরি",
     "a paper-like journal for your days": "আপনার দিনগুলোর জন্য কাগজের মতো একটা ডায়েরি",
     "how fast can you type the alphabet?": "আপনি কত দ্রুত বর্ণমালা টাইপ করতে পারেন?",
     "your coffee scale on one calm screen": "আপনার কফি স্কেল, একটা শান্ত স্ক্রিনে",

@@ -1771,6 +1771,7 @@ let germanStrings: [String: String] = [
     "not at %@": "nicht bei %@",
     "not in %@": "nicht in %@",
     "also by little commons": "auch von little commons",
+    "by little commons": "von little commons",
     "a paper-like journal for your days": "ein Tagebuch wie auf Papier für deine Tage",
     "how fast can you type the alphabet?": "wie schnell kannst du das Alphabet tippen?",
     "your coffee scale on one calm screen": "deine Kaffeewaage auf einem ruhigen Bildschirm",

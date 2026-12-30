@@ -1,8 +1,8 @@
 //
 //  LittleCommonsNews.swift
-//  Little commons in demora: the once-only news sheet, and "also by little
-//  commons" at the bottom of You (built in: nothing is loaded, plain links to
-//  each app's web page).
+//  Little commons in demora: the once-only news sheet, the credit in Today's
+//  top corner, and "also by little commons" at the bottom of You (built in:
+//  nothing is loaded, plain links to each app's web page).
 //
 //  "demora is now part of little commons" (2.2.0): one sheet, once, for
 //  people who already had demora set up. New installs never see it
@@ -101,6 +101,43 @@ struct LittleCommonsSheet: View {
     }
 }
 
+/// The bird alone, in the color around it. Grows with footnote text, up to
+/// any limit set around it.
+private struct LittleCommonsBirdIcon: View {
+    let size: CGFloat
+    @ScaledMetric(relativeTo: .footnote) private var scale = 1.0
+
+    var body: some View {
+        let height = size * scale
+        LittleCommonsBird()
+            .stroke(style: StrokeStyle(lineWidth: height * LittleCommonsBird.line,
+                                       lineCap: .round, lineJoin: .round))
+            .frame(width: height * LittleCommonsBird.aspect, height: height)
+            .environment(\.layoutDirection, .leftToRight)   // a logo never flips
+    }
+}
+
+// MARK: - By little commons (top corner of Today)
+
+/// A quiet credit, not a button: the link is at the bottom of You. Where the
+/// name doesn't fit on one line, the bird stands alone.
+struct LittleCommonsCredit: View {
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 7) {
+                LittleCommonsBirdIcon(size: 13)
+                Text(tr("by little commons")).font(.footnote).lineLimit(1).fixedSize()
+            }
+            LittleCommonsBirdIcon(size: 18)
+        }
+        .foregroundStyle(Ink.inkSoft)
+        // Never louder than demora's own name beside it, which doesn't grow.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(tr("by little commons"))
+    }
+}
+
 // MARK: - Also by little commons (bottom of You)
 
 /// The other apps. To add one, add a line here, its logo to the assets and
@@ -136,18 +173,12 @@ struct LittleCommonsApp: Identifiable {
 /// then the website.
 struct LittleCommonsSection: View {
     @AppAccent private var accent
-    /// Grows with the heading's text.
-    @ScaledMetric(relativeTo: .footnote) private var birdHeight = 16.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: DemoraSpace.cardGap) {
             HStack(spacing: DemoraSpace.xs) {
-                LittleCommonsBird()
-                    .stroke(style: StrokeStyle(lineWidth: birdHeight * LittleCommonsBird.line,
-                                               lineCap: .round, lineJoin: .round))
-                    .frame(width: birdHeight * LittleCommonsBird.aspect, height: birdHeight)
+                LittleCommonsBirdIcon(size: 16)
                     .foregroundStyle(Ink.inkSoft)
-                    .environment(\.layoutDirection, .leftToRight)   // a logo never flips
                     .accessibilityHidden(true)
                 SectionHeader(tr("also by little commons"))
             }

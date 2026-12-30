@@ -2095,6 +2095,7 @@ let spanishStrings: [String: String] = [
     "not at %@": "no en %@",
     "not in %@": "no en %@",
     "also by little commons": "también de little commons",
+    "by little commons": "de little commons",
     "a paper-like journal for your days": "un diario como de papel para tus días",
     "how fast can you type the alphabet?": "¿a qué velocidad puedes teclear el abecedario?",
     "your coffee scale on one calm screen": "tu báscula de café en una pantalla tranquila",

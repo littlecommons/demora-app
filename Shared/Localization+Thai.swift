@@ -1776,6 +1776,7 @@ let thaiStrings: [String: String] = [
     "not at %@": "ไม่ได้อยู่ที่ %@",
     "not in %@": "ไม่ได้อยู่ใน%@",
     "also by little commons": "แอปอื่น ๆ จาก little commons",
+    "by little commons": "จาก little commons",
     "a paper-like journal for your days": "สมุดบันทึกเหมือนกระดาษสำหรับทุกวันของคุณ",
     "how fast can you type the alphabet?": "คุณพิมพ์ตัวอักษรภาษาอังกฤษได้เร็วแค่ไหน",
     "your coffee scale on one calm screen": "เครื่องชั่งกาแฟของคุณบนหน้าจอเดียวที่สงบตา",

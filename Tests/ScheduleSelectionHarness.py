@@ -1102,7 +1102,7 @@ for failure in delayFailures { print("FAIL: \(failure)") }
 '''
 
 website_checks = r'''
-// Website switches (2.2.1): off is looser, on is stricter, nothing gets around
+// Website switches (2.2.0): off is looser, on is stricter, nothing gets around
 // the wait, and a state saved by 2.2.0 opens with everything on.
 func websiteState(_ sites: [String] = ["reddit.com", "x.com"]) -> LatchState {
     Latency.reset(); TestDefaults.values = [:]; SharedStore.rejectSave = false

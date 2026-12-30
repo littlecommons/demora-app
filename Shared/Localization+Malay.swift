@@ -1776,6 +1776,7 @@ let malayStrings: [String: String] = [
     "not at %@": "tidak di %@",
     "not in %@": "tidak di %@",
     "also by little commons": "juga daripada little commons",
+    "by little commons": "daripada little commons",
     "a paper-like journal for your days": "jurnal seperti kertas untuk hari-hari anda",
     "how fast can you type the alphabet?": "sepantas mana anda boleh menaip abjad?",
     "your coffee scale on one calm screen": "penimbang kopi anda pada satu skrin yang tenang",

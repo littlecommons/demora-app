@@ -1776,6 +1776,7 @@ let romanianStrings: [String: String] = [
     "not at %@": "nu la %@",
     "not in %@": "nu în %@",
     "also by little commons": "tot de la little commons",
+    "by little commons": "de la little commons",
     "a paper-like journal for your days": "un jurnal ca pe hârtie pentru zilele tale",
     "how fast can you type the alphabet?": "cât de repede poți tasta alfabetul?",
     "your coffee scale on one calm screen": "cântarul tău de cafea pe un ecran liniștit",

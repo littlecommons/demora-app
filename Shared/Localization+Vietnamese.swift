@@ -1776,6 +1776,7 @@ let vietnameseStrings: [String: String] = [
     "not at %@": "không ở %@",
     "not in %@": "không ở %@",
     "also by little commons": "cũng từ little commons",
+    "by little commons": "từ little commons",
     "a paper-like journal for your days": "cuốn nhật ký như trang giấy cho mỗi ngày",
     "how fast can you type the alphabet?": "bạn gõ bảng chữ cái nhanh đến đâu?",
     "your coffee scale on one calm screen": "cân cà phê của bạn trên một màn hình tĩnh lặng",

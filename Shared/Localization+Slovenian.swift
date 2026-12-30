@@ -1776,6 +1776,7 @@ let slovenianStrings: [String: String] = [
     "not at %@": "ne pri %@",
     "not in %@": "ne v %@",
     "also by little commons": "tudi od little commons",
+    "by little commons": "od little commons",
     "a paper-like journal for your days": "dnevnik kot na papirju za tvoje dni",
     "how fast can you type the alphabet?": "kako hitro lahko natipkaš abecedo?",
     "your coffee scale on one calm screen": "tvoja tehtnica za kavo na enem mirnem zaslonu",

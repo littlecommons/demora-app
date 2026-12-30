@@ -1775,6 +1775,7 @@ let portugueseStrings: [String: String] = [
     "not at %@": "não em %@",
     "not in %@": "fora do país: %@",
     "also by little commons": "também de little commons",
+    "by little commons": "de little commons",
     "a paper-like journal for your days": "um diário como de papel para os seus dias",
     "how fast can you type the alphabet?": "quão rápido você digita o alfabeto?",
     "your coffee scale on one calm screen": "sua balança de café em uma tela tranquila",

@@ -1776,6 +1776,7 @@ let russianStrings: [String: String] = [
     "not at %@": "не в месте «%@»",
     "not in %@": "не в стране: %@",
     "also by little commons": "ещё от little commons",
+    "by little commons": "от little commons",
     "a paper-like journal for your days": "дневник как на бумаге для ваших дней",
     "how fast can you type the alphabet?": "как быстро вы наберёте алфавит?",
     "your coffee scale on one calm screen": "ваши кофейные весы на одном спокойном экране",

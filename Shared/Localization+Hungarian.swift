@@ -1776,6 +1776,7 @@ let hungarianStrings: [String: String] = [
     "not at %@": "nem itt: %@",
     "not in %@": "nem ebben az országban: %@",
     "also by little commons": "még a little commonstól",
+    "by little commons": "készítő: little commons",
     "a paper-like journal for your days": "papírszerű napló a napjaidhoz",
     "how fast can you type the alphabet?": "milyen gyorsan tudod begépelni az ábécét?",
     "your coffee scale on one calm screen": "a kávémérleged egyetlen nyugodt képernyőn",

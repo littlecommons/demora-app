@@ -1776,6 +1776,7 @@ let indonesianStrings: [String: String] = [
     "not at %@": "tidak di %@",
     "not in %@": "tidak di %@",
     "also by little commons": "juga dari little commons",
+    "by little commons": "dari little commons",
     "a paper-like journal for your days": "jurnal serasa kertas untuk hari-harimu",
     "how fast can you type the alphabet?": "seberapa cepat kamu bisa mengetik alfabet?",
     "your coffee scale on one calm screen": "timbangan kopimu di satu layar yang tenang",

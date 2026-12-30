@@ -1776,6 +1776,7 @@ let ukrainianStrings: [String: String] = [
     "not at %@": "не в місці «%@»",
     "not in %@": "не в країні: %@",
     "also by little commons": "також від little commons",
+    "by little commons": "від little commons",
     "a paper-like journal for your days": "щоденник, наче паперовий, для ваших днів",
     "how fast can you type the alphabet?": "як швидко ви наберете абетку?",
     "your coffee scale on one calm screen": "ваші кавові ваги на одному спокійному екрані",

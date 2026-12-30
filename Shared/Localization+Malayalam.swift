@@ -1776,6 +1776,7 @@ let malayalamStrings: [String: String] = [
     "not at %@": "%@ ൽ അല്ല",
     "not in %@": "%@ ൽ അല്ല",
     "also by little commons": "little commons-ൽ നിന്നുള്ള മറ്റ് ആപ്പുകൾ",
+    "by little commons": "little commons-ൽ നിന്ന്",
     "a paper-like journal for your days": "നിങ്ങളുടെ ദിവസങ്ങൾക്കായി കടലാസ് പോലൊരു ഡയറി",
     "how fast can you type the alphabet?": "നിങ്ങൾക്ക് എത്ര വേഗത്തിൽ അക്ഷരമാല ടൈപ്പ് ചെയ്യാം?",
     "your coffee scale on one calm screen": "നിങ്ങളുടെ കോഫി സ്കെയിൽ, ശാന്തമായ ഒരൊറ്റ സ്ക്രീനിൽ",

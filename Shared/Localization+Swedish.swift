@@ -1776,6 +1776,7 @@ let swedishStrings: [String: String] = [
     "not at %@": "inte vid %@",
     "not in %@": "inte i %@",
     "also by little commons": "också från little commons",
+    "by little commons": "från little commons",
     "a paper-like journal for your days": "en dagbok som på papper för dina dagar",
     "how fast can you type the alphabet?": "hur snabbt kan du skriva alfabetet?",
     "your coffee scale on one calm screen": "din kaffevåg på en lugn skärm",

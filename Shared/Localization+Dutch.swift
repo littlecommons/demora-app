@@ -1776,6 +1776,7 @@ let dutchStrings: [String: String] = [
     "not at %@": "niet bij %@",
     "not in %@": "niet in %@",
     "also by little commons": "ook van little commons",
+    "by little commons": "van little commons",
     "a paper-like journal for your days": "een dagboek als van papier voor je dagen",
     "how fast can you type the alphabet?": "hoe snel kun jij het alfabet typen?",
     "your coffee scale on one calm screen": "je koffieweegschaal op één rustig scherm",

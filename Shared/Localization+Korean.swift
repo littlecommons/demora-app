@@ -1776,6 +1776,7 @@ let koreanStrings: [String: String] = [
     "not at %@": "%@에 있지 않음",
     "not in %@": "%@에 있지 않음",
     "also by little commons": "little commons의 다른 앱",
+    "by little commons": "little commons 제작",
     "a paper-like journal for your days": "하루하루를 적는, 종이 같은 일기장",
     "how fast can you type the alphabet?": "알파벳을 얼마나 빨리 칠 수 있나요?",
     "your coffee scale on one calm screen": "차분한 한 화면에서 보는 커피 저울",

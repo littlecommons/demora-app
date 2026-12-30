@@ -1776,6 +1776,7 @@ let croatianStrings: [String: String] = [
     "not at %@": "ne na: %@",
     "not in %@": "ne u: %@",
     "also by little commons": "također od little commons",
+    "by little commons": "od little commons",
     "a paper-like journal for your days": "dnevnik poput papirnatog za tvoje dane",
     "how fast can you type the alphabet?": "koliko brzo možeš utipkati abecedu?",
     "your coffee scale on one calm screen": "tvoja vaga za kavu na jednom mirnom zaslonu",

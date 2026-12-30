@@ -1776,6 +1776,7 @@ let greekStrings: [String: String] = [
     "not at %@": "όχι στο %@",
     "not in %@": "όχι στη χώρα %@",
     "also by little commons": "επίσης από το little commons",
+    "by little commons": "από το little commons",
     "a paper-like journal for your days": "ένα ημερολόγιο σαν χάρτινο για τις μέρες σου",
     "how fast can you type the alphabet?": "πόσο γρήγορα μπορείς να πληκτρολογήσεις το αλφάβητο;",
     "your coffee scale on one calm screen": "η ζυγαριά καφέ σου σε μια ήρεμη οθόνη",

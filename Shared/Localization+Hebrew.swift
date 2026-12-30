@@ -1776,6 +1776,7 @@ let hebrewStrings: [String: String] = [
     "not at %@": "לא ב-%@",
     "not in %@": "לא ב-%@",
     "also by little commons": "עוד מבית little commons",
+    "by little commons": "מבית little commons",
     "a paper-like journal for your days": "יומן בתחושת נייר לימים שלכם",
     "how fast can you type the alphabet?": "כמה מהר אתם יכולים להקליד את האלף־בית?",
     "your coffee scale on one calm screen": "משקל הקפה שלכם על מסך אחד רגוע",

@@ -2485,3 +2485,25 @@ Two new texts in all 43 tables; the names are never translated.
 
 Both pages (`littlecommons.org/roce/`, `littlecommons.org/ladera/`) are live, checked
 2026-12-29. Looked at in the simulator in light and dark, in English only.
+
+## "by little commons" on Today — 2026-12-30
+
+Owner request: show little commons in the top right corner of the main screen, the
+bird alone where the name doesn't fit.
+
+| Decision | Why | Done? |
+| --- | --- | --- |
+| Bird and "by little commons" on demora's own line, right side; same sizes as abcdash | It fits, also at 320 points wide with the bell | Yes |
+| The bell for approval requests stays in the very corner, the credit to its left | The bell is the one to tap; the credit is quieter | Yes |
+| Not tappable | A slip beside the bell would open the browser; the link is at the bottom of You | Yes |
+| The bird alone when a translation is too long; VoiceOver always reads "by little commons" | One line, never cut off | Yes |
+| Stops growing at the xxLarge text size | demora's own name beside it doesn't grow | Yes |
+
+One new text in all 43 tables. Tests: `Tests/LittleCommonsHarness.py`.
+Looked at in the simulator: iPhone light and dark, 320 points wide, largest text,
+Arabic, Tamil (bird alone), iPad Pro and iPhone Duo closed, with and without the bell.
+Not checked: VoiceOver.
+
+**Version: 2.2.0 again (owner, 2026-12-30).** The first 2.2.0 was taken back from
+review because one iPad store picture was caught mid-slide. The website switches,
+roce and ladera, and this credit all ship in the new 2.2.0; there is no 2.2.1.

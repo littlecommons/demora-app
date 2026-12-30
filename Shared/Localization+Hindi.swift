@@ -1776,6 +1776,7 @@ let hindiStrings: [String: String] = [
     "not at %@": "%@ पर नहीं",
     "not in %@": "%@ में नहीं",
     "also by little commons": "little commons के और ऐप",
+    "by little commons": "little commons की ओर से",
     "a paper-like journal for your days": "आपके दिनों के लिए कागज़ जैसी डायरी",
     "how fast can you type the alphabet?": "आप कितनी तेज़ी से वर्णमाला टाइप कर सकते हैं?",
     "your coffee scale on one calm screen": "आपका कॉफ़ी स्केल, एक शांत स्क्रीन पर",

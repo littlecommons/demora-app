@@ -1776,6 +1776,7 @@ let polishStrings: [String: String] = [
     "not at %@": "nie w miejscu %@",
     "not in %@": "nie w kraju %@",
     "also by little commons": "także od little commons",
+    "by little commons": "od little commons",
     "a paper-like journal for your days": "dziennik jak na papierze na twoje dni",
     "how fast can you type the alphabet?": "jak szybko wpiszesz alfabet?",
     "your coffee scale on one calm screen": "twoja waga do kawy na jednym spokojnym ekranie",

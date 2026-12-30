@@ -1776,6 +1776,7 @@ let urduStrings: [String: String] = [
     "not at %@": "%@ پر نہیں",
     "not in %@": "%@ میں نہیں",
     "also by little commons": "little commons کی مزید ایپس",
+    "by little commons": "little commons کی جانب سے",
     "a paper-like journal for your days": "آپ کے دنوں کے لیے کاغذ جیسی ڈائری",
     "how fast can you type the alphabet?": "آپ حروف تہجی کتنی تیزی سے ٹائپ کر سکتے ہیں؟",
     "your coffee scale on one calm screen": "آپ کا کافی اسکیل ایک پرسکون اسکرین پر",

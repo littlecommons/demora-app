@@ -1776,6 +1776,7 @@ let japaneseStrings: [String: String] = [
     "not at %@": "%@にいない",
     "not in %@": "%@にいない",
     "also by little commons": "little commonsのほかのアプリ",
+    "by little commons": "little commons 制作",
     "a paper-like journal for your days": "日々を綴る、紙のような日記",
     "how fast can you type the alphabet?": "アルファベットをどれだけ速く打てる？",
     "your coffee scale on one calm screen": "コーヒースケールを、落ち着いた一画面に",

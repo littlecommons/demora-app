@@ -1776,6 +1776,7 @@ let chineseSimplifiedStrings: [String: String] = [
     "not at %@": "不在 %@",
     "not in %@": "不在 %@ 境内",
     "also by little commons": "little commons 的其他 App",
+    "by little commons": "little commons 出品",
     "a paper-like journal for your days": "像纸一样的日记，记录每一天",
     "how fast can you type the alphabet?": "你打字母表能有多快？",
     "your coffee scale on one calm screen": "咖啡秤读数，一屏静静呈现",

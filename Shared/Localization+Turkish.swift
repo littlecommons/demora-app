@@ -1776,6 +1776,7 @@ let turkishStrings: [String: String] = [
     "not at %@": "%@ konumunda değil",
     "not in %@": "%@ ülkesinde değil",
     "also by little commons": "little commons'tan diğerleri",
+    "by little commons": "little commons yapımı",
     "a paper-like journal for your days": "günlerin için kâğıt gibi bir günlük",
     "how fast can you type the alphabet?": "alfabeyi ne kadar hızlı yazabilirsin?",
     "your coffee scale on one calm screen": "kahve tartın tek, sakin bir ekranda",

@@ -9,7 +9,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / 'Latch/LittleCommonsNews.swift').read_text()
 apps = re.findall(r'LittleCommonsApp\(name: "([^"]+)", descriptionKey: "([^"]+)", page: "([^"]+)",\s+logo: "([^"]+)"(?:, isSquare: false)?\)', source)
-assert [(a[0], a[2]) for a in apps] == [('dian', 'dian'), ('abcdash', 'abcdash'), ('dot remote', 'dot-remote'), ('so la', 'so-la')], apps
+assert [(a[0], a[2]) for a in apps] == [('roce', 'roce'), ('ladera', 'ladera'), ('dian', 'dian'), ('abcdash', 'abcdash'), ('dot remote', 'dot-remote'), ('so la', 'so-la')], apps
 links = set(re.findall(r'https?://[^"\s]+', source))
 assert links == {'https://littlecommons.org/', 'https://github.com/littlecommons/demora-app'}, ('plain addresses, no codes', links)
 assert 'mailto:demora@littlecommons.org' in source and 'AppVersion.privacyURL' in source
@@ -18,7 +18,9 @@ for word in ('URLSession', 'AsyncImage', 'WKWebView', 'apps.apple.com', 'utm_', 
     assert word not in source, ('built in, not tracked', word)
 for app in apps:
     images = list((ROOT / f'Latch/Assets.xcassets/{app[3]}.imageset').glob('*.png'))
-    assert len(images) == 1, ('its logo is in the app', app[0])
+    assert len(images) == (2 if app[0] == 'ladera' else 1), ('its logo is in the app', app[0])
+    listed = (ROOT / f'Latch/Assets.xcassets/{app[3]}.imageset/Contents.json').read_text()
+    assert all(f'"{image.name}"' in listed for image in images), ('its logo is listed', app[0])
 section = source.split('struct LittleCommonsSection: View {', 1)[1]
 assert '.accessibilityLabel(app.name + ", " + tr(app.descriptionKey))' in section
 assert '.accessibilityLabel(name)' in section and '.accessibilityShowsLargeContentViewer {' in section, 'the icons have names'

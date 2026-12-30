@@ -1785,4 +1785,6 @@ let croatianStrings: [String: String] = [
     "Source code": "Izvorni kôd",
     "little commons website": "web-stranica little commons",
     "learn to read sheet music": "nauči čitati note",
+    "a racing game where the walls make you faster": "trkaća igra u kojoj te zidovi ubrzavaju",
+    "a coffee guide to follow while you pour": "vodič za kavu koji pratiš dok ulijevaš vodu",
 ]

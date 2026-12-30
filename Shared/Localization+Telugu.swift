@@ -1785,4 +1785,6 @@ let teluguStrings: [String: String] = [
     "Source code": "సోర్స్ కోడ్",
     "little commons website": "little commons వెబ్‌సైట్",
     "learn to read sheet music": "షీట్ మ్యూజిక్ చదవడం నేర్చుకోండి",
+    "a racing game where the walls make you faster": "గోడలు మిమ్మల్ని మరింత వేగంగా చేసే రేసింగ్ గేమ్",
+    "a coffee guide to follow while you pour": "నీళ్లు పోస్తూ అనుసరించే కాఫీ గైడ్",
 ]

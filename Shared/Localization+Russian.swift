@@ -1785,4 +1785,6 @@ let russianStrings: [String: String] = [
     "Source code": "Исходный код",
     "little commons website": "сайт little commons",
     "learn to read sheet music": "научись читать ноты",
+    "a racing game where the walls make you faster": "гоночная игра, где стены придают скорости",
+    "a coffee guide to follow while you pour": "кофейный гид, которому следуешь, пока льёшь воду",
 ]

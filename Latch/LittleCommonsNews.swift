@@ -117,6 +117,10 @@ struct LittleCommonsApp: Identifiable {
     var url: URL { LittleCommonsNews.url.appendingPathComponent(page, isDirectory: true) }
 
     static let others = [
+        LittleCommonsApp(name: "roce", descriptionKey: "a racing game where the walls make you faster", page: "roce",
+                         logo: "CommonsRoce"),
+        LittleCommonsApp(name: "ladera", descriptionKey: "a coffee guide to follow while you pour", page: "ladera",
+                         logo: "CommonsLadera"),
         LittleCommonsApp(name: "dian", descriptionKey: "a paper-like journal for your days", page: "dian",
                          logo: "CommonsDian", isSquare: false),
         LittleCommonsApp(name: "abcdash", descriptionKey: "how fast can you type the alphabet?", page: "abcdash",

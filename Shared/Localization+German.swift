@@ -1780,4 +1780,6 @@ let germanStrings: [String: String] = [
     "Source code": "Quellcode",
     "little commons website": "little commons Website",
     "learn to read sheet music": "lerne Noten lesen",
+    "a racing game where the walls make you faster": "ein Rennspiel, in dem dich die Wände schneller machen",
+    "a coffee guide to follow while you pour": "eine Kaffeeanleitung, der du beim Aufgießen folgst",
 ]

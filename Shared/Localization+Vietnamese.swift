@@ -1785,4 +1785,6 @@ let vietnameseStrings: [String: String] = [
     "Source code": "Mã nguồn",
     "little commons website": "trang web little commons",
     "learn to read sheet music": "học đọc bản nhạc",
+    "a racing game where the walls make you faster": "trò chơi đua xe mà những bức tường giúp bạn nhanh hơn",
+    "a coffee guide to follow while you pour": "hướng dẫn pha cà phê để làm theo trong lúc rót",
 ]

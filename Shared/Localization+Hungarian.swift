@@ -1785,4 +1785,6 @@ let hungarianStrings: [String: String] = [
     "Source code": "Forráskód",
     "little commons website": "a little commons weboldala",
     "learn to read sheet music": "tanulj meg kottát olvasni",
+    "a racing game where the walls make you faster": "versenyjáték, amelyben a falak felgyorsítanak",
+    "a coffee guide to follow while you pour": "kávékalauz, amelyet öntés közben követhetsz",
 ]

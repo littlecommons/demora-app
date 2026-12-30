@@ -1785,4 +1785,6 @@ let arabicStrings: [String: String] = [
     "Source code": "الكود المصدري",
     "little commons website": "موقع little commons",
     "learn to read sheet music": "تعلّم قراءة النوتة الموسيقية",
+    "a racing game where the walls make you faster": "لعبة سباق تزيدك فيها الجدران سرعة",
+    "a coffee guide to follow while you pour": "دليل قهوة تتبعه أثناء الصب",
 ]

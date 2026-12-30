@@ -1784,4 +1784,6 @@ let danishStrings: [String: String] = [
     "Source code": "Kildekode",
     "little commons website": "little commons' hjemmeside",
     "learn to read sheet music": "lær at læse noder",
+    "a racing game where the walls make you faster": "et racerspil, hvor væggene gør dig hurtigere",
+    "a coffee guide to follow while you pour": "en kaffeguide, du følger, mens du hælder",
 ]

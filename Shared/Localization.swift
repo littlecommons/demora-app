@@ -2104,5 +2104,7 @@ let spanishStrings: [String: String] = [
     "Source code": "Código fuente",
     "little commons website": "web de little commons",
     "learn to read sheet music": "aprende a leer partituras",
+    "a racing game where the walls make you faster": "un juego de carreras donde las paredes te hacen más rápido",
+    "a coffee guide to follow while you pour": "una guía de café para seguir mientras viertes",
 ]
 #endif

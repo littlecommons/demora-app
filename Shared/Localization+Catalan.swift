@@ -1784,4 +1784,6 @@ let catalanStrings: [String: String] = [
     "Source code": "Codi font",
     "little commons website": "web de little commons",
     "learn to read sheet music": "aprèn a llegir partitures",
+    "a racing game where the walls make you faster": "un joc de curses on les parets et fan anar més de pressa",
+    "a coffee guide to follow while you pour": "una guia de cafè per seguir mentre aboques l'aigua",
 ]

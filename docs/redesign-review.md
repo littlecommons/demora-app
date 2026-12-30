@@ -2477,3 +2477,10 @@ Tests: `Tests/ScheduleSelectionHarness.py` (website section, real change engine)
 Looked at in the simulator (iPhone, sample data): one website off and one waiting
 in light, the whole blocker off in dark, and both receipts. Not checked: real
 blocking on an iPhone, VoiceOver, large text, other languages on screen.
+
+## roce and ladera in "also by little commons" — 2026-12-29
+
+Owner request: roce first, then ladera, before dian. ladera's logo has a dark version.
+Two new texts in all 43 tables; the names are never translated.
+
+**Don't release before `littlecommons.org/ladera/` is live**: the row links to it.

@@ -1785,4 +1785,6 @@ let odiaStrings: [String: String] = [
     "Source code": "ସୋର୍ସ କୋଡ୍",
     "little commons website": "little commons ୱେବସାଇଟ୍",
     "learn to read sheet music": "ସିଟ୍ ମ୍ୟୁଜିକ୍ ପଢ଼ିବା ଶିଖନ୍ତୁ",
+    "a racing game where the walls make you faster": "ଏକ ରେସିଂ ଗେମ୍, ଯେଉଁଥିରେ କାନ୍ଥ ଆପଣଙ୍କୁ ଆହୁରି ଦ୍ରୁତ କରେ",
+    "a coffee guide to follow while you pour": "ପାଣି ଢାଳିବା ସମୟରେ ଅନୁସରଣ କରିବା ପାଇଁ କଫି ଗାଇଡ୍",
 ]

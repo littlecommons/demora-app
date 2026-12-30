@@ -1785,4 +1785,6 @@ let dutchStrings: [String: String] = [
     "Source code": "Broncode",
     "little commons website": "website van little commons",
     "learn to read sheet music": "leer bladmuziek lezen",
+    "a racing game where the walls make you faster": "een racespel waarin de muren je sneller maken",
+    "a coffee guide to follow while you pour": "een koffiegids om te volgen terwijl je schenkt",
 ]

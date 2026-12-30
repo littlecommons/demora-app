@@ -1785,4 +1785,6 @@ let chineseTraditionalStrings: [String: String] = [
     "Source code": "原始碼",
     "little commons website": "little commons 網站",
     "learn to read sheet music": "學習看樂譜",
+    "a racing game where the walls make you faster": "撞牆反而更快的賽車遊戲",
+    "a coffee guide to follow while you pour": "邊注水邊跟著做的咖啡指南",
 ]

@@ -1784,4 +1784,6 @@ let frenchStrings: [String: String] = [
     "Source code": "Code source",
     "little commons website": "site de little commons",
     "learn to read sheet music": "apprends à lire les partitions",
+    "a racing game where the walls make you faster": "un jeu de course où les murs font accélérer",
+    "a coffee guide to follow while you pour": "un guide du café à suivre pendant que l'on verse",
 ]

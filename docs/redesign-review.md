@@ -2483,4 +2483,5 @@ blocking on an iPhone, VoiceOver, large text, other languages on screen.
 Owner request: roce first, then ladera, before dian. ladera's logo has a dark version.
 Two new texts in all 43 tables; the names are never translated.
 
-**Don't release before `littlecommons.org/ladera/` is live**: the row links to it.
+Both pages (`littlecommons.org/roce/`, `littlecommons.org/ladera/`) are live, checked
+2026-12-29. Looked at in the simulator in light and dark, in English only.

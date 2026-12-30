@@ -332,7 +332,7 @@ struct ShieldController {
         // the same filter that limits adult content, so a custom blocklist
         // turns on adult filtering too. `.auto` = limit adult sites + block the
         // given domains.
-        let customDomains = Set(state.blockedDomains.map { WebDomain(domain: $0) })
+        let customDomains = Set(state.enforcedDomains.map { WebDomain(domain: $0) })
         if state.blockAdultWebsites || !customDomains.isEmpty {
             store.webContent.blockedByFilter = .auto(customDomains, except: [])
         } else {

@@ -1101,6 +1101,108 @@ print("Delay policy checks: \(delayCases) scenarios, \(delayFailures.count) fail
 for failure in delayFailures { print("FAIL: \(failure)") }
 '''
 
+website_checks = r'''
+// Website switches (2.2.1): off is looser, on is stricter, nothing gets around
+// the wait, and a state saved by 2.2.0 opens with everything on.
+func websiteState(_ sites: [String] = ["reddit.com", "x.com"]) -> LatchState {
+    Latency.reset(); TestDefaults.values = [:]; SharedStore.rejectSave = false
+    DeviceActivityCenter.running = [LatchConstants.dailyActivityName]
+    TimeGuard.date = Date(timeIntervalSince1970: 2_000_000_000)
+    var state = LatchState()
+    state.isSetUp = true; state.strictDelay = 60; state.lenientDelay = 900
+    state.blockedDomains = sites; state.blockAppRemoval = true; state.blockAdultWebsites = true
+    SharedStore.save(state)
+    return state
+}
+func landing(_ change: PendingChange) {
+    TimeGuard.date = change.appliesAt.addingTimeInterval(-1)
+    let before = SharedStore.state.enforcedDomains
+    ChangeEngine.applyDueChanges()
+    expect(SharedStore.state.enforcedDomains == before, "website change applied early")
+    SharedStore.state = try! JSONDecoder().decode(LatchState.self, from: JSONEncoder().encode(SharedStore.state))
+    TimeGuard.date = change.appliesAt
+    ChangeEngine.applyDueChanges()
+    expect(!SharedStore.state.pending.contains { $0.id == change.id }, "website change not consumed")
+}
+do {
+    // 2.2.0's saved state has neither key: everything on, and it stays that shape.
+    var state = websiteState()
+    let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(state)) as! [String: Any]
+    expect(object["websiteBlockerOffStore"] == nil && object["sitesOffStore"] == nil, "all on encodes a new key")
+    let old = try JSONDecoder().decode(LatchState.self, from: Data(#"{"isSetUp":true,"blockedDomains":["a.com","b.com"]}"#.utf8))
+    expect(old.websiteBlockerOn && old.isSiteOn("a.com") && old.enforcedDomains == ["a.com", "b.com"], "update unblocked a site")
+
+    // One site off: waits the looser delay, keeps its place, then on again.
+    let siteOff = ChangeAction.setBlockedDomain("reddit.com", on: false)
+    expect(ChangeEngine.overrideCapability(for: siteOff) == .protectionChanges
+        && ChangeEngine.overrideCapability(for: .setWebsiteBlocker(false)) == .protectionChanges, "website approval scope")
+    let off = ChangeEngine.queue(siteOff)!
+    expect(off.direction == .lenient && off.appliesAt == TimeGuard.date.addingTimeInterval(900), "off skipped the looser wait")
+    expect(SharedStore.state.enforcedDomains == ["reddit.com", "x.com"], "off applied when queued")
+    for other in [siteOff, .setBlockedDomain("reddit.com", on: true), .removeBlockedDomain("reddit.com"),
+                  .addBlockedDomain("reddit.com"), .setBlockedDomain("Reddit.com", on: false)] {
+        expect(ChangeEngine.queue(other) == nil, "second change to a waiting site: \(other)")
+    }
+    landing(off)
+    expect(SharedStore.state.blockedDomains == ["reddit.com", "x.com"] && SharedStore.state.enforcedDomains == ["x.com"], "off lost the site")
+    expect(SharedStore.state.blockAppRemoval && SharedStore.state.blockAdultWebsites, "site switch changed other protections")
+    expect(ChangeEngine.queue(siteOff) == nil, "a second off was banked")
+    let on = ChangeEngine.queue(.setBlockedDomain("reddit.com", on: true))!
+    expect(on.direction == .stricter && on.appliesAt == TimeGuard.date.addingTimeInterval(60), "on is stricter")
+    landing(on)
+    expect(SharedStore.state.enforcedDomains == ["reddit.com", "x.com"] && SharedStore.state.sitesOffStore == nil, "on not restored")
+    // Fast switching never carries an earlier wait over.
+    let again = ChangeEngine.queue(siteOff)!
+    expect(again.appliesAt == TimeGuard.date.addingTimeInterval(900), "off after on didn't wait in full")
+
+    // The whole blocker, with a site off inside it: the list and switches stay.
+    state = websiteState()
+    state.setSite("x.com", on: false); SharedStore.save(state)
+    let allOff = ChangeEngine.queue(.setWebsiteBlocker(false))!
+    expect(allOff.direction == .lenient && allOff.appliesAt == TimeGuard.date.addingTimeInterval(900), "blocker off skipped the wait")
+    expect(ChangeEngine.queue(.setWebsiteBlocker(false)) == nil && ChangeEngine.queue(.setWebsiteBlocker(true)) == nil, "blocker queued twice")
+    landing(allOff)
+    expect(SharedStore.state.enforcedDomains.isEmpty && SharedStore.state.blockedDomains.count == 2, "blocker off lost the list")
+    expect(SharedStore.state.blockAppRemoval && SharedStore.state.blockAdultWebsites, "blocker off changed other protections")
+    // While all is off, one site off still waits: nothing free to prepare.
+    let hidden = ChangeEngine.queue(.setBlockedDomain("reddit.com", on: false))!
+    expect(hidden.direction == .lenient && hidden.appliesAt == TimeGuard.date.addingTimeInterval(900), "off was free while the blocker is off")
+    let allOn = ChangeEngine.queue(.setWebsiteBlocker(true))!
+    expect(allOn.direction == .stricter, "blocker on is stricter")
+    landing(allOn)
+    expect(SharedStore.state.enforcedDomains == ["reddit.com"], "blocker on forgot a site's own switch")
+    expect(ChangeEngine.queue(.setWebsiteBlocker(true)) == nil, "blocker on when already on")
+
+    // Removing an off site forgets its switch, so adding it again blocks it.
+    state = websiteState()
+    state.setSite("x.com", on: false); SharedStore.save(state)
+    let removal = ChangeEngine.queue(.removeBlockedDomain("x.com"))!
+    expect(removal.direction == .lenient, "removing an off site is still looser")
+    landing(removal)
+    expect(SharedStore.state.sitesOffStore == nil, "removed site left its switch")
+    landing(ChangeEngine.queue(.addBlockedDomain("x.com"))!)
+    expect(SharedStore.state.enforcedDomains == ["reddit.com", "x.com"], "a site came back off")
+
+    // Unknown sites and stale changes change nothing.
+    expect(ChangeEngine.queue(.setBlockedDomain("new.com", on: false)) == nil, "off banked for a site not in the list")
+    state = websiteState([])
+    ChangeEngine.applyForTest(.setBlockedDomain("x.com", on: false), state: &state)
+    expect(state.sitesOffStore == nil, "stale off left a switch behind")
+    state.setSite("Late.com", on: false)
+    ChangeEngine.applyForTest(.addBlockedDomain("late.com"), state: &state)
+    expect(state.enforcedDomains == ["late.com"], "added site stayed off")
+
+    // Immediate tightening: on is instant, off still waits.
+    state = websiteState(); state.delayPolicy = DelayPolicy(mode: .lenientOnly, strictDelay: 0, lenientDelay: 900)
+    state.websiteBlockerOn = false; SharedStore.save(state)
+    _ = ChangeEngine.queue(.setWebsiteBlocker(true))
+    expect(SharedStore.state.websiteBlockerOn && SharedStore.state.enforcedDomains.count == 2, "instant on")
+    _ = ChangeEngine.queue(.setWebsiteBlocker(false))
+    expect(SharedStore.state.websiteBlockerOn, "instant off")
+    print("Website switch checks passed")
+}
+'''
+
 wake_checks = r'''
 var wakeCases = 0
 let wakeApp = FamilyActivitySelection(applicationTokens: ["wake-app"])
@@ -1367,7 +1469,7 @@ source = (infrastructure + models + contact_activation + phrases + budget + prec
           + block(engine, "func mathStrictnessScore(")
           + "\nenum ChangeEngine {\n" + block(engine, "enum ContactApprovalSource")
           + "\n" + methods + driver + monitor_checks + "\n}\n" + checks + delay_checks
-          + authorization_checks + latency_checks + wake_checks + budget_checks
+          + authorization_checks + latency_checks + website_checks + wake_checks + budget_checks
           + '\nif !delayFailures.isEmpty { exit(1) }\n')
 with tempfile.TemporaryDirectory(prefix="demora-schedule-tests-") as directory:
     source_path = Path(directory) / "main.swift"

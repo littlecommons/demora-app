@@ -554,6 +554,9 @@ struct RuleSummarySheet: View {
                 .disabled(blocked)
             case .websites:
                 primary(tr("Edit list")) { path.append(.websites) }
+                if !state.blockedDomains.isEmpty || !state.websiteBlockerOn {
+                    websiteSwitch(state: state, now: now)
+                }
             case .conditional(let id):
                 if let rule = state.conditionalRules.first(where: { $0.id == id }) {
                     // Check in stays available while an edit waits: the
@@ -589,6 +592,24 @@ struct RuleSummarySheet: View {
             } else {
                 quiet(tr("End early")) { receipt = ChangeReceiptRequest(action: .endSessionEarly(id: session.id)) }
             }
+        }
+    }
+
+    /// The whole blocker. Only its own waiting change blocks it, and that one
+    /// is shown here when a site's change lands first and takes the top line.
+    @ViewBuilder private func websiteSwitch(state: LatchState, now: Date) -> some View {
+        let waiting = state.pending.first {
+            if case .setWebsiteBlocker = $0.action { return true }
+            return false
+        }
+        if let waiting {
+            if RulePending.index(state.pending)[.websites]?.id != waiting.id {
+                pendingBlock(waiting, now: now)
+            }
+        } else if state.websiteBlockerOn {
+            quiet(tr("Turn off")) { receipt = ChangeReceiptRequest(action: .setWebsiteBlocker(false)) }
+        } else {
+            secondary(tr("Turn on")) { receipt = ChangeReceiptRequest(action: .setWebsiteBlocker(true)) }
         }
     }
 

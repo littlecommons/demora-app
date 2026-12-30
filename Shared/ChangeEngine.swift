@@ -516,7 +516,7 @@ enum ChangeEngine {
         case .startConditionalSession: return .sessionChanges
         case .setDelayPolicy, .setStrictDelay, .setLenientDelay: return .delayChanges
         case .setBlockAppRemoval, .setBlockAdultWebsites,
-             .addBlockedDomain, .removeBlockedDomain,
+             .addBlockedDomain, .removeBlockedDomain, .setWebsiteBlocker, .setBlockedDomain,
              .unlockPreventGuide, .unlockPasswordView:
             return .protectionChanges
         case .setContactsOverride, .addContact, .removeContact:
@@ -730,6 +730,10 @@ enum ChangeEngine {
             return .stricter   // adding a block = stricter
         case .removeBlockedDomain:
             return .lenient    // unblocking = looser
+        case .setWebsiteBlocker(let on), .setBlockedDomain(_, let on):
+            // Off always waits the looser delay, even while something else
+            // already leaves the site unblocked, so nothing can be banked.
+            return on ? .stricter : .lenient
         case .unlockPreventGuide:
             return .lenient    // gaining access = looser
         case .unlockPasswordView:
@@ -881,6 +885,10 @@ enum ChangeEngine {
             return String(format: tr("Block website: %@"), d)
         case .removeBlockedDomain(let d):
             return String(format: tr("Unblock website: %@"), d)
+        case .setWebsiteBlocker(let on):
+            return on ? tr("Turn on website blocker") : tr("Turn off website blocker")
+        case .setBlockedDomain(let d, let on):
+            return String(format: on ? tr("Turn on blocking: %@") : tr("Turn off blocking: %@"), d)
         case .unlockPreventGuide:
             return tr("Unlock the “Prevent disabling” guide")
         case .unlockPasswordView:
@@ -974,7 +982,9 @@ enum ChangeEngine {
             return "blockAppRemoval"
         case .setBlockAdultWebsites:
             return "blockAdultWebsites"
-        case .addBlockedDomain(let d), .removeBlockedDomain(let d):
+        case .setWebsiteBlocker:
+            return "websiteBlocker"
+        case .addBlockedDomain(let d), .removeBlockedDomain(let d), .setBlockedDomain(let d, _):
             return "blockedDomain-\(d.lowercased())"
         case .unlockPreventGuide:
             return "unlockPreventGuide"
@@ -1065,6 +1075,13 @@ enum ChangeEngine {
         }
         if case .addLimit(let limit) = action {
             guard isValidLimit(limit) else { return nil }
+        }
+        if case .setWebsiteBlocker(let on) = action {
+            guard state.websiteBlockerOn != on else { return nil }
+        }
+        if case .setBlockedDomain(let domain, let on) = action {
+            guard state.blockedDomains.contains(where: { $0.caseInsensitiveCompare(domain) == .orderedSame }),
+                  state.isSiteOn(domain) != on else { return nil }
         }
         if case .setWakeRule(let rule) = action {
             guard rule.isValid(in: state),
@@ -1818,8 +1835,16 @@ enum ChangeEngine {
                !state.blockedDomains.contains(where: { $0.caseInsensitiveCompare(domain) == .orderedSame }) {
                 state.blockedDomains.append(domain)
             }
+            state.setSite(domain, on: true) // adding always means blocked
         case .removeBlockedDomain(let d):
             state.blockedDomains.removeAll { $0.caseInsensitiveCompare(d) == .orderedSame }
+            state.setSite(d, on: true) // forget its switch with it
+        case .setWebsiteBlocker(let on):
+            state.websiteBlockerOn = on
+        case .setBlockedDomain(let d, let on):
+            // A site removed meanwhile must not leave a switch behind.
+            guard state.blockedDomains.contains(where: { $0.caseInsensitiveCompare(d) == .orderedSame }) else { break }
+            state.setSite(d, on: on)
         case .unlockPreventGuide:
             // Grant one open: a past timestamp means "ready" (preventReady).
             state.preventUnlockAt = .distantPast

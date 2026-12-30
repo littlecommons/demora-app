@@ -135,6 +135,7 @@ let mapped: [(ChangeAction, RuleRef?)] = [
     (.endSessionEarly(id: focus.id), .session(focus.id)),
     (.setBlockAppRemoval(true), .appDeletion), (.setBlockAdultWebsites(false), .adultWebsites),
     (.addBlockedDomain("a.com"), .websites), (.removeBlockedDomain("a.com"), .websites),
+    (.setWebsiteBlocker(false), .websites), (.setBlockedDomain("a.com", on: false), .websites),
     (.setSchedulePriority(key: "k", prioritized: true), nil),
     (.setMathOverride(enabled: false, difficulty: nil, count: 1, wrong: .nothing), nil),
     (.setPasswordOverride(enabled: false, passwordHash: nil), nil),
@@ -281,6 +282,13 @@ check(chip(.dayNight(group.id)) == .startsIn(at(11, 2, 23)), "sleep starts in")
 check(chip(.appDeletion) == .off && chip(.websites) == .off, "always on: Off")
 state.blockAppRemoval = true; state.blockedDomains = ["a.com"]
 check(chip(.appDeletion) == .on && chip(.websites) == .on, "always on: On")
+state.blockedDomains = ["a.com", "b.com"]; state.setSite("a.com", on: false)
+check(chip(.websites) == .on && RuleSummaryLine.parts(for: .websites, state: state) == [.sites(1)], "one site off: On, counts the blocked one")
+state.setSite("b.com", on: false)
+check(chip(.websites) == .off && RuleSummaryLine.parts(for: .websites, state: state) == [.sites(2)], "every site off: Off, list still counted")
+state.setSite("a.com", on: true); state.setSite("b.com", on: true); state.websiteBlockerOn = false
+check(chip(.websites) == .off && RuleSummaryLine.parts(for: .websites, state: state) == [.sites(2)], "blocker off: Off")
+state.websiteBlockerOn = true; state.blockedDomains = ["a.com"]
 // Daylight saving: 2026-03-08 is 23 hours in New York.
 let dst = BlockSchedule(name: "DST", mode: .blockSelected, selection: apps("d"),
                         startMinutes: 22 * 60, endMinutes: 6 * 60, recurrence: .daily)
@@ -726,6 +734,19 @@ assert 'rule.startMinutes == model.state.wakeRule.startHour * 60' in sleep_edito
 websites = section((ROOT / 'Latch/SettingsView.swift').read_text(), 'struct WebsiteBlockerEditor: View {', '\n}\n')
 assert 'action: .addBlockedDomain(ChangeEngine.normalizeDomain(newDomain))' in websites
 assert '!rows.contains { ChangeEngine.normalizeDomain($0) == d }' in websites
+# Website switches go through the receipt, and wait while a change does.
+for action in ('.setWebsiteBlocker(value)', '.setBlockedDomain(domain, on: value)'):
+    assert f'receipt = ChangeReceiptRequest(action: {action}' in websites, action
+# Review: with the blocker off, adding or turning on a site says so; a switch
+# never clears a typed address; the blocker's own waiting change is shown.
+assert 'note: offNote)' in websites and 'note: value ? offNote : nil)' in websites
+assert '.changeReceipt($receipt) { newDomain = "" }' not in websites
+assert 'RulePending.index(state.pending)[.websites]?.id != waiting.id' in sheet
+assert websites.count('.disabled(pending != nil)') == 2 and 'model.queue(' not in websites
+for action in ('.setWebsiteBlocker(false)', '.setWebsiteBlocker(true)'):
+    assert f'receipt = ChangeReceiptRequest(action: {action})' in sheet, action
+shield = (ROOT / 'Shared/ShieldController.swift').read_text()
+assert 'Set(state.enforcedDomains.map {' in shield and 'state.blockedDomains' not in shield
 print('Step 5 guards passed: Changes copy, End early and Remove group behind the receipt')
 
 files = [p for p in ('Latch/RulesView.swift', 'Latch/RuleSummarySheet.swift', 'Latch/RuleEditors.swift')

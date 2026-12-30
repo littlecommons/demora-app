@@ -2453,3 +2453,27 @@ simulated locations are refused. Not checked: Reduce Motion.
 
 Before release: the privacy policy needs the map sentence and "asking a contact"
 as a moment location is read.
+
+## Website switches — 2026-12-29
+
+Owner request: turn the website blocker off as a whole, and single websites,
+without removing them. Branch `feature/website-switches`, after 2.2.0.
+
+| Decision | Why | Done? |
+| --- | --- | --- |
+| Turning the blocker or a site off is looser, on is stricter, through the normal receipt, wait and Changes list | Same rule as removing or adding a site | Yes |
+| Off waits even when the site is already unblocked (blocker off), and can't be queued twice or for a site not in the list | Nothing can be prepared for free and used later | Yes |
+| A site's add, remove, off and on share one conflict key; the blocker has its own | One waiting change per site, as before | Yes |
+| Removing a site forgets its switch; adding a site always means blocked | A site can't come back already off | Yes |
+| Same approval permission as adding and removing sites (`protectionChanges`) | No new way to skip | Yes |
+| "Block app deletion" and "Block adult websites" keep their own switches | Turning websites off must not weaken them. Apple's adult filter still turns off with the last blocked site when "Block adult websites" is off, as when removing it | Yes |
+| Only "off" is saved (optional keys) | 2.2.0's saved rules open with everything on | Yes |
+| The Rules card says Off when nothing is blocked, and counts blocked sites; when all are off, the list | It should say what is really blocked | Yes |
+| Version 2.2.1 (79) | Owner. 2.2.0 was already waiting for review with its own build | Yes |
+
+Tests: `Tests/ScheduleSelectionHarness.py` (website section, real change engine),
+`Tests/RulesPresentationHarness.py`. 5 new texts in all 43 tables.
+
+Looked at in the simulator (iPhone, sample data): one website off and one waiting
+in light, the whole blocker off in dark, and both receipts. Not checked: real
+blocking on an iPhone, VoiceOver, large text, other languages on screen.

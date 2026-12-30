@@ -386,7 +386,8 @@ struct WebsiteBlockerEditor: View {
         var result: [String: PendingChange] = [:]
         for change in model.state.pending {
             switch change.action {
-            case .addBlockedDomain(let domain), .removeBlockedDomain(let domain):
+            case .addBlockedDomain(let domain), .removeBlockedDomain(let domain),
+                 .setBlockedDomain(let domain, _):
                 result[ChangeEngine.normalizeDomain(domain)] = change
             default:
                 continue
@@ -395,10 +396,25 @@ struct WebsiteBlockerEditor: View {
         return result
     }
 
+    /// Said on the page and on receipts that add or turn on a site: with the
+    /// blocker off they land without blocking anything.
+    private var offNote: String? {
+        model.state.websiteBlockerOn ? nil : tr("While the blocker is off, none of these websites are blocked.")
+    }
+
+    /// The whole blocker's own waiting change.
+    private var blockerPending: PendingChange? {
+        model.state.pending.first {
+            if case .setWebsiteBlocker = $0.action { return true }
+            return false
+        }
+    }
+
     var body: some View {
         let pending = waiting
         ScrollView {
             VStack(alignment: .leading, spacing: DemoraSpace.sectionGap) {
+                if !rows.isEmpty || !model.state.websiteBlockerOn { blockerSwitch }
                 VStack(alignment: .leading, spacing: DemoraSpace.s) {
                     HStack(spacing: DemoraSpace.s) {
                         TextField(tr("e.g. reddit.com"), text: $newDomain)
@@ -411,7 +427,8 @@ struct WebsiteBlockerEditor: View {
                             // The engine saves the normalized address; queue
                             // that, so the same site can't wait twice.
                             receipt = ChangeReceiptRequest(
-                                action: .addBlockedDomain(ChangeEngine.normalizeDomain(newDomain)))
+                                action: .addBlockedDomain(ChangeEngine.normalizeDomain(newDomain)),
+                                note: offNote)
                         }
                         .disabled(!canAdd)
                         .font(DemoraType.button)
@@ -438,23 +455,91 @@ struct WebsiteBlockerEditor: View {
         .background(Ink.paper.ignoresSafeArea())
         .casedNavigationTitle(tr("Website blocker"))
         .navigationBarTitleDisplayMode(.inline)
-        .changeReceipt($receipt) { newDomain = "" }
+        .changeReceipt($receipt) {
+            // Clear the address once it is in the list; a switch or removal
+            // confirmed meanwhile keeps what was typed.
+            let typed = ChangeEngine.normalizeDomain(newDomain)
+            if rows.contains(where: { ChangeEngine.normalizeDomain($0) == typed }) { newDomain = "" }
+        }
         .onAppear { if focusAdd { addFocused = true } }
     }
 
-    /// On this page a waiting change is about one site: added or removed.
+    /// The whole blocker, keeping the list. Like every change here it opens
+    /// the receipt; the switch moves only when the change lands.
+    private var blockerSwitch: some View {
+        let on = model.state.websiteBlockerOn
+        let pending = blockerPending
+        return VStack(alignment: .leading, spacing: DemoraSpace.xxs) {
+            Toggle(isOn: Binding(get: { on }, set: { value in
+                receipt = ChangeReceiptRequest(action: .setWebsiteBlocker(value))
+            })) {
+                Text(tr("Website blocker")).demoraType(.body)
+            }
+            .toggleStyle(DemoraToggleStyle())
+            .disabled(pending != nil)
+            if let pending { pendingLine(pending) }
+            if let offNote {
+                Text(offNote)
+                    .demoraType(.meta)
+                    .foregroundStyle(Ink.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .paperCard()
+    }
+
+    /// A site is added, removed, turned off (loosens) or on (tightens).
     private func pendingLabel(_ change: PendingChange) -> String {
-        if case .removeBlockedDomain = change.action { return RulePending.labelKey(.removed) }
-        return RulePending.labelKey(.added)
+        switch change.action {
+        case .removeBlockedDomain: return RulePending.labelKey(.removed)
+        case .addBlockedDomain: return RulePending.labelKey(.added)
+        default: return RulePending.labelKey(change.direction == .lenient ? .loosens : .tightens)
+        }
+    }
+
+    private func pendingLine(_ pending: PendingChange) -> some View {
+        HStack(spacing: DemoraSpace.xxs) {
+            Image(systemName: "clock").accessibilityHidden(true)
+            Text(tr(pendingLabel(pending)))
+            CountdownText(to: pending.appliesAt, style: nil).monospacedDigit()
+        }
+        .demoraType(.meta)
+        .foregroundStyle(pending.direction == .lenient ? loosen : accent)
     }
 
     private func row(_ domain: String, pending: PendingChange?) -> some View {
         let saved = blockedDomains.contains(domain)
-        return VStack(alignment: .leading, spacing: DemoraSpace.xxs) {
-            HStack(spacing: DemoraSpace.s) {
+        let on = model.state.isSiteOn(domain)
+        let blockerOn = model.state.websiteBlockerOn
+        return VStack(alignment: .leading, spacing: 0) {
+            if saved {
+                Toggle(isOn: Binding(get: { on }, set: { value in
+                    receipt = ChangeReceiptRequest(action: .setBlockedDomain(domain, on: value),
+                                                   note: value ? offNote : nil)
+                })) {
+                    // Off stays readable: softer ink plus the word "Off" below.
+                    Text(domain)
+                        .demoraType(.body)
+                        .foregroundStyle(on && blockerOn ? Ink.ink : Ink.inkSoft)
+                }
+                .toggleStyle(DemoraToggleStyle())
+                .disabled(pending != nil)
+                .accessibilityHint(offNote ?? "")
+            } else {
                 Text(domain)
                     .demoraType(.body)
-                    .foregroundStyle(saved ? Ink.ink : Ink.inkSoft)
+                    .foregroundStyle(Ink.inkSoft)
+                    .frame(minHeight: 44)
+            }
+            HStack(spacing: DemoraSpace.s) {
+                if let pending {
+                    pendingLine(pending)
+                } else if saved && !on {
+                    Text(tr("Off"))
+                        .demoraType(.meta)
+                        .foregroundStyle(Ink.inkSoft)
+                        .accessibilityHidden(true) // the switch says it
+                }
                 Spacer(minLength: DemoraSpace.xs)
                 if saved && pending == nil {
                     Button(tr("Remove")) {
@@ -464,19 +549,10 @@ struct WebsiteBlockerEditor: View {
                     .font(DemoraType.button)
                     .foregroundStyle(loosen)
                     .frame(minHeight: 44)
+                    .accessibilityLabel(tr("Remove") + ", " + domain)
                 }
-            }
-            if let pending {
-                HStack(spacing: DemoraSpace.xxs) {
-                    Image(systemName: "clock").accessibilityHidden(true)
-                    Text(tr(pendingLabel(pending)))
-                    CountdownText(to: pending.appliesAt, style: nil).monospacedDigit()
-                }
-                .demoraType(.meta)
-                .foregroundStyle(pending.direction == .lenient ? loosen : accent)
             }
         }
-        .frame(minHeight: 44)
         .paperCard()
     }
 }

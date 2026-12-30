@@ -118,7 +118,7 @@ enum RulePending {
             return .appDeletion
         case .setBlockAdultWebsites:
             return .adultWebsites
-        case .addBlockedDomain, .removeBlockedDomain:
+        case .addBlockedDomain, .removeBlockedDomain, .setWebsiteBlocker, .setBlockedDomain:
             return .websites
         case .setSchedulePriority,
              .setMathOverride, .setPasswordOverride,
@@ -422,7 +422,7 @@ enum RuleChip: Equatable {
         case .adultWebsites:
             return state.blockAdultWebsites ? .on : .off
         case .websites:
-            return state.blockedDomains.isEmpty ? .off : .on
+            return state.enforcedDomains.isEmpty ? .off : .on
         case .queuedSession, .waits:
             return nil
         case .conditional(let id):
@@ -843,7 +843,10 @@ enum RuleSummaryLine {
             return rule.enabled ? [.sleep(rule.startMinutes), .days(RuleDays(weekdays: rule.weekdays))] : []
         case .appDeletion: return [.anyApp]
         case .adultWebsites: return [.appleFilter]
-        case .websites: return [.sites(state.blockedDomains.count)]
+        case .websites:
+            // What is blocked now; with everything off, what is in the list.
+            let on = state.enforcedDomains.count
+            return [.sites(on == 0 ? state.blockedDomains.count : on)]
         case .waits: return []
         case .conditional(let id):
             guard let rule = ConditionalText.rule(id, state: state) else { return [] }

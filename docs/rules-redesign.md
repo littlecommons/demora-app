@@ -291,7 +291,7 @@ Remove limit                            ← quiet, loosen ink
   | Day & night group | **Edit** → group editor | Remove group | `.upsertDayNightGroup` / `.removeDayNightGroup` |
   | Legacy wake / sleep | **Edit** | — (turning off is inside the editor) | `.setWakeRule` / `.setSleepRule` |
   | App deletion / Adult websites | **Turn off** / **Turn on** | — | `.setBlockAppRemoval` / `.setBlockAdultWebsites` |
-  | Websites | **Edit list** → website list | — | `.addBlockedDomain` / `.removeBlockedDomain` |
+  | Websites | **Edit list** → website list | **Turn off** / **Turn on** the whole blocker (the list stays) | `.addBlockedDomain` / `.removeBlockedDomain` / `.setWebsiteBlocker` / `.setBlockedDomain` |
 
   Free period and planned show one sentence where Edit would be: "To change it,
   remove it and add a new one." (R5).
@@ -434,6 +434,8 @@ Remove limit                            ← quiet, loosen ink
   domain with a quiet **Remove** → receipt (`.removeBlockedDomain`, HoldButton).
   Rows with a pending add/remove show a pending line. One footnote: "Blocking any
   site also turns on Apple's adult-content filter." `canAdd` unchanged.
+- Added after 2.2.0: a switch for the whole blocker on top, and one per site,
+  both keeping the list. Off is looser, on is stricter, each through the receipt.
 
 **I. App deletion / Adult websites** (`BlockToggleEditor`, `SettingsView.swift:924`)
 - No page of their own: the summary sheet shows the explanation (today's

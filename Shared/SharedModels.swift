@@ -1130,6 +1130,28 @@ struct LatchState: Codable {
     /// ManagedSettings' web-content filter, which also enables adult-site
     /// blocking as a side effect of Apple's API.
     var blockedDomains: [String] = []
+    /// Website switches: the whole blocker, and single sites kept in the list
+    /// while off. Stored only when something is off, so a state without them
+    /// encodes exactly as before, and a missing key always means "on".
+    private(set) var websiteBlockerOffStore: Bool? = nil
+    private(set) var sitesOffStore: [String]? = nil
+
+    var websiteBlockerOn: Bool {
+        get { websiteBlockerOffStore != true }
+        set { websiteBlockerOffStore = newValue ? nil : true }
+    }
+    func isSiteOn(_ domain: String) -> Bool {
+        !(sitesOffStore ?? []).contains { $0.caseInsensitiveCompare(domain) == .orderedSame }
+    }
+    mutating func setSite(_ domain: String, on: Bool) {
+        var off = (sitesOffStore ?? []).filter { $0.caseInsensitiveCompare(domain) != .orderedSame }
+        if !on { off.append(domain) }
+        sitesOffStore = off.isEmpty ? nil : off
+    }
+    /// The sites really blocked now: on in the list, with the blocker on.
+    var enforcedDomains: [String] {
+        websiteBlockerOn ? blockedDomains.filter(isSiteOn) : []
+    }
     /// When non-nil and in the past, the "Prevent disabling" help page is
     /// unlocked for a single open; opening it re-locks (clears this). When in
     /// the future, access is still counting down the less-strict delay.
@@ -1192,6 +1214,8 @@ struct LatchState: Codable {
         blockAppRemoval = try c.decodeIfPresent(Bool.self, forKey: .blockAppRemoval) ?? false
         blockAdultWebsites = try c.decodeIfPresent(Bool.self, forKey: .blockAdultWebsites) ?? false
         blockedDomains = try c.decodeIfPresent([String].self, forKey: .blockedDomains) ?? []
+        websiteBlockerOffStore = try c.decodeIfPresent(Bool.self, forKey: .websiteBlockerOffStore)
+        sitesOffStore = try c.decodeIfPresent([String].self, forKey: .sitesOffStore)
         preventUnlockAt = try c.decodeIfPresent(Date.self, forKey: .preventUnlockAt)
         passwordViewUnlockAt = try c.decodeIfPresent(Date.self, forKey: .passwordViewUnlockAt)
         screenTimeCode = try c.decodeIfPresent(String.self, forKey: .screenTimeCode) ?? ""
@@ -1251,6 +1275,10 @@ enum ChangeAction: Codable, Equatable {
     case setBlockAdultWebsites(Bool)
     case addBlockedDomain(String)
     case removeBlockedDomain(String)
+    /// The whole website blocker, keeping its list. Off is looser.
+    case setWebsiteBlocker(Bool)
+    /// One listed site, kept in the list while off. Off is looser.
+    case setBlockedDomain(String, on: Bool)
     /// Unlock a single view of the "Prevent disabling" guide. Gaining access
     /// is a loosening change, so it waits the less-strict delay (and can be
     /// passed with an override like any other pending change).
